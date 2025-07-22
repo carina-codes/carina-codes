@@ -292,19 +292,36 @@ export default function Home() {
               <div className="project" key={`webapp-${i}`}>
                 <div className="project-visual"></div>
                 <div className="project-content">
-                  <h2>Project Title</h2>
-                  <h3><span>Web App</span> <span>AI</span> <span>category</span></h3>
-                  <p className="project-description">Project description here</p>
+                  <h2>
+                    Chrome Voice Assistant
+                  </h2>
+                  <h3>
+                    <span>Browser Extension</span> 
+                    <span>Accessibility</span>
+                    <span>Open Source</span>
+                  </h3>
+                  <p className="project-description">
+                    A lightweight chrome browser extension to navigate the web, using your voice.
+                  </p>
                   <div className="project-details">
-                    <p><strong>Role:</strong> Designer & Developer</p>
-                    <p><strong>Technologies:</strong> React, Supabase, OpenAI API</p>
-                    <p><strong>Date:</strong> March 2024</p>
-                    <p><strong>Client:</strong> Personal Project</p>
-                    <p><strong>Impact:</strong> Improved SEO by 50%, automated content workflows.</p>
+                    <p>
+                      <strong>Role:</strong> Designer & Developer
+                    </p>
+                    <p>
+                      <strong>Technologies:</strong> JavaScript, Chrome Extension API, Web Speech API, HTML, CSS
+                    </p>
+                    <p>
+                      <strong>Date:</strong> July 2025
+                    </p>
+                    <p>
+                      <strong>Client:</strong> Personal Project
+                    </p>
+                    <p>
+                      <strong>Impact:</strong> Enabled hands-free navigation of Google and websites, improving accessibility and productivity.
+                    </p>
                   </div>
                   <div className="project-actions">
-                    <a href="#" className="btn">View Live</a>
-                    <a href="#" className="btn">View Github</a>
+                    <a href="https://github.com/carina-codes/chrome-voice-assistant" target="_blank" className="btn">View Github</a>
                   </div>
                 </div>
               </div>
