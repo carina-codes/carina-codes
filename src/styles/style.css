@@ -807,4 +807,5 @@ footer.active {
   height: 48px;
   font-size: 18px;
   font-family: var(--accent);
+  color: var(--black);
 }
