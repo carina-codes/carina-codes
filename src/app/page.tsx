@@ -1,5 +1,7 @@
 'use client';
 
+/* eslint-disable @next/next/no-img-element */
+
 import { useEffect, useRef } from 'react';
 import { motion, useAnimation, useInView } from 'framer-motion';
 
@@ -434,7 +436,7 @@ export default function Home() {
                   <span>SEO</span>
                 </h3>
                 <p className="project-description">
-                  Built this website to reflect Arkos Health's mission and brand while ensuring performance, usability, and scalability.
+                  Built this website to reflect Arkos Health&apos;s mission and brand while ensuring performance, usability, and scalability.
                 </p>
                 <div className="project-details">
                   <p>
