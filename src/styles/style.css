@@ -875,12 +875,13 @@ footer.active {
 
 .modal-close {
   position: absolute;
-  top: 8px;
+  top: 5px;
   right: 15px;
   font-size: 38px;
   background: none;
   border: none;
   font-weight: 300;
+  color: var(--black);
 }
 
 iframe {
