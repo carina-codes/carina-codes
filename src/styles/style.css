@@ -579,6 +579,17 @@ header .content > div:first-child {
   flex: .5;
 }
 
+header.page-header .content {
+  flex-direction: column;
+  text-align: center;
+  gap: 0;
+}
+
+header.page-header .contact-info {
+  display: flex;
+  gap: 5px;
+}
+
 h1 span.name {
   font-style: normal;
   font-family: var(--paragraph);
@@ -886,4 +897,45 @@ footer.active {
 
 iframe {
   border: none;
+}
+
+.page-header h1 {
+  font-family: var(--accent);
+}
+
+.resume-section .content {
+  padding: 0 50px 35px;
+  margin-bottom: 50px;
+  border-bottom: 1px solid var(--outline);
+}
+
+.resume-section h3 {
+  font-size: 21px;
+  margin-bottom: 3px;
+}
+
+.resume-section h4 {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.resume-section p {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.resume-section .resume-spacer {
+  margin-top: 25px;
+}
+
+.certificates {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.certificates > img {
+  flex: 1;
+  width: 32%;
+  max-width: 100%;
 }

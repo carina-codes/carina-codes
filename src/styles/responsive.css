@@ -86,4 +86,7 @@
   .project-visual img.front {
     padding: 0px;
   }
+  .certificates > img {
+    width: 100%;
+  }
 }

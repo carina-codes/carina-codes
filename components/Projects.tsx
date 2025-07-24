@@ -58,6 +58,8 @@ export default function Projects({
 }) {
   return (
     <>
+      <div id="projects"></div>
+      
       <div className="project-nav">
         <div className="container">
           <ul className="desktop-menu">
@@ -81,8 +83,6 @@ export default function Projects({
           </select>
         </div>
       </div>
-
-      <div id="projects"></div>
 
       {/* Veetrix */}
       <section className="project-section" id="veetrix">
