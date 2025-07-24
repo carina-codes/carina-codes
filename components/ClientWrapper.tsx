@@ -448,6 +448,20 @@ export default function ClientWrapper({ children }: { children: React.ReactNode 
                 Focus on business goals (e.g., monetization through subscriptions, SEO focus).
               </li>
             </ul>
+            <h3>
+              In The Works
+            </h3>
+            <ul>
+              <li>
+                Building a WordPress REST API receiver plugin using Application Passwords to allow users to connect multiple websites and publish blog posts from Veetrix with one click.
+              </li>
+              <li>
+                Developing a private Shopify app using Admin API Token (manual connect) to enable seamless blog publishing to multiple Shopify storefronts directly from Veetrix.
+              </li>
+              <li>
+                Setting up and connecting AWS infrastructure to receive and process large data payloads to support advanced content workflows.
+              </li>
+            </ul>
           </>
         )}
 
