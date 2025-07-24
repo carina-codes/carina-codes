@@ -453,7 +453,7 @@ export default function ClientWrapper({ children }: { children: React.ReactNode 
             </h3>
             <ul>
               <li>
-                Building a WordPress REST API receiver plugin using Application Passwords to allow users to connect multiple websites and publish blog posts from Veetrix with one click.
+                Build a native WordPress integration using Application Passwords, allowing users to securely connect multiple websites and publish blog posts from Veetrix with a single click.
               </li>
               <li>
                 Developing a private Shopify app using Admin API Token (manual connect) to enable seamless blog publishing to multiple Shopify storefronts directly from Veetrix.
