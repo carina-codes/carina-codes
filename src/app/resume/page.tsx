@@ -142,13 +142,10 @@ export default function ResumePage() {
 
         <section className="resume-section">
           <div className="container">
-            <div className="content">
+            <div className="content portfolio-content">
               <h2>
                 Portfolio
               </h2>
-              <p>
-                See below to view my portfolio.
-              </p>
             </div>
           </div>
         </section>
