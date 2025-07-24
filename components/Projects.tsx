@@ -187,7 +187,7 @@ export default function Projects({
                 <span>SEO</span>
               </h3>
               <p className="project-description">
-                Built this website to reflect Arkos Health's mission and brand while ensuring performance, usability, and scalability.
+                Built this website to reflect Arkos Health&apos;s mission and brand while ensuring performance, usability, and scalability.
               </p>
               <div className="project-details">
                 <p><strong>Role:</strong> Senior Web Developer</p>

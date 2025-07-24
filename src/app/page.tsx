@@ -8,52 +8,6 @@ import { motion, useAnimation, useInView } from 'framer-motion';
 import Modal from '../../components/Modal';
 import ProjectsSection from '../../components/Projects';
 
-function AnimatedProjectVisual({
-  backSrc,
-  backAlt,
-  frontSrc,
-  frontAlt,
-}: {
-  backSrc: string;
-  backAlt: string;
-  frontSrc: string;
-  frontAlt: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-100px' });
-
-  const backControls = useAnimation();
-  const frontControls = useAnimation();
-
-  useEffect(() => {
-    if (inView) {
-      backControls.start({ opacity: 0.05, '--motion-x': '50px' });
-      frontControls.start({ opacity: 1, '--motion-x': '-50px' });
-    }
-  }, [inView, backControls, frontControls]);
-
-  return (
-    <div ref={ref} className="project-visual">
-      <motion.img
-        src={backSrc}
-        alt={backAlt}
-        className="back"
-        initial={{ opacity: 0 }}
-        animate={backControls}
-        transition={{ duration: 1, ease: 'easeOut' }}
-      />
-      <motion.img
-        src={frontSrc}
-        alt={frontAlt}
-        className="front"
-        initial={{ opacity: 0 }}
-        animate={frontControls}
-        transition={{ duration: 1, ease: 'easeOut' }}
-      />
-    </div>
-  );
-}
-
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalType, setModalType] = useState<'veetrix' | 'chromeVA' | null>(null);
