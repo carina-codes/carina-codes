@@ -18,7 +18,7 @@ export default function Home() {
                   & <span>Creative Web Developer</span>
                 </h1>
                 <p>
-                  Welcome to my website where I share some portfolio projects. My name is Carina, and I have worked in tech for over 8 years, helping digital agencies, companies, and start ups worldwide, by building high performing web applications with API integrations, and custom CMS solutions from the ground up.
+                  Welcome to my website, where I showcase some of my portfolio projects. My name is Carina, and I&apos;ve worked in tech for over 8 years — helping digital agencies, companies, and startups build high-performing, AI-integrated SaaS platforms and custom CMS solutions with a strong emphasis on user experience.
                 </p>
                 <a href="#projects" className="btn">View Projects</a>
               </div>
