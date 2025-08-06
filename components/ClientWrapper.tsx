@@ -119,7 +119,7 @@ export default function ClientWrapper({ children }: { children: React.ReactNode 
       <img src="/assets/images/flower.png" alt="flower" className="flower" />
 
       <footer>
-        <div className="copyright"><p>© <span id="year">2025</span> Carina Rivera. All Rights Reserved.</p></div>
+        <div className="copyright"><p>© <span id="year">2025</span> Carina Codes. All Rights Reserved.</p></div>
       </footer>
     </>
   );
