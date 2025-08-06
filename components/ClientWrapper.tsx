@@ -1,200 +1,90 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import ProjectsSection from './Projects';
-import Modal from './Modal';
 import { usePathname } from 'next/navigation';
 
 export default function ClientWrapper({ children }: { children: React.ReactNode }) {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalType, setModalType] = useState<'veetrix' | 'chromeVA' | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-      // Overlay animations
-      const p = document.querySelector('.overlay-p') as HTMLElement | null;
-      const leftLine = document.querySelector('.left-line') as HTMLElement | null;
-      const rightLine = document.querySelector('.right-line') as HTMLElement | null;
-      const top = document.querySelector('.top-half') as HTMLElement | null;
-      const bottom = document.querySelector('.bottom-half') as HTMLElement | null;
-      const overlay = document.getElementById('overlay') as HTMLElement | null;
-  
-      if (p && leftLine && rightLine && top && bottom && overlay) {
-        setTimeout(() => {
-          p.classList.add('fade-in', 'shrink-to-normal');
-        }, 200);
-  
-        setTimeout(() => {
-          p.classList.remove('shrink-to-normal');
-          p.classList.add('zoom-out');
-        }, 1500);
-  
-        setTimeout(() => {
-          leftLine.classList.add('expand-line');
-          rightLine.classList.add('expand-line');
-        }, 1000);
-  
-        setTimeout(() => {
-          leftLine.style.display = 'none';
-          rightLine.style.display = 'none';
-        }, 1500);
-  
-        setTimeout(() => {
-          top.classList.add('top-move-up');
-          bottom.classList.add('bottom-move-down');
-        }, 1800);
-  
-        setTimeout(() => {
-          overlay.style.display = 'none';
-          document.body.style.overflow = 'auto';
-        }, 2500);
-      }
-  
-      // Menu toggle
-      const menuToggle = document.getElementById('menu-toggle') as HTMLElement | null;
-      const burger = menuToggle?.querySelector('.burger') as HTMLElement | null;
-      const menuModal = document.getElementById('menu-modal') as HTMLElement | null;
-  
-      const closeMenu = () => {
-        burger?.classList.remove('open');
-        menuModal?.classList.remove('visible');
-      };
-  
-      menuToggle?.addEventListener('click', () => {
-        burger?.classList.toggle('open');
-        menuModal?.classList.toggle('visible');
-      });
-  
-      menuModal?.querySelectorAll('a, button').forEach(link => {
-        link.addEventListener('click', closeMenu);
-      });
-  
-      document.addEventListener('click', (e) => {
-        if (
-          menuModal &&
-          menuToggle &&
-          !menuModal.contains(e.target as Node) &&
-          !menuToggle.contains(e.target as Node)
-        ) {
-          if (menuModal.classList.contains('visible')) closeMenu();
-        }
-      });
-  
-      // Header theme
+    // --- Overlay Animation ---
+    const p = document.querySelector('.overlay-p') as HTMLElement | null;
+    const leftLine = document.querySelector('.left-line') as HTMLElement | null;
+    const rightLine = document.querySelector('.right-line') as HTMLElement | null;
+    const top = document.querySelector('.top-half') as HTMLElement | null;
+    const bottom = document.querySelector('.bottom-half') as HTMLElement | null;
+    const overlay = document.getElementById('overlay') as HTMLElement | null;
+
+    if (p && leftLine && rightLine && top && bottom && overlay) {
+      setTimeout(() => p.classList.add('fade-in', 'shrink-to-normal'), 200);
       setTimeout(() => {
-        const headerContent = document.querySelector('header .content-container');
-        headerContent?.classList.add('dark');
-      }, 3000);
-  
-      // Custom cursor
-      const cursor = document.querySelector('.custom-cursor') as HTMLElement | null;
-      if (cursor) {
-        window.addEventListener('mousemove', (e) => {
-          cursor.style.left = `${e.clientX}px`;
-          cursor.style.top = `${e.clientY}px`;
-        });
-  
-        document.addEventListener('mouseover', (e) => {
-          if ((e.target as HTMLElement).closest('a, button, .btn, .burger')) {
-            cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
-          }
-        });
-  
-        document.addEventListener('mouseout', (e) => {
-          if ((e.target as HTMLElement).closest('a, button, .btn, .burger')) {
-            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-          }
-        });
-      }
-  
-      // Fixed project nav
-      const projNav = document.querySelector('.project-nav') as HTMLElement | null;
-      const footer = document.querySelector('footer') as HTMLElement | null;
-  
-      const navLinks = document.querySelectorAll<HTMLAnchorElement>('.project-nav a');
-      const sections = Array.from(navLinks).map(link =>
-        document.querySelector(link.getAttribute('href')!) as HTMLElement | null
-      );
-  
-      const offsetTop = projNav ? projNav.offsetTop - 150 : 0;
-  
-      const onScroll = () => {
-        const scrollY = window.scrollY;
-        const footerTop = footer?.offsetTop ?? 0;
-        const navHeight = projNav?.offsetHeight ?? 0;
-  
-        if (projNav) {
-          if (scrollY >= offsetTop) {
-            projNav.classList.add('fixed');
-          } else {
-            projNav.classList.remove('fixed');
-          }
-  
-          if ((scrollY + navHeight) >= footerTop) {
-            projNav.classList.add('hide-over-footer');
-          } else {
-            projNav.classList.remove('hide-over-footer');
-          }
+        p.classList.remove('shrink-to-normal');
+        p.classList.add('zoom-out');
+      }, 1500);
+      setTimeout(() => {
+        leftLine.classList.add('expand-line');
+        rightLine.classList.add('expand-line');
+      }, 1000);
+      setTimeout(() => {
+        leftLine.style.display = 'none';
+        rightLine.style.display = 'none';
+      }, 1500);
+      setTimeout(() => {
+        top.classList.add('top-move-up');
+        bottom.classList.add('bottom-move-down');
+      }, 1800);
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }, 2500);
+    }
+
+    // --- Dark Theme for Header ---
+    setTimeout(() => {
+      const headerContent = document.querySelector('header .content-container');
+      headerContent?.classList.add('dark');
+    }, 3000);
+
+    // --- Custom Cursor ---
+    const cursor = document.querySelector('.custom-cursor') as HTMLElement | null;
+    if (cursor) {
+      const handleMouseMove = (e: MouseEvent) => {
+        cursor.style.left = `${e.clientX}px`;
+        cursor.style.top = `${e.clientY}px`;
+      };
+
+      const handleMouseOver = (e: MouseEvent) => {
+        if ((e.target as HTMLElement).closest('a, button, .btn, .burger')) {
+          cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
         }
-  
-        let current: string | null = null;
-  
-        sections.forEach(section => {
-          if (!section) return;
-          const sectionTop = section.offsetTop;
-          if (scrollY >= sectionTop) {
-            current = section.getAttribute('id');
-          }
-        });
-  
-        navLinks.forEach(link => {
-          link.parentElement?.classList.remove('active');
-          if (link.getAttribute('href') === `#${current}`) {
-            link.parentElement?.classList.add('active');
-          }
-        });
       };
-  
-      window.addEventListener('scroll', onScroll);
-  
-      // Email
-      const encoded = 'aGVsbG9AY2FyaW5hcml2ZXJhLmNvbQ==';
-      const decoded = atob(encoded);
-      const span = document.getElementById('email');
-      if (span) {
-        const link = document.createElement('a');
-        link.href = 'mailto:' + decoded;
-        link.textContent = decoded;
-        link.classList.add('btn');
-        span.replaceWith(link);
-      }
-  
-      // Year
-      const yearEl = document.getElementById('year');
-      if (yearEl) {
-        yearEl.textContent = new Date().getFullYear().toString();
-      }
-  
-      // Footer intersection
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (footer) {
-            if (entry.isIntersecting) {
-              footer.classList.add('active');
-            } else {
-              footer.classList.remove('active');
-            }
-          }
-        },
-        { threshold: 0.1 }
-      );
-      if (footer) observer.observe(footer);
-  
+
+      const handleMouseOut = (e: MouseEvent) => {
+        if ((e.target as HTMLElement).closest('a, button, .btn, .burger')) {
+          cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        }
+      };
+
+      window.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseover', handleMouseOver);
+      document.addEventListener('mouseout', handleMouseOut);
+
+      // Cleanup on unmount
       return () => {
-        window.removeEventListener('scroll', onScroll);
-        observer.disconnect();
+        window.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseover', handleMouseOver);
+        document.removeEventListener('mouseout', handleMouseOut);
       };
-    }, []);
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    // --- Set Year in Footer ---
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear().toString();
+    }
+  }, []);
 
   return (
     <>
@@ -203,7 +93,7 @@ export default function ClientWrapper({ children }: { children: React.ReactNode 
       <div id="overlay">
         <div className="top-half"></div>
         <div className="content">
-          <p className="overlay-p">Carina Rivera</p>
+          <p className="overlay-p">Carina Codes</p>
           <div className="line-wrapper">
             <div className="loading-line-half left-line"></div>
             <div className="loading-line-half right-line"></div>
@@ -220,412 +110,17 @@ export default function ClientWrapper({ children }: { children: React.ReactNode 
                 <img src="/assets/images/logo.png" alt="logo" className="logo" />
               </a>
             </div>
-            <div>
-              <div id="menu-toggle">
-                <div className="burger" id="burger">
-                  <span></span>
-                  <span></span>
-                </div>
-                <span className="menu-text">menu</span>
-              </div>
-            </div>
           </div>
         </div>
       </nav>
 
-      <div className="container menu-modal-container">
-        <div id="menu-modal">
-          <ul>
-            <li><a href="#projects">View Projects</a></li>
-            <li><a href="#contact">Contact Me</a></li>
-          </ul>
-        </div>
-      </div>
-
       {children}
 
-      <ProjectsSection
-        setModalOpen={setModalOpen}
-        setModalType={setModalType}
-      />
+      <img src="/assets/images/flower.png" alt="flower" className="flower" />
 
-      <footer id="contact">
-        <div className="content">
-          <h2>Thanks for visiting!</h2>
-          <p><span id="email"></span></p>
-        </div>
-        <div className="copyright">
-          <p>© <span id="year"></span> Carina Rivera. All Rights Reserved.</p>
-        </div>
+      <footer>
+        <div className="copyright"><p>© <span id="year">2025</span> Carina Rivera. All Rights Reserved.</p></div>
       </footer>
-
-      <Modal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        header={
-          modalType === 'veetrix'
-            ? 'Veetrix Case Study'
-            : modalType === 'chromeVA'
-            ? 'Chrome Voice Assistant Case Study'
-            : ''
-        }
-      >
-        {modalType === 'veetrix' && (
-          <>
-            <p>
-              Veetrix is a SaaS platform that empowers businesses to generate SEO-friendly website, blog, and
-              social media content using AI. 
-            </p>
-            <p>
-              It combines a seamless user experience with robust backend architecture, enabling users to log in,
-              manage profiles, generate optimized content, and upgrade to Pro subscriptions - all within an
-              intuitive web app.
-            </p>
-            <p>
-              I am the founder of Veetrix, and led the entire lifecycle of the project: from identifying the problem
-              and designing the solution, to building and deploying the platform.
-            </p>
-            <h3>
-              Problem & Pain Points Addressed
-            </h3>
-            <p>
-              Many small and medium-sized businesses struggle with:
-            </p>
-            <ul>
-              <li>
-                Generating high-quality, SEO-friendly content consistently.
-              </li>
-              <li>
-                Managing time and costs associated with outsourcing content creation.
-              </li>
-              <li>
-                Lacking technical expertise to use complex tools or manage freelancers.
-              </li>
-            </ul>
-            <p>
-              Veetrix addresses these by providing an easy-to-use, affordable, AI-powered platform that automates content creation and helps businesses improve their online presence.
-            </p>
-            <h3>
-              Why Veetrix is Beneficial
-            </h3>
-            <ul>
-              <li>
-                Saves time by generating ready-to-use content in seconds.
-              </li>
-              <li>
-                Reduces costs compared to hiring external writers.
-              </li>
-              <li>
-                Improves search engine visibility with SEO-optimized outputs.
-              </li>
-              <li>
-                Supports multiple content types (web, blog, social media), increasing flexibility.
-              </li>
-              <li>
-                Empowers businesses to focus on their core activities instead of content production.
-              </li>
-            </ul>
-            <h3>
-              My Role
-            </h3>
-            <p>
-              Founder, Designer & Full-Stack Software Engineer
-            </p>
-            <ul>
-              <li>
-                Conceived, designed, and executed the project from idea to deployment.
-              </li>
-              <li>
-                Architected the system: frontend, backend, database schema, and infrastructure.
-              </li>
-              <li>
-                Integrated third-party APIs securely and effectively.
-              </li>
-            </ul>
-            <h3>
-              Key Contributions
-            </h3>
-            <ul>
-              <li>
-                Designed & implemented the complete platform architecture (React + Supabase + OpenAI + Stripe).
-              </li>
-              <li>
-                Built responsive, accessible UI with React 19 and CSS.
-              </li>
-              <li>
-                Integrated OpenAI API for natural language generation.
-              </li>
-              <li>
-                Implemented authentication & authorization (Supabase Auth).
-              </li>
-              <li>
-                Created a usage-tracking system to enforce Free vs. Pro quotas.
-              </li>
-              <li>
-                Built Stripe integration for subscription management.
-              </li>
-              <li>
-                Deployed on Vercel with CI/CD workflow and production-ready configuration.
-              </li>
-              <li>
-                Designed database schema to support profiles, content history, subscriptions, and analytics.
-              </li>
-              <li>
-                Ensured security best practices (e.g., sensitive data management, SSRF protection).
-              </li>
-            </ul>
-            <h3>
-              Tech Stack
-            </h3>
-            <ul>
-              <li>
-                Frontend: React 19, React Router, HTML5, CSS3
-              </li>
-              <li>
-                Backend: Supabase (Postgres, Auth, Edge Functions), OpenAI API, Stripe API
-              </li>
-              <li>
-                Build & Deployment: Vercel, GitHub
-              </li>
-              <li>
-                Tools & Libraries: Axios, UUID, Date-fns, jsPDF, Web Speech API
-              </li>
-            </ul>
-            <h3>
-              Outcome & Impact
-            </h3>
-            <p>
-              Delivered a functional SaaS MVP enabling businesses to:
-            </p>
-            <ul>
-              <li>
-                Sign up, log in, and manage profiles.
-              </li>
-              <li>
-                Generate high-quality, SEO-friendly content within seconds.
-              </li>
-              <li>
-                Track usage & upgrade seamlessly from Free to Pro.
-              </li>
-              <li>
-                Save and view content history, boosting productivity & consistency.
-              </li>
-            </ul>
-            <h3>
-              Version Control
-            </h3>
-            <ul>
-              <li>
-                All code was version-controlled using Git and hosted on a private GitHub repository.
-              </li>
-              <li>
-                Used feature branches, pull requests, and CI/CD workflows to maintain code quality and deployment readiness.
-              </li>
-              <li>
-                Ensured reproducibility and transparency of development history for potential team collaboration.
-              </li>
-            </ul>
-            <h3>
-              Why It Was Built
-            </h3>
-            <p>
-              Veetrix demonstrates my ability to:
-            </p>
-            <ul>
-              <li>
-                Identify a market need and create a solution from concept to deployment.
-              </li>
-              <li>
-                Lead a project end-to-end: design, implementation, deployment.
-              </li>
-              <li>
-                Build scalable, secure, user-friendly SaaS platforms.
-              </li>
-              <li>
-                Integrate complex systems & APIs effectively.
-              </li>
-              <li>
-                Focus on business goals (e.g., monetization through subscriptions, SEO focus).
-              </li>
-            </ul>
-            <h3>
-              In The Works
-            </h3>
-            <ul>
-              <li>
-                Build a native WordPress integration using Application Passwords, allowing users to securely connect multiple websites and publish blog posts from Veetrix with a single click.
-              </li>
-              <li>
-                Developing a private Shopify app using Admin API Token (manual connect) to enable seamless blog publishing to multiple Shopify storefronts directly from Veetrix.
-              </li>
-              <li>
-                Setting up and connecting AWS infrastructure to receive and process large data payloads to support advanced content workflows.
-              </li>
-            </ul>
-          </>
-        )}
-
-        {modalType === 'chromeVA' && (
-          <>
-            <h3>
-              Overview
-            </h3>
-            <p>
-              The Chrome Voice Assistant is an open-source Chrome Extension that enables hands-free web browsing through natural voice commands. It empowers users to navigate the web, click, scroll, and interact - all without touching the keyboard or mouse - improving accessibility and productivity.
-            </p>
-            <h3>
-              Goals
-            </h3>
-            <ul>
-              <li>
-                Deliver an accessible and lightweight voice-driven browsing experience.
-              </li>
-              <li>
-                Provide a helpful tool for users with disabilities or mobility limitations.
-              </li>
-              <li>
-                Showcase expertise in browser extension development & web APIs.
-              </li>
-            </ul>
-            <h3>
-              My Role
-            </h3>
-            <ul>
-              <li>
-                UX/UI Design
-              </li>
-              <li>
-                Full development: JavaScript, HTML, CSS
-              </li>
-              <li>
-                Chrome Extension packaging and deployment
-              </li>
-              <li>
-                Documentation & open-source release
-              </li>
-            </ul>
-            <h3>
-              Technologies
-            </h3>
-            <ul>
-              <li>
-                JavaScript (ES6+)
-              </li>
-              <li>
-                Web Speech API
-              </li>
-              <li>
-                Chrome Extension API (Manifest V3)
-              </li>
-              <li>
-                Shadow DOM (for encapsulated UI)
-              </li>
-              <li>
-                HTML & CSS
-              </li>
-            </ul>
-            <h3>
-              Challenges & Solutions
-            </h3>
-            <p>
-              Challenge: Keep UI non-intrusive <br/>
-              Solution: Used Shadow DOM to isolate a minimal overlay
-            </p>
-            <p>
-              Challenge: Handle partial speech input<br/>
-              Solution: Provided live transcript feedback
-            </p>
-            <p>
-              Challenge: Manage permissions wisely<br/>
-              Solution: Requested only essential permissions
-            </p>
-            <p>
-              Challenge: Performance & accessibility<br/>
-              Solution: Optimized event listeners, ensured ARIA compliance
-            </p>
-            <h3>
-              Impact
-            </h3>
-            <ul>
-              <li>
-                Enhanced accessibility for users with limited mobility.
-              </li>
-              <li>
-                Improved browsing efficiency for power users.
-              </li>
-              <li>
-                Open-sourced for the developer community to extend & adapt.
-              </li>
-            </ul>
-            <h3>
-              GitHub Repository
-            </h3>
-            <p>
-              https://github.com/carina-codes/chrome-voice-assistant
-            </p>
-            <h3>
-              Key Features
-            </h3>
-            <ul>
-              <li>
-                Floating voice interface with clear feedback
-              </li>
-              <li>
-                Recognizes commands to: 
-                <ul>
-                  <li>
-                    Click links and buttons
-                  </li>
-                  <li>
-                    Scroll up/down
-                  </li>
-                  <li>
-                    Navigate back/forward
-                  </li>
-                  <li>
-                    Focus on input fields
-                  </li>
-                </ul>
-              </li>
-              <li>
-                Works seamlessly across most websites
-              </li>
-            </ul>
-            <h3>
-              Insights Gained
-            </h3>
-            <ul>
-              <li>
-                Chromes permissions model requires careful UX consideration.
-              </li>
-              <li>
-                Web Speech API performs well, but requires clear UX for errors and interim results.
-              </li>
-              <li>
-                Building accessibility-first features opens the door to more inclusive design.
-              </li>
-            </ul>
-            <h3>
-              Why It Matters
-            </h3>
-            <p>
-              This project solves a real-world problem: making the web more accessible and efficient. <br/>
-              It demonstrates my ability to deliver:
-            </p>
-            <ul>
-              <li>
-                Thoughtful UX/UI
-              </li>
-              <li>
-                Efficient, maintainable code
-              </li>
-              <li>
-                Innovative solutions to accessibility challenges
-              </li>
-            </ul>
-          </>
-        )}
-      </Modal>
     </>
   );
 }

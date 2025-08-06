@@ -1,98 +1,13 @@
-@media (max-width: 1050px) {
-  .project-nav.fixed a {
-    font-size: 16px;
-  }
-  header .content-container {
-    height: auto;
-  }
-}
-
-@media (max-width: 1000px) {
-  header .content {
-    width: 600px;
-    max-width: 100%;
-    flex-direction: column;
-    text-align: center;
-    gap: 15px;
-  }
-  header img {
-    height: 300px;
-    width: 300px;
-    object-fit: cover;
-    border-radius: 100%;
-    object-position: 50% 25%;
-  }
-  .project-nav a {
-    font-size: 16px;
-  }
-  .project-nav.fixed a {
-    font-size: 14px;
-  }
-  .project {
-    gap: 0;
-  }
-}
-
-@media (max-width: 880px) {
-  .desktop-menu {
-    display: none !important;
-  }
-  .mobile-menu {
-    display: block !important;
-  }
-  .project h2 {
-    font-size: 28px;
-  }
-  .custom-cursor {
-    display: none;
-  }
-}
-
 @media (max-width: 667px) {
-  #menu-modal {
-    right: 10px;
-    left: 10px;
-    width: calc(100% - 20px);
-    max-width: calc(100% - 20px);
-    margin: 0;
-  }
-  header img {
-    height: 200px;
-    width: 200px;
-    object-fit: cover;
-    border-radius: 100%;
-    object-position: 50% 25%;
-  }
-  h1, h1 span, footer h2 {
-    font-size: 36px;
-  }
-  .container {
-    padding: 0 10px;
-  }
-  nav .container {
-    padding: 0;
-  }
-  .project {
-    flex-direction: column;
-    gap: 0;
-    margin-bottom: 25px;
-  }
-  .project-nav.fixed {
-    max-width: 65%;
-  }
-  .project h2 {
-    font-size: 28px;
-  }
-  .project-visual img.front {
-    padding: 0px;
-  }
-  .certificates > img {
+  .flower {
+    right: 0;
+    position: absolute;
+    bottom: -10vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    height: 110vh;
     width: 100%;
-  }
-  .resume-section .content {
-    padding: 0 25px 35px;
-  }
-  .resume-section h2 {
-    font-size: 28px;
+    object-fit: cover;
   }
 }
