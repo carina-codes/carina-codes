@@ -4,7 +4,7 @@ import '../styles/responsive.css';
 import ClientWrapper from '../../components/ClientWrapper';
 
 export const metadata = {
-  title: 'Senior Full-Stack Engineer & Web Developer – Carina Rivera',
+  title: 'Senior Web Developer – Carina Rivera',
   description: 'Portfolio site of Carina Rivera showcasing projects and skills.',
 };
 
