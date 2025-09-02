@@ -9,18 +9,20 @@ export default function Home() {
           <div className="content-container">
             <div className="content">
               <div>
-                <img src="/assets/images/carina.jpg" alt="Carina Rivera" />
-              </div>
-              <div>
-                <h1>
-                  <span className="name">Carina Rivera</span><br />
-                  Senior Full-Stack Engineer<br />
-                  & <span>Creative Web Developer</span>
-                </h1>
-                <p>
-                  Welcome to my website, where I showcase some of my portfolio projects. My name is Carina, and I&apos;ve worked in tech for over 8 years — helping digital agencies, companies, and startups build high-performing, AI-integrated SaaS platforms and custom CMS solutions with a strong emphasis on user experience.
-                </p>
-                <a href="#projects" className="btn">View Projects</a>
+                <ul>
+                  <li>
+                    <span className="emoji">📚</span> 
+                    <a href="https://www.youtube.com/@carinacodes" target="_blank">Learn to <span>Code</span></a>
+                  </li>
+                  <li>
+                    <span className="emoji">💻</span> 
+                    <a href="https://mglagency.com/contact/" target="_blank">Start a <span>Web Project</span></a>
+                  </li>
+                  <li>
+                    <span className="emoji">☕</span> 
+                    <a href="https://cash.app/$carinacodes" target="_blank">Buy Me a <span>Coffee</span></a>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
