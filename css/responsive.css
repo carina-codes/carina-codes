@@ -1,0 +1,143 @@
+@media (max-width: 1000px) {
+  html {
+    scroll-padding-top: 69px;
+  }
+  .s-01 .row {
+    grid-template-columns: 1fr;
+  }
+  .s-03 .row {
+    grid-template-columns: 1fr;
+  }
+  .s-04 .row {
+    grid-template-columns: 1fr;
+  }
+  .s-04 .content {
+    border-bottom: 1px solid;
+  }
+  .s-04 .row > div:first-child {
+    border-right: 1px solid !important;
+  }
+  .s-04 .row > div {
+    min-height: 300px;
+  }
+  .s-04 .lg-text {
+    letter-spacing: -6px;
+    font-size: 6rem;
+  }
+  .s-04 .content h2 {
+    letter-spacing: -2px;
+    font-size: 2rem;
+  }
+  .s-05 h2 {
+    letter-spacing: -2px;
+    font-size: 2rem;
+  }
+  .s-06 .row {
+    grid-template-columns: 1fr;
+  }
+  .s-06 h3 {
+    letter-spacing: -4px;
+    font-size: 4rem;
+  }
+  .s-06 .row > div:last-child {
+    display: flex;
+    gap: 1rem;
+    padding: 24px;
+    padding-top: 0;
+    border-top: 1px solid;
+    padding-top: 24px;
+  }
+  .s-06 .content {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+  .s-06 .row > div:last-child {
+    justify-content: space-between;
+    align-items: center;
+  }
+  .s-06 h2 {
+    letter-spacing: -6px;
+    font-size: 6rem;
+  }
+  .s-07 .works-bg {
+    min-height: 50vh;
+    background-position: 60% !important;
+  }
+  .s-08 .row {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .s-08 .content h2 {
+    letter-spacing: -4px;
+    font-size: 4rem;
+  }
+  .s-08 .row > div:first-child .content {
+    padding-top: 65px;
+  }
+  .s-08 .row > div:last-child .content {
+    padding-bottom: 65px;
+  }
+  .s-09 .row {
+    grid-template-columns: 1fr;
+  }
+  .s-09 .row > div:first-child {
+    border-right: 1px solid !important;
+    border-bottom: 1px solid;
+    min-height: 250px;
+  }
+  .row > div:first-child {
+    border-right: 0 !important;
+  }
+  .container {
+    padding: 0px;
+  }
+  h1 {
+    letter-spacing: -12px;
+    font-size: 8rem;
+  }
+  h2 {
+    font-size: 2.5rem;
+    letter-spacing: -2px;
+  }
+  nav ul {
+    display: none;
+  }
+  .mobile-menu-button {
+    display: flex !important;
+  }
+  .mobile-menu-links.open {
+    display: block;
+  }
+  nav .row {
+    display: flex;
+    padding: 16px 24px;
+  }
+  nav .row > div:last-child {
+    display: inline-flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .logos {
+    gap: 25px;
+  }
+  .logo {
+    font-size: 1.5rem;
+  }
+  .s-03 .content, 
+  .s-05 .content, 
+  .s-09 .content {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+  .step h3 {
+    font-size: 2rem;
+    letter-spacing: -1px;
+  }
+  #process-steps h2 {
+    text-align: center;
+    padding: 0 0 50px;
+  }
+  #process-steps h2.pt-0 {
+    padding: 0;
+  }
+}
