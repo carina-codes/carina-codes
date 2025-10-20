@@ -62,6 +62,7 @@
   .s-07 .works-bg {
     min-height: 50vh;
     background-position: 60% !important;
+    background-size: 110%;
   }
   .s-08 .row {
     grid-template-columns: 1fr;
