@@ -255,6 +255,10 @@ nav .row div:last-child {
   transition: all 0.3s ease;
 }
 
+.mobile-menu-button span:nth-child(2) {
+  transition: all 0s ease;
+}
+
 .mobile-menu-button.active span:nth-child(1) {
   transform: rotate(45deg) translate(6px, 6px);
 }
@@ -361,31 +365,31 @@ section .content p {
 
 .s-04 .content.bg-01 {
   background-image: url('../assets/images/texture-1.jpg');
-  background-size: cover;
+  background-size: 300%;
   background-position: center;
 }
 
 .s-04 .content.bg-02 {
   background-image: url('../assets/images/texture-2.jpg');
-  background-size: cover;
+  background-size: 300%;
   background-position: center;
 }
 
 .s-04 .content.bg-03 {
   background-image: url('../assets/images/texture-3.jpg');
-  background-size: cover;
+  background-size: 150%;
   background-position: center;
 }
 
 .s-04 .content.bg-04 {
   background-image: url('../assets/images/texture-4.jpg');
-  background-size: cover;
+  background-size: 300%;
   background-position: center;
 }
 
 .bg-05 {
   background-image: url('../assets/images/texture-5.jpg');
-  background-size: cover;
+  background-size: 150%;
   background-position: center;
 }
 

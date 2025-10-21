@@ -62,7 +62,7 @@
   .s-07 .works-bg {
     min-height: 50vh;
     background-position: 60% !important;
-    background-size: 110%;
+    background-size: 120%;
   }
   .s-08 .row {
     grid-template-columns: 1fr;
@@ -84,7 +84,7 @@
   .s-09 .row > div:first-child {
     border-right: 1px solid !important;
     border-bottom: 1px solid;
-    min-height: 250px;
+    min-height: 100px;
   }
   .row > div:first-child {
     border-right: 0 !important;
@@ -140,5 +140,11 @@
   }
   #process-steps h2.pt-0 {
     padding: 0;
+  }
+  .s-04 .content.bg-01, 
+  .s-04 .content.bg-02, 
+  .s-04 .content.bg-03,
+  .s-04 .content.bg-04 {
+    background-size: 150%;
   }
 }
