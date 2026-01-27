@@ -547,6 +547,20 @@ section.s-08 .content p {
   overflow: hidden;
 }
 
+.flex-center {
+  align-items: center;
+  display: flex;
+}
+
+#contact h2 {
+  letter-spacing: -3px;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
 footer {
   text-align: center;
 }

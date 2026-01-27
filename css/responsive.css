@@ -147,4 +147,7 @@
   .s-04 .content.bg-04 {
     background-size: 150%;
   }
+  #contact .content {
+    padding-bottom: 0 !important;
+  }
 }
