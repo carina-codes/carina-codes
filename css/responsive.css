@@ -54,10 +54,16 @@
   .s-06 .row > div:last-child {
     justify-content: space-between;
     align-items: center;
+    padding-top: 65px;
+    padding-bottom: 65px;
   }
   .s-06 h2 {
-    letter-spacing: -6px;
-    font-size: 6rem;
+    letter-spacing: -3px;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 1.1;
   }
   .s-07 .works-bg {
     min-height: 50vh;
@@ -100,6 +106,9 @@
     font-size: 2.5rem;
     letter-spacing: -2px;
   }
+  section .content h2 {
+    padding-bottom: 16px;
+  }
   nav ul {
     display: none;
   }
@@ -136,7 +145,7 @@
   }
   #process-steps h2 {
     text-align: center;
-    padding: 0 0 50px;
+    padding: 0;
   }
   #process-steps h2.pt-0 {
     padding: 0;
@@ -148,6 +157,19 @@
     background-size: 150%;
   }
   #contact .content {
-    padding-bottom: 0 !important;
+    padding-bottom: 50px !important;
+  }
+  .s-03 .row, 
+  .s-06 .row, 
+  #project-list .row {
+    min-height: auto;
+  }
+  #contact h2 {
+    padding-bottom: 0;
+  }
+  #project-list h2 {
+    text-align: unset;
+    padding: 0;
+    opacity: .5;
   }
 }
