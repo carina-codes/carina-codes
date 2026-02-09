@@ -66,6 +66,10 @@ h2 {
   font-size: 3rem;
   font-weight: 500;
   line-height: 1.1;
+  letter-spacing: -10px;
+  font-size: 7rem;
+  font-weight: 500;
+  line-height: .8;
 }
 
 h2 span {
@@ -343,8 +347,14 @@ section .content p {
 }
 
 .s-03 .row {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   align-content: center;
+  min-height: 60vh;
+}
+
+.s-03 .content p {
+  width: 100%;
+  max-width: 700px;
 }
 
 .s-04 .row{
@@ -431,6 +441,7 @@ section .content p {
   display: flex;
   gap: 1rem;
   padding: 24px;
+  justify-content: space-between;
 }
 
 .s-06 h2 {
@@ -454,9 +465,9 @@ section .content p {
 .s-07 .works-bg{
   min-height: 75vh;
   background-color: #1c1c1c;
-  background-image: url('../assets/images/carina-full.jpg');
+  background-image: url('../assets/images/carina.jpg');
   background-size: cover;
-  background-position: top center;
+  background-position: 100% 25%;
   background-repeat: no-repeat;
   position: relative;
   overflow: hidden;
@@ -473,6 +484,10 @@ section .content p {
 .s-08 .content {
   width: 100%;
   max-width: 550px;
+}
+
+.s-08 .row > div:last-child .content {
+  padding-bottom: 100px;
 }
 
 .s-08 .content h2 {
@@ -510,6 +525,53 @@ section.s-08 .content p {
 
 .s-09 .row > div:last-child {
   align-content: center;
+}
+
+.s-10 .section-bg {
+  min-height: 50vh;
+  background-color: var(--black);
+  background-image: url('../assets/images/texture-5.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  filter: grayscale(10);
+}
+
+.work {
+  border: 1px solid;
+  border-bottom: 0;
+  height: 80vh;
+  width: 75%;
+  margin: auto;
+  margin-top: 100px;
+  overflow-y: scroll;
+}
+
+.work img {
+  filter: grayscale(1);
+  transition: all 0.2s;
+}
+
+.work:hover img {
+  filter: grayscale(0);
+}
+
+::-webkit-scrollbar {
+  width: 1px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; 
+}
+ 
+::-webkit-scrollbar-thumb {
+  background: #fff; 
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--white); 
 }
 
 #project-list h2 {
@@ -553,16 +615,38 @@ section.s-08 .content p {
 }
 
 #contact h2 {
-  letter-spacing: -3px;
-  margin-top: 0;
-  margin-bottom: 0;
-  font-size: 3rem;
+  letter-spacing: -10px;
+  font-size: 7rem;
   font-weight: 500;
-  line-height: 1.1;
+  line-height: .8;
+  padding-bottom: 0;
 }
 
 .s-05-01 .content {
   padding-bottom: 100px;
+}
+
+.content-cols {
+  display: flex;
+  gap: 50px;
+  margin-top: 24px;
+}
+
+.content-cols h3 {
+  letter-spacing: -3px;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+  padding-bottom: 16px;
+}
+
+.content-cols ul {
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 footer {
@@ -575,4 +659,8 @@ footer .content {
 
 footer .content p {
   padding: 0;
+}
+
+.d-only {
+  display: inline-flex;
 }
