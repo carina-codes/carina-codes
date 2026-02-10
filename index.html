@@ -544,20 +544,28 @@
       // Mobile Menu
       const menuButton = document.querySelector('.mobile-menu-button');
       const mobileMenu = document.querySelector('.mobile-menu-links');
+      const contactButton = document.querySelector('a.button[href="#contact"]');
 
       menuButton.addEventListener('click', () => {
-        menuButton.classList.toggle('active'); 
+        menuButton.classList.toggle('active');
         mobileMenu.classList.toggle('open');
       });
 
       const menuLinks = mobileMenu.querySelectorAll('a');
       menuLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          menuButton.classList.remove('active');
-          mobileMenu.classList.remove('open');
-        });
+        link.addEventListener('click', closeMenu);
       });
 
+      if (contactButton) {
+        contactButton.addEventListener('click', closeMenu);
+      }
+
+      function closeMenu() {
+        menuButton.classList.remove('active');
+        mobileMenu.classList.remove('open');
+      }
+
+      // Parallax background images
       const parallaxSections = [
         { selector: '.s-10 .section-bg', offsetDesktop: -1200, offsetMobile: -850 }, 
         { selector: '.s-04 .content.bg-01', offsetDesktop: -600, offsetMobile: -350 },
