@@ -1,286 +1,318 @@
-// Interactive Scripts for Carina's Landing Page
+// VS Code Portfolio Scripts for Carina's Landing Page
 
 document.addEventListener('DOMContentLoaded', () => {
-  initParticleCanvas();
-  initCursorGlow();
-  initTiltCard();
-  initTerminalSimulator();
-  initDynamicProgress();
+  initTabsAndExplorer();
+  initLineNumbers();
+  initSidebarToggle();
+  initInteractiveTerminal();
 });
 
 /* -----------------------------------------
-   1. Canvas Particle Network (Starfield)
+   1. Active File Data / Definitions
    ----------------------------------------- */
-function initParticleCanvas() {
-  const canvas = document.getElementById('particle-canvas');
-  if (!canvas) return;
-  
-  const ctx = canvas.getContext('2d');
-  let width = canvas.width = window.innerWidth;
-  let height = canvas.height = window.innerHeight;
-  
-  let particles = [];
-  const particleCount = Math.min(60, Math.floor((width * height) / 18000));
-  const connectionDistance = 110;
-  
-  const mouse = {
-    x: null,
-    y: null,
-    radius: 150
-  };
+const fileMetadata = {
+  'about.json': { id: 'about', lang: 'JSON', path: 'src > about.json' },
+  'skills.js': { id: 'skills', lang: 'JavaScript', path: 'src > skills.js' },
+  'projects.py': { id: 'projects', lang: 'Python', path: 'src > projects.py' },
+  'contact.md': { id: 'contact', lang: 'Markdown', path: 'src > contact.md' },
+  'package.json': { id: 'package', lang: 'JSON', path: 'package.json' },
+  'README.md': { id: 'readme', lang: 'Markdown', path: 'README.md' }
+};
 
-  class Particle {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.4;
-      this.vy = (Math.random() - 0.5) * 0.4;
-      this.radius = Math.random() * 2 + 1;
-      this.alpha = Math.random() * 0.5 + 0.2;
+// State trackers
+let openFiles = ['about.json'];
+let activeFile = 'about.json';
+
+/* -----------------------------------------
+   2. Tab Switching and Explorer Actions
+   ----------------------------------------- */
+function initTabsAndExplorer() {
+  const fileNodes = document.querySelectorAll('.tree-node[data-file]');
+  const tabsBar = document.getElementById('editor-tabs');
+  const breadcrumbs = document.getElementById('breadcrumbs-bar');
+  const langIndicator = document.getElementById('lang-indicator');
+
+  // Switch to a file
+  window.switchToFile = function(fileName) {
+    if (!fileMetadata[fileName]) return;
+
+    activeFile = fileName;
+
+    // 1. Add file to openFiles if not present
+    if (!openFiles.includes(fileName)) {
+      openFiles.push(fileName);
     }
 
-    update() {
-      // Speed adjustments
-      this.x += this.vx;
-      this.y += this.vy;
+    // 2. Render Tabs
+    renderTabs();
 
-      // Bounce on edges
-      if (this.x < 0 || this.x > width) this.vx *= -1;
-      if (this.y < 0 || this.y > height) this.vy *= -1;
-
-      // Mouse interactive repelling
-      if (mouse.x !== null && mouse.y !== null) {
-        const dx = this.x - mouse.x;
-        const dy = this.y - mouse.y;
-        const dist = Math.hypot(dx, dy);
-        
-        if (dist < mouse.radius) {
-          const force = (mouse.radius - dist) / mouse.radius;
-          const angle = Math.atan2(dy, dx);
-          this.x += Math.cos(angle) * force * 1.5;
-          this.y += Math.sin(angle) * force * 1.5;
-        }
-      }
-    }
-
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(139, 92, 246, ${this.alpha})`; // violet color
-      ctx.fill();
-    }
-  }
-
-  // Populate particles
-  function setupParticles() {
-    particles = [];
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
-    }
-  }
-
-  // Animation Loop
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
+    // 3. Switch Code Viewports
+    document.querySelectorAll('.code-content').forEach(el => el.classList.remove('active'));
     
-    // Update and draw particles
-    particles.forEach(p => {
-      p.update();
-      p.draw();
+    const targetCode = document.getElementById(`code-${fileMetadata[fileName].id}`);
+    if (targetCode) {
+      targetCode.classList.add('active');
+    }
+
+    // 4. Update Sidebar Node States
+    document.querySelectorAll('.tree-node[data-file]').forEach(node => {
+      if (node.getAttribute('data-file') === fileName) {
+        node.classList.add('active');
+      } else {
+        node.classList.remove('active');
+      }
     });
 
-    // Draw connecting lines
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const p1 = particles[i];
-        const p2 = particles[j];
-        const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+    // 5. Update Breadcrumbs and footer labels
+    breadcrumbs.innerHTML = fileMetadata[fileName].path.split(' > ').map(p => `<span>${p}</span>`).join(' &gt; ');
+    langIndicator.textContent = fileMetadata[fileName].lang;
 
-        if (dist < connectionDistance) {
-          const alpha = (1 - dist / connectionDistance) * 0.15;
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`; // cyan connect line
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
+    // 6. Regenerate Line Numbers
+    initLineNumbers();
+  };
+
+  // Render the Tab elements in the top bar
+  function renderTabs() {
+    tabsBar.innerHTML = '';
+    
+    openFiles.forEach(file => {
+      const meta = fileMetadata[file];
+      const iconClass = file.endsWith('.json') ? 'json-icon' :
+                        file.endsWith('.js') ? 'js-icon' :
+                        file.endsWith('.py') ? 'py-icon' : 'md-icon';
+      const iconText = file.endsWith('.json') ? '{ }' :
+                       file.endsWith('.js') ? 'JS' :
+                       file.endsWith('.py') ? 'Py' : 'M↓';
+
+      const tab = document.createElement('div');
+      tab.className = `tab ${file === activeFile ? 'active' : ''}`;
+      tab.setAttribute('data-file', file);
+
+      tab.innerHTML = `
+        <span class="file-icon ${iconClass}">${iconText}</span>
+        <span class="tab-label">${file}</span>
+        <span class="tab-close" data-close="${file}">&times;</span>
+      `;
+
+      // Tab click events
+      tab.addEventListener('click', (e) => {
+        if (e.target.classList.contains('tab-close') || e.target.hasAttribute('data-close')) {
+          e.stopPropagation();
+          closeFile(file);
+        } else {
+          switchToFile(file);
         }
-      }
+      });
+
+      tabsBar.appendChild(tab);
+    });
+  }
+
+  // Close an open tab
+  function closeFile(fileName) {
+    openFiles = openFiles.filter(f => f !== fileName);
+    
+    if (openFiles.length === 0) {
+      // If no tabs left open, open README.md or default
+      openFiles = ['README.md'];
+      activeFile = 'README.md';
+    } else if (activeFile === fileName) {
+      // If we closed the active file, switch to the last open tab
+      activeFile = openFiles[openFiles.length - 1];
     }
     
-    requestAnimationFrame(animate);
+    switchToFile(activeFile);
   }
 
-  // Handle Resize
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    setupParticles();
+  // File nodes in the explorer click
+  fileNodes.forEach(node => {
+    node.addEventListener('click', () => {
+      const fileName = node.getAttribute('data-file');
+      switchToFile(fileName);
+    });
   });
 
-  // Track Mouse movement for particles attraction/repel
-  window.addEventListener('mousemove', (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  });
-
-  window.addEventListener('mouseleave', () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-
-  setupParticles();
-  animate();
+  // Initial tab render
+  renderTabs();
 }
 
 /* -----------------------------------------
-   2. Cursor Glow Follower (Radial Background)
+   3. Line Numbers Generation
    ----------------------------------------- */
-function initCursorGlow() {
-  const glow = document.getElementById('cursor-glow');
-  if (!glow) return;
-
-  let currentX = window.innerWidth / 2;
-  let currentY = window.innerHeight / 2;
-  let targetX = currentX;
-  let targetY = currentY;
+function initLineNumbers() {
+  const lineNumbersContainer = document.getElementById('editor-line-numbers');
+  const activeViewport = document.querySelector('.code-content.active');
+  const lnCountIndicator = document.getElementById('ln-count');
   
-  // Damping factor for smooth interpolation
-  const ease = 0.08;
+  if (!lineNumbersContainer || !activeViewport) return;
 
-  window.addEventListener('mousemove', (e) => {
-    targetX = e.clientX;
-    targetY = e.clientY;
-  });
+  // Clear line numbers container
+  lineNumbersContainer.innerHTML = '';
+  
+  // Count lines based on text contents
+  const text = activeViewport.textContent || '';
+  const lines = text.split('\n');
+  const totalLines = lines.length;
 
-  function updatePosition() {
-    currentX += (targetX - currentX) * ease;
-    currentY += (targetY - currentY) * ease;
-    
-    glow.style.left = `${currentX}px`;
-    glow.style.top = `${currentY}px`;
-    
-    requestAnimationFrame(updatePosition);
+  for (let i = 1; i <= totalLines; i++) {
+    const lineNum = document.createElement('div');
+    lineNum.textContent = i;
+    lineNumbersContainer.appendChild(lineNum);
   }
+
+  lnCountIndicator.textContent = totalLines;
+}
+
+/* -----------------------------------------
+   4. Sidebar Explorer Toggles
+   ----------------------------------------- */
+function initSidebarToggle() {
+  const sidebar = document.getElementById('ide-sidebar');
+  const toggleBtn = document.getElementById('sidebar-toggle-btn');
+  const explorerIcon = document.querySelector('.activity-icon[title="Explorer"]');
+
+  function toggleSidebar() {
+    sidebar.classList.toggle('collapsed');
+    if (sidebar.classList.contains('collapsed')) {
+      toggleBtn.innerHTML = '&#9654;'; // right arrow
+      explorerIcon.classList.remove('active');
+    } else {
+      toggleBtn.innerHTML = '&#9664;'; // left arrow
+      explorerIcon.classList.add('active');
+    }
+  }
+
+  if (toggleBtn) toggleBtn.addEventListener('click', toggleSidebar);
+  if (explorerIcon) explorerIcon.addEventListener('click', toggleSidebar);
+
+  // Mobile drawer listener (clicking on activity buttons toggles active state)
+  const allActivityIcons = document.querySelectorAll('.activity-icon');
+  allActivityIcons.forEach(icon => {
+    if (icon.getAttribute('title') !== 'Explorer' && icon.getAttribute('title') !== 'Settings') {
+      icon.addEventListener('click', () => {
+        // Toggle other sidebar content or collapse
+        sidebar.classList.add('collapsed');
+        toggleBtn.innerHTML = '&#9654;';
+        explorerIcon.classList.remove('active');
+        
+        // Visual indicator active
+        allActivityIcons.forEach(i => i.classList.remove('active'));
+        icon.classList.add('active');
+      });
+    }
+  });
+}
+
+/* -----------------------------------------
+   5. Interactive CLI Terminal
+   ----------------------------------------- */
+function initInteractiveTerminal() {
+  const cliInput = document.getElementById('cli-input');
+  const cliLog = document.getElementById('cli-log');
+  const terminalScreen = document.getElementById('terminal-screen');
   
-  updatePosition();
-}
+  if (!cliInput || !cliLog) return;
 
-/* -----------------------------------------
-   3. 3D Tilt Card Effect
-   ----------------------------------------- */
-function initTiltCard() {
-  const card = document.getElementById('tilt-card');
-  if (!card) return;
-
-  const tiltLimit = 15; // Max angle in degrees
-
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    
-    // Relative coordinates inside the card (-0.5 to 0.5)
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    
-    // Calculate rotation angles
-    const rotateY = x * tiltLimit * 2;
-    const rotateX = -y * tiltLimit * 2; // Inverted Y-axis
-    
-    // Apply styling transformation
-    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    card.style.transition = 'transform 0.1s cubic-bezier(0.25, 1, 0.5, 1)';
-  });
-
-  card.addEventListener('mouseleave', () => {
-    // Reset to flat
-    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
-    card.style.transition = 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)';
-  });
-}
-
-/* -----------------------------------------
-   4. Simulated Developer Terminal Typewriter
-   ----------------------------------------- */
-function initTerminalSimulator() {
-  const outputEl = document.getElementById('terminal-output');
-  if (!outputEl) return;
-
-  const logs = [
-    'npm run build:cool-shit',
-    'fetching inspiration.json...',
-    'bundling dreams and creativity...',
-    'transpiling future features...',
-    'injecting awesomeness into css...',
-    'compiling modern_design.wasm...',
-    'checking vibe index... 100% OK',
-    'status: ready for deployment',
-    'carina_codes --active'
+  // Custom dev jokes
+  const jokes = [
+    "Why do programmers wear glasses? Because they can't C#.",
+    "There are 10 kinds of people in this world: Those who understand binary, and those who don't.",
+    "['hip', 'hip'] (hip hip array!)",
+    "A SQL query goes into a bar, walks up to two tables and asks, 'Can I join you?'",
+    "How many programmers does it take to change a light bulb? None, that's a hardware problem."
   ];
 
-  let logIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let currentText = '';
-  
-  function type() {
-    const fullText = logs[logIndex];
+  // Command response map
+  const runCommand = (commandString) => {
+    const command = commandString.trim().toLowerCase();
     
-    if (isDeleting) {
-      currentText = fullText.substring(0, charIndex - 1);
-      charIndex--;
-    } else {
-      currentText = fullText.substring(0, charIndex + 1);
-      charIndex++;
+    // Command logger output helper
+    const logOutput = (text, isError = false) => {
+      const div = document.createElement('div');
+      if (isError) div.style.color = '#ef4444';
+      div.innerHTML = text;
+      cliLog.appendChild(div);
+    };
+
+    // Print command input
+    const inputEcho = document.createElement('div');
+    inputEcho.innerHTML = `<span class="terminal-prompt">carina-codes $</span> ${commandString}`;
+    cliLog.appendChild(inputEcho);
+
+    if (command === '') return;
+
+    switch (command) {
+      case 'help':
+        logOutput('Available commands:');
+        logOutput('  <span class="code-highlight">about</span>     - Open and view about.json (Bio)');
+        logOutput('  <span class="code-highlight">skills</span>    - Open and view skills.js (Stack)');
+        logOutput('  <span class="code-highlight">projects</span>  - Open and view projects.py (Workspace details)');
+        logOutput('  <span class="code-highlight">contact</span>   - Open and view contact.md (Links)');
+        logOutput('  <span class="code-highlight">clear</span>     - Clear terminal logs');
+        logOutput('  <span class="code-highlight">repo</span>      - Go to project GitHub repository');
+        logOutput('  <span class="code-highlight">joke</span>      - Print a random developer joke');
+        break;
+
+      case 'about':
+      case 'bio':
+      case 'info':
+        logOutput('Opening about.json in editor...');
+        switchToFile('about.json');
+        break;
+
+      case 'skills':
+      case 'tech':
+      case 'stack':
+        logOutput('Opening skills.js in editor...');
+        switchToFile('skills.js');
+        break;
+
+      case 'projects':
+      case 'work':
+        logOutput('Opening projects.py in editor...');
+        switchToFile('projects.py');
+        break;
+
+      case 'contact':
+      case 'social':
+        logOutput('Opening contact.md in editor...');
+        switchToFile('contact.md');
+        break;
+
+      case 'clear':
+      case 'cls':
+        cliLog.innerHTML = '';
+        break;
+
+      case 'repo':
+      case 'github':
+        logOutput('Navigating to GitHub repository <a href="https://github.com/carina-codes" target="_blank" style="color: #388bfd">github.com/carina-codes</a>...');
+        window.open('https://github.com/carina-codes', '_blank');
+        break;
+
+      case 'joke':
+        const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
+        logOutput(`💬 ${randomJoke}`);
+        break;
+
+      default:
+        logOutput(`bash: command not found: ${command}. Type <span class="code-highlight">help</span> to view lists.`, true);
     }
 
-    outputEl.textContent = currentText;
+    // Scroll to bottom of terminal
+    terminalScreen.scrollTop = terminalScreen.scrollHeight;
+  };
 
-    let typingSpeed = isDeleting ? 25 : 65;
-
-    // Command lines might type a bit slower for realistic terminal feel
-    if (!isDeleting && fullText.startsWith('npm')) {
-      typingSpeed = 85;
+  cliInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const cmdText = cliInput.value;
+      runCommand(cmdText);
+      cliInput.value = '';
     }
+  });
 
-    if (!isDeleting && charIndex === fullText.length) {
-      // Pause at full text
-      typingSpeed = 1800;
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      logIndex = (logIndex + 1) % logs.length;
-      // Pause before typing next line
-      typingSpeed = 500;
-    }
-
-    setTimeout(type, typingSpeed);
-  }
-
-  // Initial call
-  setTimeout(type, 1000);
-}
-
-/* -----------------------------------------
-   5. Dynamic Progress Bar Animation
-   ----------------------------------------- */
-function initDynamicProgress() {
-  const progressBar = document.getElementById('progress-bar-fill');
-  const percentVal = document.getElementById('percent-val');
-  if (!progressBar || !percentVal) return;
-
-  // Pulse value or slowly rise over time to make it feel "active"
-  let progress = 87;
-  
-  setInterval(() => {
-    // Random fluctuations representing active compiling progress
-    const change = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 2));
-    progress += change;
-    
-    // Bound progress between 85% and 98% (never reaches 100% while under construction!)
-    if (progress < 85) progress = 85;
-    if (progress > 98) progress = 98;
-    
-    progressBar.style.width = `${progress}%`;
-    percentVal.textContent = `${progress}%`;
-  }, 3500);
+  // Autocomplete typing command line prompt focus
+  terminalScreen.addEventListener('click', () => {
+    cliInput.focus();
+  });
 }
