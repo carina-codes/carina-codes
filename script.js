@@ -514,14 +514,14 @@ function initActivityBarInteractions() {
     
     const outputPane = document.getElementById('pane-output');
     if (outputPane) {
-      outputPane.innerHTML = `<span style="color: #ff79c6;">[compiler] Running python projects.py...</span><br>`;
+      outputPane.innerHTML = `<span class="run-compiler">[compiler] Running python projects.py...</span><br>`;
       
       const lines = [
         `[load] resolving module dependencies...`,
         `[load] import sys, time, json`,
         `[exec] class ActiveWorkspace initialized.`,
-        `<span style="color: #50fa7b;">&gt; Carina is currently working...</span>`,
-        `<span style="color: #50fa7b;">&gt; Stay tuned, amazing things are coming.</span>`,
+        `<span class="run-stdout">&gt; Carina is currently working...</span>`,
+        `<span class="run-stdout">&gt; Stay tuned, amazing things are coming.</span>`,
         `[exec] Process finished with exit status 0`
       ];
 

@@ -909,3 +909,19 @@ body.theme-light-mode ::-webkit-scrollbar-track {
 body.theme-light-mode .debug-view {
   color: #0451a5; /* Deep readable blue for light background */
 }
+
+.run-compiler {
+  color: #ff79c6;
+}
+
+.run-stdout {
+  color: #50fa7b;
+}
+
+body.theme-light-mode .run-compiler {
+  color: #a31515; /* Clean readable dark red */
+}
+
+body.theme-light-mode .run-stdout {
+  color: #098658; /* Deep readable green */
+}
