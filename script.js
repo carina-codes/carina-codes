@@ -290,7 +290,7 @@ function initInteractiveTerminal() {
 
       case 'repo':
       case 'github':
-        logOutput('Navigating to GitHub repository <a href="https://github.com/carina-codes" target="_blank" style="color: #ff79c6">github.com/carina-codes</a>...');
+        logOutput('Navigating to GitHub repository <a href="https://github.com/carina-codes" target="_blank" class="editor-link">github.com/carina-codes</a>...');
         window.open('https://github.com/carina-codes', '_blank');
         break;
 
@@ -476,7 +476,7 @@ function initActivityBarInteractions() {
     if (tabHeader) tabHeader.click();
     
     const div = document.createElement('div');
-    div.innerHTML = `<br><span style="color: #ff79c6;">[system-event] Executing ${actionName}...</span><br>${contentHtml}<br>`;
+    div.innerHTML = `<br><span class="run-compiler">[system-event] Executing ${actionName}...</span><br>${contentHtml}<br>`;
     cliLog.appendChild(div);
     
     if (terminalScreen) {
@@ -489,9 +489,9 @@ function initActivityBarInteractions() {
     searchIcon.addEventListener('click', () => {
       switchTabAndPrint(termHeaderTerminal, 'workspace search', 
         `Searching for occurrences of 'Carina'...<br>` + 
-        `  - <span style="color: #ff79c6;">about.json</span>: "name": "Carina"<br>` + 
-        `  - <span style="color: #ff79c6;">skills.js</span>: name: 'Carina'<br>` + 
-        `  - <span style="color: #ff79c6;">projects.py</span>: self.owner = "Carina"<br>` + 
+        `  - <span class="run-compiler">about.json</span>: "name": "Carina"<br>` + 
+        `  - <span class="run-compiler">skills.js</span>: name: 'Carina'<br>` + 
+        `  - <span class="run-compiler">projects.py</span>: self.owner = "Carina"<br>` + 
         `Found 3 results. Run <span class="code-highlight">help</span> to view files.`
       );
     });
@@ -501,7 +501,7 @@ function initActivityBarInteractions() {
   if (gitIcon) {
     gitIcon.addEventListener('click', () => {
       switchTabAndPrint(termHeaderTerminal, 'git status',
-        `<span style="color: #6a9955;">On branch main</span><br>` +
+        `<span class="git-branch-info">On branch main</span><br>` +
         `Your branch is up to date with 'origin/main'.<br>` +
         `nothing to commit, working tree clean (everything is safe on GitHub!)`
       );

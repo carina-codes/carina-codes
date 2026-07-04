@@ -925,3 +925,27 @@ body.theme-light-mode .run-compiler {
 body.theme-light-mode .run-stdout {
   color: #098658; /* Deep readable green */
 }
+
+.git-branch-info {
+  color: #6a9955;
+}
+
+body.theme-light-mode .git-branch-info {
+  color: #098658; /* Deep readable green for git output */
+}
+
+body.theme-light-mode .line-numbers {
+  border-right: 1px solid var(--border-color);
+}
+
+body.theme-light-mode .terminal-tabs {
+  border-bottom: 1px solid var(--border-color);
+}
+
+body.theme-light-mode .editor-link {
+  color: #0066cc;
+}
+
+body.theme-light-mode .output-view {
+  color: #5c3e6b !important;
+}
