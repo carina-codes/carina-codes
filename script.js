@@ -80,7 +80,7 @@ function initTabsAndExplorer() {
       const iconClass = file.endsWith('.json') ? 'json-icon' :
                         file.endsWith('.js') ? 'js-icon' :
                         file.endsWith('.py') ? 'py-icon' : 'md-icon';
-      const iconText = file.endsWith('.json') ? '{ }' :
+      const iconText = file.endsWith('.json') ? '{}' :
                        file.endsWith('.js') ? 'JS' :
                        file.endsWith('.py') ? 'Py' : 'M↓';
 

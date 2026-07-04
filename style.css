@@ -278,14 +278,18 @@ body, html {
 
 .file-icon {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  width: 16px;
+  font-size: 0.65rem;
+  width: 18px;
   height: 16px;
   border-radius: 3px;
   display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   font-weight: bold;
+  white-space: nowrap;
+  line-height: 1;
 }
 
 .json-icon { color: #ff79c6; }
