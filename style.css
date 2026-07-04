@@ -624,7 +624,7 @@ body.theme-light-mode .layout-btn:hover {
     position: absolute;
     left: 48px;
     top: 35px;
-    bottom: 22px;
+    bottom: 0;
     z-index: 99;
     width: 220px;
     box-shadow: 10px 0 30px rgba(0, 0, 0, 0.6);
