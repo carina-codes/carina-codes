@@ -661,6 +661,9 @@ body.theme-light-mode .layout-btn:hover {
     padding: 24px;
     width: 95%;
   }
+  .footer-right span:not(#lang-indicator) {
+    display: none;
+  }
 }
 
 /* Terminal Panes toggles */
