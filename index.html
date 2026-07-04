@@ -40,9 +40,24 @@
       <!-- Right side: Layout buttons -->
       <div class="header-right">
         <div class="window-layout-controls">
-          <span class="layout-btn">&#9645;</span>
-          <span class="layout-btn">&#9646;</span>
-          <span class="layout-btn">&#9647;</span>
+          <span class="layout-btn" title="Toggle Sidebar">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1.5" y="1.5" width="13" height="13" rx="2" />
+              <path d="M5.5 1.5v13" />
+            </svg>
+          </span>
+          <span class="layout-btn" title="Toggle Terminal">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1.5" y="1.5" width="13" height="13" rx="2" />
+              <path d="M1.5 10.5h13" />
+            </svg>
+          </span>
+          <span class="layout-btn" title="Cycle Theme">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1.5" y="1.5" width="13" height="13" rx="2" />
+              <path d="M10.5 1.5v13" />
+            </svg>
+          </span>
         </div>
       </div>
     </header>
@@ -237,27 +252,69 @@
         </footer>
 
         <!-- 3. BOTTOM TERMINAL PANEL -->
-        <div class="ide-terminal">
-          <div class="terminal-tabs">
-            <span class="term-tab">Problems</span>
-            <span class="term-tab">Output</span>
-            <span class="term-tab">Debug Console</span>
-            <span class="term-tab active">Terminal</span>
+        <div class="ide-terminal" id="ide-terminal">
+          <div class="terminal-tabs" id="terminal-tab-headers">
+            <span class="term-tab" data-pane="pane-problems">Problems</span>
+            <span class="term-tab" data-pane="pane-output">Output</span>
+            <span class="term-tab" data-pane="pane-debug">Debug Console</span>
+            <span class="term-tab active" data-pane="pane-terminal">Terminal</span>
           </div>
           <div class="terminal-body" id="terminal-screen">
-            <div class="terminal-log-output" id="cli-log">
-              <div>Vite Dev Server running at http://localhost:5173/</div>
-              <div>Type <span class="code-highlight">help</span> to list available commands.</div>
-              <br>
+            <!-- Terminal shell pane -->
+            <div id="pane-terminal" class="terminal-pane active">
+              <div class="terminal-log-output" id="cli-log">
+                <div>Vite Dev Server running at http://localhost:5173/</div>
+                <div>Type <span class="code-highlight">help</span> to list available commands.</div>
+                <br>
+              </div>
+              <div class="terminal-input-line">
+                <span class="terminal-prompt">carina-codes $</span>
+                <input type="text" id="cli-input" autofocus autocomplete="off" spellcheck="false">
+              </div>
             </div>
-            <div class="terminal-input-line">
-              <span class="terminal-prompt">carina-codes $</span>
-              <input type="text" id="cli-input" autofocus autocomplete="off" spellcheck="false">
+            <!-- Problems view pane -->
+            <div id="pane-problems" class="terminal-pane">
+              <div class="problems-view" style="color: #6a9955; font-family: var(--font-mono);">
+                ✓ No diagnostics or syntax issues detected in 6 open files.
+              </div>
+            </div>
+            <!-- Output view pane -->
+            <div id="pane-output" class="terminal-pane">
+              <div class="output-view" style="color: #9076a0; font-family: var(--font-mono);">
+                [system-log] Initializing Carina Studio Code...<br>
+                [system-log] Port 5173 listening for development server...<br>
+                [system-log] HMR (Hot Module Replacement) connected.<br>
+                [system-log] Build target: dist/index.html [SUCCESS]
+              </div>
+            </div>
+            <!-- Debug console pane -->
+            <div id="pane-debug" class="terminal-pane">
+              <div class="debug-view" style="color: #8be9fd; font-family: var(--font-mono);">
+                &gt; debug session initialized.<br>
+                &gt; carina.isCool() == true<br>
+                &gt; carina.buildingCoolShit == true<br>
+                &gt; type commands in terminal to test.
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Connection Terminated Overlay -->
+  <div id="terminated-overlay" class="terminated-overlay">
+    <div class="terminated-box">
+      <h3>Carina Studio Code</h3>
+      <p>Workspace connection closed.</p>
+      <button class="btn-restore" id="reopen-workspace-btn">Reopen Workspace</button>
+    </div>
+  </div>
+
+  <!-- Minimized Restore Dock -->
+  <div id="minimized-dock">
+    <span class="dock-restore-btn">&#9645;</span>
+    <span>Restore Carina Studio Code</span>
   </div>
 
   <script type="module" src="./script.js"></script>

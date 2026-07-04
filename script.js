@@ -5,6 +5,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initLineNumbers();
   initSidebarToggle();
   initInteractiveTerminal();
+  initTerminalTabs();
+  initWindowControls();
+  initLayoutControls();
+  initActivityBarInteractions();
 });
 
 /* -----------------------------------------
@@ -22,6 +26,7 @@ const fileMetadata = {
 // State trackers
 let openFiles = ['about.json'];
 let activeFile = 'about.json';
+let currentTheme = 'dracula-pink'; // 'dracula-pink', 'dracula-black', 'theme-light-mode'
 
 /* -----------------------------------------
    2. Tab Switching and Explorer Actions
@@ -171,36 +176,19 @@ function initSidebarToggle() {
   const toggleBtn = document.getElementById('sidebar-toggle-btn');
   const explorerIcon = document.querySelector('.activity-icon[title="Explorer"]');
 
-  function toggleSidebar() {
+  window.toggleSidebar = function() {
     sidebar.classList.toggle('collapsed');
     if (sidebar.classList.contains('collapsed')) {
-      toggleBtn.innerHTML = '&#9654;'; // right arrow
+      if (toggleBtn) toggleBtn.innerHTML = '&#9654;'; // right arrow
       explorerIcon.classList.remove('active');
     } else {
-      toggleBtn.innerHTML = '&#9664;'; // left arrow
+      if (toggleBtn) toggleBtn.innerHTML = '&#9664;'; // left arrow
       explorerIcon.classList.add('active');
     }
-  }
+  };
 
   if (toggleBtn) toggleBtn.addEventListener('click', toggleSidebar);
   if (explorerIcon) explorerIcon.addEventListener('click', toggleSidebar);
-
-  // Mobile drawer listener (clicking on activity buttons toggles active state)
-  const allActivityIcons = document.querySelectorAll('.activity-icon');
-  allActivityIcons.forEach(icon => {
-    if (icon.getAttribute('title') !== 'Explorer' && icon.getAttribute('title') !== 'Settings') {
-      icon.addEventListener('click', () => {
-        // Toggle other sidebar content or collapse
-        sidebar.classList.add('collapsed');
-        toggleBtn.innerHTML = '&#9654;';
-        explorerIcon.classList.remove('active');
-        
-        // Visual indicator active
-        allActivityIcons.forEach(i => i.classList.remove('active'));
-        icon.classList.add('active');
-      });
-    }
-  });
 }
 
 /* -----------------------------------------
@@ -229,7 +217,7 @@ function initInteractiveTerminal() {
     // Command logger output helper
     const logOutput = (text, isError = false) => {
       const div = document.createElement('div');
-      if (isError) div.style.color = '#ef4444';
+      if (isError) div.style.color = '#ff5555';
       div.innerHTML = text;
       cliLog.appendChild(div);
     };
@@ -251,6 +239,7 @@ function initInteractiveTerminal() {
         logOutput('  <span class="code-highlight">clear</span>     - Clear terminal logs');
         logOutput('  <span class="code-highlight">repo</span>      - Go to project GitHub repository');
         logOutput('  <span class="code-highlight">joke</span>      - Print a random developer joke');
+        logOutput('  <span class="code-highlight">run</span>       - Run python build script simulation');
         break;
 
       case 'about':
@@ -286,13 +275,17 @@ function initInteractiveTerminal() {
 
       case 'repo':
       case 'github':
-        logOutput('Navigating to GitHub repository <a href="https://github.com/carina-codes" target="_blank" style="color: #388bfd">github.com/carina-codes</a>...');
+        logOutput('Navigating to GitHub repository <a href="https://github.com/carina-codes" target="_blank" style="color: #ff79c6">github.com/carina-codes</a>...');
         window.open('https://github.com/carina-codes', '_blank');
         break;
 
       case 'joke':
         const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
         logOutput(`💬 ${randomJoke}`);
+        break;
+
+      case 'run':
+        window.triggerRunAndDebug();
         break;
 
       default:
@@ -311,8 +304,228 @@ function initInteractiveTerminal() {
     }
   });
 
-  // Autocomplete typing command line prompt focus
+  // Focus terminal prompt on click
   terminalScreen.addEventListener('click', () => {
-    cliInput.focus();
+    if (document.activeElement !== cliInput) {
+      cliInput.focus();
+    }
   });
+}
+
+/* -----------------------------------------
+   6. Terminal Tabs Switching
+   ----------------------------------------- */
+function initTerminalTabs() {
+  const tabs = document.querySelectorAll('.term-tab');
+  
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Toggle Tab headers active states
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      // Toggle Active Pane window content
+      const targetPaneId = tab.getAttribute('data-pane');
+      document.querySelectorAll('.terminal-pane').forEach(pane => {
+        pane.classList.remove('active');
+      });
+
+      const targetPane = document.getElementById(targetPaneId);
+      if (targetPane) {
+        targetPane.classList.add('active');
+        
+        // Auto focus CLI terminal if chosen
+        if (targetPaneId === 'pane-terminal') {
+          const cliInput = document.getElementById('cli-input');
+          if (cliInput) cliInput.focus();
+        }
+      }
+    });
+  });
+}
+
+/* -----------------------------------------
+   7. Window Control Dot Click Actions
+   ----------------------------------------- */
+function initWindowControls() {
+  const closeBtn = document.querySelector('.control-dot.close');
+  const minimizeBtn = document.querySelector('.control-dot.minimize');
+  const expandBtn = document.querySelector('.control-dot.expand');
+  
+  const wrapper = document.querySelector('.ide-wrapper');
+  const termOverlay = document.getElementById('terminated-overlay');
+  const restoreBtn = document.getElementById('reopen-workspace-btn');
+  const minDock = document.getElementById('minimized-dock');
+
+  // Close connection overlay triggers
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      termOverlay.classList.add('active');
+    });
+  }
+
+  if (restoreBtn) {
+    restoreBtn.addEventListener('click', () => {
+      termOverlay.classList.remove('active');
+    });
+  }
+
+  // Minimize actions
+  if (minimizeBtn) {
+    minimizeBtn.addEventListener('click', () => {
+      wrapper.classList.add('minimized');
+      minDock.classList.add('active');
+    });
+  }
+
+  if (minDock) {
+    minDock.addEventListener('click', () => {
+      wrapper.classList.remove('minimized');
+      minDock.classList.remove('active');
+    });
+  }
+
+  // Expand standard Fullscreen triggers
+  if (expandBtn) {
+    expandBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+  }
+}
+
+/* -----------------------------------------
+   8. Top Layout Grid Controls
+   ----------------------------------------- */
+function initLayoutControls() {
+  const layoutBtns = document.querySelectorAll('.layout-btn');
+  const terminal = document.getElementById('ide-terminal');
+
+  if (layoutBtns.length >= 3) {
+    // Button 1: Toggle Sidebar Explorer
+    layoutBtns[0].addEventListener('click', () => {
+      window.toggleSidebar();
+    });
+
+    // Button 2: Toggle Terminal Panel
+    layoutBtns[1].addEventListener('click', () => {
+      if (terminal.style.display === 'none') {
+        terminal.style.display = 'flex';
+      } else {
+        terminal.style.display = 'none';
+      }
+    });
+
+    // Button 3: Theme Switcher
+    layoutBtns[2].addEventListener('click', () => {
+      window.cycleThemes();
+    });
+  }
+
+  // Global cycle theme helper
+  window.cycleThemes = function() {
+    const body = document.body;
+    body.classList.remove('theme-dracula-pink', 'theme-dracula-black', 'theme-light-mode');
+    
+    if (currentTheme === 'dracula-pink') {
+      currentTheme = 'dracula-black';
+      body.classList.add('theme-dracula-black');
+    } else if (currentTheme === 'dracula-black') {
+      currentTheme = 'theme-light-mode';
+      body.classList.add('theme-light-mode');
+    } else {
+      currentTheme = 'dracula-pink';
+      body.classList.add('theme-dracula-pink');
+    }
+  };
+}
+
+/* -----------------------------------------
+   9. Activity Bar Interactive Click Handlers
+   ----------------------------------------- */
+function initActivityBarInteractions() {
+  const searchIcon = document.querySelector('.activity-icon[title="Search"]');
+  const gitIcon = document.querySelector('.activity-icon[title="Source Control"]');
+  const debugIcon = document.querySelector('.activity-icon[title="Run and Debug"]');
+  const settingsIcon = document.querySelector('.activity-icon[title="Settings"]');
+
+  const cliLog = document.getElementById('cli-log');
+  const terminalScreen = document.getElementById('terminal-screen');
+  const termHeaderTerminal = document.querySelector('[data-pane="pane-terminal"]');
+  const termHeaderOutput = document.querySelector('[data-pane="pane-output"]');
+
+  const switchTabAndPrint = (tabHeader, actionName, contentHtml) => {
+    if (tabHeader) tabHeader.click();
+    
+    const div = document.createElement('div');
+    div.innerHTML = `<br><span style="color: #ff79c6;">[system-event] Executing ${actionName}...</span><br>${contentHtml}<br>`;
+    cliLog.appendChild(div);
+    
+    if (terminalScreen) {
+      terminalScreen.scrollTop = terminalScreen.scrollHeight;
+    }
+  };
+
+  // Click Search Icon
+  if (searchIcon) {
+    searchIcon.addEventListener('click', () => {
+      switchTabAndPrint(termHeaderTerminal, 'workspace search', 
+        `Searching for occurrences of 'Carina'...<br>` + 
+        `  - <span style="color: #ff79c6;">about.json</span>: "name": "Carina"<br>` + 
+        `  - <span style="color: #ff79c6;">skills.js</span>: name: 'Carina'<br>` + 
+        `  - <span style="color: #ff79c6;">projects.py</span>: self.owner = "Carina"<br>` + 
+        `Found 3 results. Run <span class="code-highlight">help</span> to view files.`
+      );
+    });
+  }
+
+  // Click Source Control Icon (Git simulation)
+  if (gitIcon) {
+    gitIcon.addEventListener('click', () => {
+      switchTabAndPrint(termHeaderTerminal, 'git status',
+        `<span style="color: #6a9955;">On branch main</span><br>` +
+        `Your branch is up to date with 'origin/main'.<br>` +
+        `nothing to commit, working tree clean (everything is safe on GitHub!)`
+      );
+    });
+  }
+
+  // Run & Debug script execution simulator
+  window.triggerRunAndDebug = function() {
+    if (termHeaderOutput) termHeaderOutput.click();
+    
+    const outputPane = document.getElementById('pane-output');
+    if (outputPane) {
+      outputPane.innerHTML = `<span style="color: #ff79c6;">[compiler] Running python projects.py...</span><br>`;
+      
+      const lines = [
+        `[load] resolving module dependencies...`,
+        `[load] import sys, time, json`,
+        `[exec] class ActiveWorkspace initialized.`,
+        `<span style="color: #50fa7b;">&gt; Carina is currently working...</span>`,
+        `<span style="color: #50fa7b;">&gt; Stay tuned, amazing things are coming.</span>`,
+        `[exec] Process finished with exit status 0`
+      ];
+
+      lines.forEach((line, index) => {
+        setTimeout(() => {
+          outputPane.innerHTML += `<div>${line}</div>`;
+        }, (index + 1) * 350);
+      });
+    }
+  };
+
+  if (debugIcon) {
+    debugIcon.addEventListener('click', triggerRunAndDebug);
+  }
+
+  // Settings click cycles themes
+  if (settingsIcon) {
+    settingsIcon.addEventListener('click', () => {
+      window.cycleThemes();
+    });
+  }
 }

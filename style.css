@@ -126,10 +126,29 @@ body, html {
 
 .window-layout-controls {
   display: flex;
-  gap: 12px;
+  gap: 4px;
+  align-items: center;
+}
+
+.layout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
   color: var(--text-muted);
-  font-size: 0.95rem;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.layout-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-active);
+}
+
+body.theme-light-mode .layout-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
 }
 
 @media (max-width: 1000px) {
@@ -251,7 +270,7 @@ body, html {
   padding: 6px 16px;
   cursor: pointer;
   gap: 8px;
-  color: #ffdbeb;
+  color: var(--text-active);
   user-select: none;
 }
 
@@ -547,7 +566,7 @@ body, html {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   overflow-y: auto;
-  color: #ffdbeb;
+  color: var(--text-active);
   line-height: 1.5;
 }
 
@@ -577,7 +596,7 @@ body, html {
   background: transparent;
   border: none;
   outline: none;
-  color: #ffffff;
+  color: var(--text-active);
   font-family: var(--font-mono);
   font-size: 0.85rem;
 }
@@ -618,4 +637,226 @@ body, html {
   .project-title {
     font-size: 0.75rem;
   }
+}
+
+/* Terminal Panes toggles */
+.terminal-pane {
+  display: none;
+}
+.terminal-pane.active {
+  display: block;
+}
+
+/* Connection Terminated Overlay styles */
+.terminated-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(12, 5, 16, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  font-family: var(--font-display);
+}
+
+.terminated-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.terminated-box {
+  background-color: #170b20;
+  border: 1px solid var(--border-color);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(255, 121, 198, 0.15);
+  border-radius: 16px;
+  padding: 32px 48px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  transform: translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.terminated-overlay.active .terminated-box {
+  transform: translateY(0);
+}
+
+.terminated-box h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: var(--text-accent);
+}
+
+.terminated-box p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.btn-restore {
+  background-color: var(--bg-footer);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-restore:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 42, 133, 0.3);
+}
+
+.btn-restore:active {
+  transform: translateY(0);
+}
+
+/* Theme overrides */
+body.theme-dracula-black {
+  --bg-topbar: #0c0c0c;
+  --bg-editor: #000000;
+  --bg-sidebar: #0a0a0a;
+  --bg-activity: #000000;
+  --bg-tabs: #0a0a0a;
+  --bg-terminal: #000000;
+  --border-color: #1a1a1a;
+  --bg-footer: #e91e63;
+}
+
+body.theme-light-mode {
+  --bg-topbar: #f3f3f3;
+  --bg-editor: #ffffff;
+  --bg-sidebar: #f3f3f3;
+  --bg-activity: #2c2c2c;
+  --bg-tabs: #ececec;
+  --bg-terminal: #f8f8f8;
+  --bg-footer: #007acc;
+  --border-color: #e4e4e4;
+  --text-active: #333333;
+  --text-muted: #717171;
+  --text-accent: #007acc;
+  
+  --token-keyword: #0000ff;      /* Royal Blue */
+  --token-string: #a31515;       /* Red/Brown */
+  --token-property: #0451a5;     /* Darker Blue */
+  --token-variable: #000000;     /* Black */
+  --token-number: #098658;       /* Teal-Green */
+  --token-comment: #008000;      /* Green Comment */
+  --token-class: #267f99;        /* Teal */
+  --token-function: #795e26;     /* Brown Function */
+  --token-operator: #000000;
+  --token-bracket: #000000;
+}
+
+/* Minimized layouts */
+.ide-wrapper {
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+}
+
+.ide-wrapper.minimized {
+  transform: scale(0.05) translate(-1000px, 1000px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#minimized-dock {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(255, 121, 198, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 999999;
+  cursor: pointer;
+  transform: translateY(100px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  color: var(--text-active);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+
+#minimized-dock.active {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+#minimized-dock:hover {
+  border-color: var(--text-accent);
+  box-shadow: 
+    0 12px 35px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(255, 121, 198, 0.2);
+}
+
+.dock-restore-btn {
+  font-size: 1.1rem;
+  color: var(--text-accent);
+}
+
+/* Light mode specific element overrides */
+body.theme-light-mode .tree-node:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+body.theme-light-mode .tree-node.active {
+  background-color: rgba(0, 122, 204, 0.1);
+  color: #007acc;
+  border-left-color: #007acc;
+}
+
+body.theme-light-mode .tab:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+body.theme-light-mode .tab.active {
+  background-color: var(--bg-editor);
+  color: #000000;
+}
+
+body.theme-light-mode .chevron {
+  color: var(--text-muted);
+}
+
+body.theme-light-mode .terminal-prompt {
+  color: #007acc;
+}
+
+body.theme-light-mode .problems-view {
+  color: #098658 !important;
+}
+
+body.theme-light-mode .ide-header {
+  color: #333333;
+}
+
+body.theme-light-mode .project-title {
+  color: #616161;
+}
+
+body.theme-light-mode .layout-btn {
+  color: #616161;
+}
+
+body.theme-light-mode .window-layout-controls {
+  color: #616161;
 }
