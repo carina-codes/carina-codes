@@ -645,7 +645,7 @@ body.theme-light-mode .layout-btn:hover {
     font-size: 0.75rem;
   }
   .ide-terminal {
-    height: 140px; /* Shorter terminal panel on mobile */
+    height: 300px;
   }
   .code-viewport {
     padding: 10px;

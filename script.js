@@ -134,6 +134,14 @@ function initTabsAndExplorer() {
     node.addEventListener('click', () => {
       const fileName = node.getAttribute('data-file');
       switchToFile(fileName);
+      
+      // Auto collapse sidebar drawer on mobile
+      if (window.innerWidth <= 768) {
+        const sidebar = document.getElementById('ide-sidebar');
+        if (sidebar && !sidebar.classList.contains('collapsed')) {
+          window.toggleSidebar();
+        }
+      }
     });
   });
 
