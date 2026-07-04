@@ -900,3 +900,12 @@ body.theme-light-mode ::-webkit-scrollbar-thumb:hover {
 body.theme-light-mode ::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.02);
 }
+
+.debug-view {
+  color: #8be9fd;
+  font-family: var(--font-mono);
+}
+
+body.theme-light-mode .debug-view {
+  color: #0451a5; /* Deep readable blue for light background */
+}
