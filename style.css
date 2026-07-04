@@ -444,7 +444,8 @@ body.theme-light-mode .layout-btn:hover {
   font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.5;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
 .code-content.active {
@@ -886,4 +887,16 @@ body.theme-light-mode .layout-btn {
 
 body.theme-light-mode .window-layout-controls {
   color: #616161;
+}
+
+body.theme-light-mode ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+body.theme-light-mode ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+body.theme-light-mode ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
 }
