@@ -176,6 +176,13 @@ function initSidebarToggle() {
   const toggleBtn = document.getElementById('sidebar-toggle-btn');
   const explorerIcon = document.querySelector('.activity-icon[title="Explorer"]');
 
+  // Collapse sidebar by default on mobile screens
+  if (window.innerWidth <= 768 && sidebar) {
+    sidebar.classList.add('collapsed');
+    if (toggleBtn) toggleBtn.innerHTML = '&#9654;';
+    if (explorerIcon) explorerIcon.classList.remove('active');
+  }
+
   window.toggleSidebar = function() {
     sidebar.classList.toggle('collapsed');
     if (sidebar.classList.contains('collapsed')) {

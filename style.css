@@ -620,22 +620,46 @@ body.theme-light-mode .layout-btn:hover {
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .sidebar {
-    width: 0px; /* Hide sidebar by default on smaller screens */
-    border-right: none;
-  }
-  .sidebar.mobile-open {
-    width: 200px;
     position: absolute;
+    left: 48px;
     top: 35px;
     bottom: 22px;
-    z-index: 100;
+    z-index: 99;
+    width: 220px;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.6);
     border-right: 1px solid var(--border-color);
+    transform: translateX(-105%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+  }
+  .sidebar:not(.collapsed) {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: all;
   }
   .ide-menu {
     display: none; /* Hide menus on mobile */
   }
   .project-title {
     font-size: 0.75rem;
+  }
+  .ide-terminal {
+    height: 140px; /* Shorter terminal panel on mobile */
+  }
+  .code-viewport {
+    padding: 10px;
+  }
+  .line-numbers {
+    width: 40px;
+    padding-right: 8px;
+  }
+  .code-content {
+    font-size: 0.82rem; /* Slightly smaller text for code readability on mobile */
+  }
+  .terminated-box {
+    padding: 24px;
+    width: 95%;
   }
 }
 
