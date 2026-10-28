@@ -200,12 +200,11 @@
             <pre id="code-projects" class="code-content"><code><span class="token-keyword">class</span> <span class="token-class">ActiveWorkspace</span><span class="token-colon">:</span>
     <span class="token-keyword">def</span> <span class="token-function">__init__</span><span class="token-bracket">(</span><span class="token-variable">self</span><span class="token-bracket">)</span><span class="token-colon">:</span>
         <span class="token-variable">self</span><span class="token-operator">.</span><span class="token-property">owner</span> <span class="token-operator">=</span> <span class="token-string">"Carina"</span>
-        <span class="token-variable">self</span><span class="token-operator">.</span><span class="token-property">status</span> <span class="token-operator">=</span> <span class="token-string">"Building cool shit"</span>
-        <span class="token-variable">self</span><span class="token-operator">.</span><span class="token-property">projects_count</span> <span class="token-operator">=</span> <span class="token-number">42</span>
+        <span class="token-variable">self</span><span class="token-operator">.</span><span class="token-property">status</span> <span class="token-operator">=</span> <span class="token-string">"Coming soon"</span>
 
     <span class="token-keyword">def</span> <span class="token-function">get_status</span><span class="token-bracket">(</span><span class="token-variable">self</span><span class="token-bracket">)</span><span class="token-colon">:</span>
-        <span class="token-function">print</span><span class="token-bracket">(</span><span class="token-string">f"{self.owner} is currently working..."</span><span class="token-bracket">)</span>
-        <span class="token-keyword">return</span> <span class="token-string">"Stay tuned, amazing things are coming."</span>
+        <span class="token-function">print</span><span class="token-bracket">(</span><span class="token-string">f"{self.owner}'s projects: {self.status}"</span><span class="token-bracket">)</span>
+        <span class="token-keyword">return</span> <span class="token-string">"Coming soon."</span>
 
 <span class="token-variable">workspace</span> <span class="token-operator">=</span> <span class="token-class">ActiveWorkspace</span><span class="token-bracket">(</span><span class="token-bracket">)</span>
 <span class="token-function">print</span><span class="token-bracket">(</span><span class="token-variable">workspace</span><span class="token-operator">.</span><span class="token-function">get_status</span><span class="token-bracket">(</span><span class="token-bracket">)</span><span class="token-bracket">)</span></code></pre>

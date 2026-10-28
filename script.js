@@ -520,8 +520,8 @@ function initActivityBarInteractions() {
         `[load] resolving module dependencies...`,
         `[load] import sys, time, json`,
         `[exec] class ActiveWorkspace initialized.`,
-        `<span class="run-stdout">&gt; Carina is currently working...</span>`,
-        `<span class="run-stdout">&gt; Stay tuned, amazing things are coming.</span>`,
+        `<span class="run-stdout">&gt; Carina's projects: Coming soon</span>`,
+        `<span class="run-stdout">&gt; Coming soon.</span>`,
         `[exec] Process finished with exit status 0`
       ];
 
