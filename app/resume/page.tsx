@@ -1,0 +1,99 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CTA } from "@/components/Footer";
+import { Container, PageHero, Tags } from "@/components/ui";
+import { jobs, skillGroups } from "@/lib/data";
+
+export const metadata: Metadata = { title: "Résumé" };
+
+function Row({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="grid grid-cols-1 gap-4 border-t border-line py-10 md:grid-cols-4 md:gap-10">
+      <h2 className="label">{title}</h2>
+      <div className="min-w-0 md:col-span-3">{children}</div>
+    </section>
+  );
+}
+
+export default function Resume() {
+  return (
+    <main>
+      <PageHero crumb="Résumé" title="Résumé" text="A one-page summary of my experience, skills and recognition.">
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="#" className="inline-flex min-h-[52px] items-center rounded bg-ink px-7 font-bold text-bg no-underline">Download PDF ↓</a>
+          <Link href="/contact" className="inline-flex min-h-[52px] items-center rounded border border-line bg-bg px-7 font-bold no-underline">Get in touch ↗</Link>
+        </div>
+      </PageHero>
+      <div className="bg-soft">
+        <Container className="py-[72px]">
+          <div className="mx-auto max-w-[880px] border border-line bg-bg p-6 shadow-[0_1px_3px_rgba(20,20,40,0.06)] md:p-12">
+            <div className="pb-10">
+              <h2 className="display text-[clamp(2rem,5vw,2.75rem)] !leading-[1.1]">Carina Rivera</h2>
+              <p className="mb-4 text-lg text-muted">Senior Software Engineer</p>
+              <p className="text-[15px] text-muted">[Email] · [City, Country] · [GitHub] · [LinkedIn]</p>
+            </div>
+            <Row title="Summary">
+              <p className="text-[19px] leading-relaxed">
+                Software engineer with about nine years of experience, starting in front-end web development and growing into full-stack engineering. I build applications, integrations and automation for real businesses, and I am now focusing on enterprise AI. [Add one specific sentence about the kind of work you want next.]
+              </p>
+            </Row>
+            <Row title="Experience">
+              {jobs.map((j) => (
+                <div key={j.company} className="mb-10 last:mb-0">
+                  <div className="flex flex-wrap justify-between gap-x-6 gap-y-1">
+                    <h3 className="display text-xl">{j.role}</h3>
+                    <span className="text-[15px] text-muted">{j.dates}</span>
+                  </div>
+                  <p className="mb-3.5 text-pink">{j.company}</p>
+                  <ul className="mb-4 list-disc pl-5 leading-relaxed">
+                    {j.bullets.map((b) => (
+                      <li key={b} className={`mb-2 ${b.startsWith("[") ? "text-muted" : ""}`}>{b}</li>
+                    ))}
+                  </ul>
+                  <Tags items={j.tech} />
+                </div>
+              ))}
+            </Row>
+            <Row title="Selected projects">
+              <div className="mb-6">
+                <h3 className="display text-lg">SalesRabbit to GoHighLevel integration</h3>
+                <p className="text-muted">[One-line description of the problem, your role and the result.]</p>
+              </div>
+              <div>
+                <h3 className="display text-lg">
+                  Veetrix <span className="text-sm font-normal text-muted">· in development</span>
+                </h3>
+                <p className="text-muted">[One-line description of what it does and what you are building.]</p>
+              </div>
+            </Row>
+            <Row title="Skills">
+              {skillGroups.map((g) => (
+                <div key={g.name} className="mb-3 flex flex-wrap gap-x-4 gap-y-2">
+                  <span className="basis-40 text-[15px] text-muted">{g.name}</span>
+                  <span className="min-w-60 flex-1">{g.items.join(", ")}</span>
+                </div>
+              ))}
+            </Row>
+            <Row title="Education">
+              <h3 className="display text-lg">[Education, certification or self-directed path]</h3>
+              <p className="text-muted">[Institution], [Dates]</p>
+            </Row>
+            <Row title="Certifications">
+              <ul className="list-disc pl-5 leading-relaxed text-muted">
+                <li>[Certification title], [Issuing organization], [Year]</li>
+                <li>[Certification title], [Issuing organization], [Year]</li>
+              </ul>
+            </Row>
+            <Row title="Awards">
+              <ul className="list-disc pl-5 leading-relaxed text-muted">
+                <li>Data solutions award, Nom Nom Data, [Year]</li>
+                <li>Patent contribution, Nom Nom Data, [Year]</li>
+              </ul>
+            </Row>
+          </div>
+        </Container>
+      </div>
+      <CTA />
+    </main>
+  );
+}

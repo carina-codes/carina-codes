@@ -1,0 +1,133 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { STORAGE_KEY, Settings, applySettings, settingRows } from "@/lib/settings";
+
+const nav = [
+  { href: "/#work", label: "Work" },
+  { href: "/experience", label: "Experience" },
+  { href: "/about", label: "About" },
+  { href: "/writing", label: "Writing" },
+  { href: "/resume", label: "Résumé" },
+];
+
+const defaults: Settings = { dark: false, large: false, contrast: false, motion: false, links: false };
+
+export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [settings, setSettings] = useState<Settings>(defaults);
+
+  useEffect(() => {
+    const d = document.documentElement.dataset;
+    setSettings({
+      dark: d.theme === "dark",
+      large: d.large === "true",
+      contrast: d.contrast === "true",
+      motion: d.motion === "reduce",
+      links: d.links === "true",
+    });
+  }, []);
+
+  function update(next: Settings) {
+    setSettings(next);
+    applySettings(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {}
+  }
+
+  function reset() {
+    update({ ...defaults, dark: window.matchMedia("(prefers-color-scheme: dark)").matches });
+  }
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-line bg-bg">
+      <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3">
+        <Link href="/" className="flex-1 text-2xl font-bold tracking-[-0.035em] no-underline md:flex-none lg:flex-1">
+          carina<span className="accent !font-sans !not-italic">.</span>
+        </Link>
+        <nav className="order-3 flex w-full gap-6 overflow-x-auto text-sm font-medium md:order-none md:w-auto">
+          {nav.map((item) => {
+            const active = item.href === pathname;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`py-3 no-underline ${active ? "accent !font-sans !not-italic" : ""}`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="flex flex-1 items-center justify-end gap-3">
+          <div className="relative">
+            <button
+              type="button"
+              aria-label="Settings"
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+              className="flex size-[46px] cursor-pointer items-center justify-center rounded"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" />
+                <circle cx="15" cy="6" r="2" />
+                <circle cx="9" cy="12" r="2" />
+                <circle cx="17" cy="18" r="2" />
+              </svg>
+            </button>
+            {open && (
+              <div
+                role="dialog"
+                aria-label="Settings"
+                className="absolute right-0 top-[calc(100%+8px)] z-40 w-80 max-w-[calc(100vw-3rem)] rounded-[10px] border border-line bg-bg p-5 shadow-[0_12px_40px_rgba(20,20,40,0.18)]"
+              >
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="label">Settings</span>
+                  <button type="button" aria-label="Close settings" onClick={() => setOpen(false)} className="cursor-pointer text-xl leading-none text-muted">
+                    ×
+                  </button>
+                </div>
+                {settingRows.map((row) => {
+                  const on = settings[row.key];
+                  return (
+                    <div key={row.key} className="flex items-center justify-between gap-4 border-t border-line py-3">
+                      <div>
+                        <div className="text-[15px] font-medium">{row.label}</div>
+                        <div className="text-[13px] leading-snug text-muted">{row.desc}</div>
+                      </div>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={on}
+                        aria-label={row.label}
+                        onClick={() => update({ ...settings, [row.key]: !on })}
+                        className={`relative h-6 w-11 shrink-0 cursor-pointer rounded-full ${on ? "bg-ink" : "bg-line"}`}
+                      >
+                        <span className={`absolute top-0.5 size-5 rounded-full bg-bg transition-[left] ${on ? "left-5" : "left-0.5"}`} />
+                      </button>
+                    </div>
+                  );
+                })}
+                <div className="flex items-center justify-between border-t border-line pt-3.5">
+                  <button type="button" onClick={reset} className="cursor-pointer text-sm text-muted underline">
+                    Reset to default
+                  </button>
+                  <button type="button" onClick={() => setOpen(false)} className="min-h-9 cursor-pointer rounded bg-ink px-4 text-sm font-medium text-bg">
+                    Done
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+          <Link href="/contact" className="btn btn-solid">
+            Let’s talk ↗
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
