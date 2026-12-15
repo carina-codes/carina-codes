@@ -28,7 +28,7 @@ export function PageHero({ crumb, title, text, children }: { crumb: string; titl
             {crumb}
           </span>
         </nav>
-        <h1 className="display mb-6 text-[clamp(34px,5.7vw,78px)] !font-medium !leading-none">{title}</h1>
+        <h1 className="display mb-6 text-[46px] md:text-[clamp(34px,5.7vw,78px)] !font-medium !leading-none">{title}</h1>
         <p className="max-w-[560px] text-xl text-muted">{text}</p>
         {children}
       </Container>

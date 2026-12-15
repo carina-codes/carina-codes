@@ -34,7 +34,7 @@ export function CaseStudy({ w }: { w: Work }) {
             <span key={t} className="label border border-line px-2.5 py-1">{t}</span>
           ))}
         </div>
-        <h1 className="display mb-8 max-w-4xl text-[clamp(34px,5.7vw,78px)] !font-medium !leading-none">
+        <h1 className="display mb-8 max-w-4xl text-[46px] md:text-[clamp(34px,5.7vw,78px)] !font-medium !leading-none">
           {w.headline} <span className="accent">{w.accent}</span>
         </h1>
         <div className="flex flex-wrap items-start justify-between gap-8">

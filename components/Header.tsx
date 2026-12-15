@@ -156,7 +156,7 @@ export default function Header() {
             aria-expanded={menu}
             aria-controls="mobile-nav"
             onClick={() => setMenu(!menu)}
-            className="flex size-[46px] cursor-pointer items-center justify-center rounded md:hidden"
+            className="flex size-[46px] cursor-pointer items-center justify-center rounded bg-ink text-bg md:hidden"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
               {menu ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
