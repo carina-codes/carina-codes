@@ -66,7 +66,7 @@ export default function WritingArchive() {
       )}
 
       {view === "cards" && shown.length > 0 && (
-        <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-6">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {shown.map((p) => (
             <article key={p.title} className="flex flex-col rounded-xl border border-line p-8 transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)]">
               <div className="mb-6 flex flex-wrap gap-2">
