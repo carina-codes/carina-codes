@@ -90,13 +90,6 @@ export const posts = [
 
 export const topics = ["All", "Integrations", "APIs", "Webhooks", "Production", "AI", "Automation"];
 
-export const faqs = [
-  { tag: "Identity", q: "Who is Carina Rivera?", a: "A senior software engineer with about nine years of experience in full-stack applications and systems integration." },
-  { tag: "Roles", q: "What roles are you looking for?", a: "Forward Deployed Engineering, Enterprise AI and AI Solutions Engineering." },
-  { tag: "Stack", q: "What is your tech stack?", a: "React, TypeScript, Node.js and PHP, with Cloudflare Workers, Vercel and Supabase. I’m building depth in Python and RAG." },
-  { tag: "Collaboration", q: "Do you take on collaborations?", a: "Yes, selectively, for technical projects." },
-];
-
 export const social = {
   github: "https://github.com/carina-codes",
   linkedin: "https://www.linkedin.com/in/carina-rivera/",

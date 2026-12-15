@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
 import { BtnArrow, Card, Chip, Container, ExternalArrow, RowArrow, SectionHead, Tags } from "@/components/ui";
-import { faqs, homeDeveloping, homeSkills, jobs, pillars, posts, projects, social } from "@/lib/data";
+import { homeDeveloping, homeSkills, jobs, pillars, posts, projects, social } from "@/lib/data";
 
 const stats = [
   ["9+", "Years of Creating", "Building production websites, applications, and business systems."],
@@ -184,36 +184,9 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="faq" className="scroll-mt-20 py-24">
-        <Container>
-          <SectionHead label="06 / FAQs" title="Before you" accent="reach out." sub="Role, stack and availability." />
-          <div className="border-b border-line">
-            {faqs.map((f, i) => (
-              <details key={f.q} className="group border-t border-line py-10">
-                <summary className="flex cursor-pointer items-start gap-8">
-                  <span className="label w-16 flex-none !text-pink">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="label mb-1 block">{f.tag}</span>
-                    <span className="display block text-[clamp(1.625rem,3.4vw,2.5rem)] !font-medium !leading-[1.15]">
-                      <span className="text-2xl">{f.q}</span>
-                    </span>
-                  </span>
-                  <span className="flex-none pt-[18px]">
-                    <svg className="transition-transform group-open:rotate-90" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 13L13 5M6.5 5H13v6.5" />
-                    </svg>
-                  </span>
-                </summary>
-                <p className="mt-5 max-w-[760px] text-lg leading-[1.7] text-muted md:ml-24">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       <section id="now" className="scroll-mt-20 py-24">
         <Container>
-          <SectionHead label="07 / In progress" title="Always" accent="building." sub="What I’m working on next." />
+          <SectionHead label="06 / In progress" title="Always" accent="building." sub="What I’m working on next." />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-12">
             {[
               ["Building", "Veetrix", "Enterprise document retrieval with evaluation."],
