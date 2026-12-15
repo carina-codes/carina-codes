@@ -26,7 +26,7 @@ export const projects = [
     title: "ContextIQ",
     href: "/work/contextiq",
     image: "",
-    text: "Semantic search for enterprise knowledge.",
+    text: "Semantic search for enterprise knowledge, turning unstructured documents into searchable answers with grounded AI responses.",
     tags: ["Python", "RAG", "Vector Search", "FastAPI", "pgvector"],
   },
   {
