@@ -19,7 +19,7 @@ function SiteFooter() {
         <div>
           <p className="label mb-3 !text-[#A9A7B3]">Explore</p>
           <ul className="space-y-1.5">
-            <li><Link href="/#work">Work</Link></li>
+            <li><Link href="/work">Work</Link></li>
             <li><Link href="/experience">Experience</Link></li>
             <li><Link href="/about">About</Link></li>
             <li><Link href="/writing">Writing</Link></li>

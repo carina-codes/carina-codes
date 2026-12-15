@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
+import { ProjectCard } from "@/components/ProjectCard";
 import { BtnArrow, Card, Chip, Container, ExternalArrow, RowArrow, SectionHead, Tags } from "@/components/ui";
 import { homeDeveloping, homeSkills, jobs, pillars, posts, projects, social } from "@/lib/data";
 
@@ -64,39 +65,12 @@ export default function Home() {
         <Container>
           <SectionHead label="01 / Selected work" title="Ideas made" accent="real." sub="Integrations and AI projects, each labeled with where it stands." />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-10 gap-y-12">
-            {projects.map((p) => {
-              const external = p.href.startsWith("http");
-              return (
-                <article key={p.title} className="group">
-                  <div className="relative flex h-[340px] items-center justify-center overflow-hidden rounded-md border border-line bg-soft transition-shadow duration-300 group-hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)]">
-                    <span className="label absolute left-4 top-4 z-10">
-                      {p.n} / {p.kind}
-                    </span>
-                    <span className="absolute right-3 top-3 z-10 rounded bg-panel px-2.5 py-[3px] text-xs">{p.status}</span>
-                    <div className="flex aspect-[16/10] w-[80%] md:w-[70%] items-center justify-center overflow-hidden rounded bg-panel text-muted transition-transform duration-500 group-hover:scale-[1.04]">
-                      {p.image ? <img src={p.image} alt={`${p.title} screenshot`} className="size-full object-cover" /> : `[${p.title} screenshot]`}
-                    </div>
-                    <Link
-                      href={p.href}
-                      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                      aria-label={`Open ${p.title}`}
-                      className="absolute bottom-4 right-4 z-10 flex size-11 items-center justify-center rounded-full bg-panel text-ink no-underline transition-colors duration-300 group-hover:bg-ink group-hover:text-bg"
-                    >
-                      <RowArrow />
-                    </Link>
-                  </div>
-                  <h3 className="display mb-2 mt-5 text-2xl">{p.title}</h3>
-                  <p className="mb-3.5 text-[15px] text-muted">{p.text}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {p.tags.map((t) => (
-                      <span key={t} className="rounded bg-soft px-2.5 py-1 font-mono text-xs">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              );
-            })}
+            {projects.map((p) => (
+              <ProjectCard key={p.title} p={p} />
+            ))}
+          </div>
+          <div className="mt-14">
+            <Link href="/work" className="btn">View all work<BtnArrow /></Link>
           </div>
         </Container>
       </section>

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { STORAGE_KEY, Settings, applySettings, settingRows } from "@/lib/settings";
 
 const nav = [
-  { href: "/#work", label: "Work" },
+  { href: "/work", label: "Work" },
   { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
   { href: "/writing", label: "Writing" },
@@ -15,7 +15,7 @@ const nav = [
 ];
 
 const mobileNav = [
-  { href: "/#work", label: "Work" },
+  { href: "/work", label: "Work" },
   { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
   { href: "/resume", label: "Résumé" },
@@ -84,7 +84,7 @@ export default function Header() {
         </Link>
         <nav className="hidden gap-6 text-sm font-medium md:flex">
           {nav.map((item) => {
-            const active = item.href === pathname;
+            const active = item.href === pathname || (item.href === "/work" && pathname.startsWith("/work"));
             return (
               <Link
                 key={item.href}
@@ -188,7 +188,7 @@ export default function Header() {
               <li key={item.href} className="border-b border-line last:border-b-0">
                 <Link href={item.href} onClick={() => setMenu(false)} className="flex items-center gap-6 py-5 no-underline hover:!opacity-100">
                   <span className="label w-6 flex-none">{String(i + 1).padStart(2, "0")}</span>
-                  <span className={`flex-1 text-[26px] tracking-[-0.02em] ${item.href === pathname ? "accent !font-sans !not-italic" : ""}`}>{item.label}</span>
+                  <span className={`flex-1 text-[26px] tracking-[-0.02em] ${item.href === pathname || (item.href === "/work" && pathname.startsWith("/work")) ? "accent !font-sans !not-italic" : ""}`}>{item.label}</span>
                   <RowArrow />
                 </Link>
               </li>

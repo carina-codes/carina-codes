@@ -31,7 +31,7 @@ export default function About() {
               <li>Building Veetrix (in development)</li>
             </ul>
             <div className="flex flex-wrap gap-3">
-              <Link href="/#work" className="btn btn-solid">View work<BtnArrow /></Link>
+              <Link href="/work" className="btn btn-solid">View work<BtnArrow /></Link>
               <Link href="/contact" className="btn">Get in touch<BtnArrow /></Link>
             </div>
           </div>

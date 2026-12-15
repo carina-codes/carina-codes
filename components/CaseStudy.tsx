@@ -25,7 +25,7 @@ export function CaseStudy({ w }: { w: Work }) {
         <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-3 text-sm text-muted">
           <Link href="/">Home</Link>
           <span>/</span>
-          <Link href="/#work">Work</Link>
+          <Link href="/work">Work</Link>
           <span>/</span>
           <span className="text-ink">{w.crumb}</span>
         </nav>
@@ -134,7 +134,7 @@ export function CaseStudy({ w }: { w: Work }) {
           </div>
           )}
           <div className="flex justify-between gap-4 border border-line p-6 text-sm">
-            <Link href="/#work">All projects</Link>
+            <Link href="/work">All projects</Link>
             <Link href={`/work/${w.next.slug}`} className="text-muted">Next: {w.next.title}</Link>
           </div>
         </aside>
