@@ -194,7 +194,7 @@ export default function Home() {
                   <span className="label w-16 flex-none !text-pink">{String(i + 1).padStart(2, "0")}</span>
                   <span className="min-w-0 flex-1">
                     <span className="label mb-1 block">{f.tag}</span>
-                    <span className="display block text-[clamp(1.625rem,3.4vw,2.5rem)] !leading-[1.15]">
+                    <span className="display block text-[clamp(1.625rem,3.4vw,2.5rem)] !font-medium !leading-[1.15]">
                       <span className="text-2xl">{f.q}</span>
                     </span>
                   </span>
