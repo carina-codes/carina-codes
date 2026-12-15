@@ -40,7 +40,7 @@ export const work: Record<string, Work> = {
       ["Sync correctness.", "The time window is captured before the fetches, so events Mailshake records mid-run aren't skipped on the next cycle."],
     ],
     role: "Integration developer",
-    client: "Outbound marketing agency (anonymized)",
+    client: "MGL Agency",
     hide: ["achievements", "lessons", "timeline", "source"],
     status: "Live",
     flow: [
