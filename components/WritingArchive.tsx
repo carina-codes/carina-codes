@@ -35,12 +35,12 @@ export default function WritingArchive() {
             </svg>
             <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search posts…" aria-label="Search posts" className="min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none" />
           </label>
-          <div className="inline-flex gap-[3px] rounded-[10px] border border-line bg-soft p-1">
+          <div className="hidden gap-[3px] md:inline-flex rounded-[10px] border border-line bg-soft p-1">
             <button type="button" onClick={() => setSort("new")} className={seg(sort === "new")}>Newest</button>
             <button type="button" onClick={() => setSort("old")} className={seg(sort === "old")}>Oldest</button>
           </div>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="hidden items-center md:flex gap-4">
           <span className="text-[15px] text-muted">
             <span className="text-ink">{shown.length}</span> {shown.length === 1 ? "post" : "posts"}
           </span>
