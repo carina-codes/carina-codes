@@ -93,7 +93,7 @@ export const jobs = [
 ];
 
 export const skillGroups = [
-  { name: "Front end", items: ["React", "TypeScript", "JavaScript"] },
+  { name: "Front end", items: ["React", "Next.js", "TypeScript", "JavaScript"] },
   { name: "Back end and integrations", items: ["Node.js", "PHP", "REST APIs", "Webhooks", "Workflow automation"] },
   { name: "Platforms", items: ["WordPress", "Shopify", "GoHighLevel"] },
   { name: "Cloud and data", items: ["Cloudflare Workers", "Vercel", "Supabase", "Relational databases"] },
@@ -145,6 +145,6 @@ export const contactRows: { label: string; value: string; href?: string }[] = [
   { label: "Response time", value: "[Typical response time]" },
 ];
 
-export const homeSkills = ["React", "TypeScript", "JavaScript", "Node.js", "PHP", "WordPress", "Shopify", "REST APIs", "Webhooks", "Cloudflare Workers", "Vercel", "Supabase"];
+export const homeSkills = ["React", "Next.js", "TypeScript", "JavaScript", "Node.js", "PHP", "WordPress", "Shopify", "REST APIs", "Webhooks", "Cloudflare Workers", "Vercel", "Supabase"];
 
 export const homeDeveloping = ["Python", "FastAPI", "RAG", "AI agents", "LLM evaluation", "Observability", "Security"];
