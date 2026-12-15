@@ -11,6 +11,7 @@ export type Work = {
   challenge?: string;
   challenges?: [string, string][];
   overview?: string;
+  problem?: { text: string; source: { label: string; url: string } };
   responsibilities?: string;
   role?: string;
   client?: string;
@@ -81,6 +82,10 @@ export const work: Record<string, Work> = {
     accent: "retrieval.",
     tags: ["Retrieval", "RAG", "Planned"],
     intro: "Semantic search for enterprise knowledge.",
+    problem: {
+      text: "Finding information inside a company is a real cost. McKinsey Global Institute estimated that the average interaction worker spends nearly 20 percent of the workweek looking for internal information or tracking down colleagues who can help with specific tasks. ContextIQ is planned as a way to make that knowledge searchable by meaning, with answers grounded in the documents themselves.",
+      source: { label: "McKinsey Global Institute, The social economy (2012)", url: "https://www.mckinsey.com/featured-insights/asia-pacific/the-social-economy" },
+    },
     overview: "A Python-powered retrieval system that transforms unstructured documents into searchable knowledge using vector embeddings, similarity search, and grounded AI responses.",
     inProgress: true,
     status: "Planned",
@@ -100,6 +105,10 @@ export const work: Record<string, Work> = {
     accent: "concept.",
     tags: ["AI agents", "Security", "Planned"],
     intro: "Controlled tool execution for AI agents, with access rules, logging and orchestration.",
+    problem: {
+      text: "AI agents are being given tools that act on business systems, and OWASP lists Excessive Agency (LLM06:2025) among the top risks for LLM applications. It names three root causes: excessive functionality, excessive permissions and excessive autonomy. One of its examples is a read-only extension that connects to a database with an identity that can also update, insert and delete. The Secure AI Agent Gateway is planned as a control point that checks and logs each tool call before it runs.",
+      source: { label: "OWASP Top 10 for LLM Applications, LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llm-risk/llm062025-excessive-agency" },
+    },
     inProgress: true,
     status: "Planned",
     flow: [

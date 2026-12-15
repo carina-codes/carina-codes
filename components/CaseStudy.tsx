@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
 import { MailshakeDiagram } from "@/components/MailshakeDiagram";
+import { ProjectDiagram, hasThumb } from "@/components/ProjectThumbs";
 import { BtnArrow, Container, ExternalArrow, Tags } from "@/components/ui";
 import type { Work } from "@/lib/work";
 
@@ -49,6 +50,8 @@ export function CaseStudy({ w }: { w: Work }) {
         </div>
         {w.slug === "mailshake-gohighlevel" ? (
           <MailshakeDiagram />
+        ) : hasThumb(`/work/${w.slug}`) ? (
+          <ProjectDiagram href={`/work/${w.slug}`} />
         ) : (
           <div className="mt-12 flex aspect-[16/9] items-center justify-center rounded-xl border border-line bg-soft p-2 text-muted">
             [Project screenshot or architecture overview]
@@ -58,6 +61,17 @@ export function CaseStudy({ w }: { w: Work }) {
 
       <Container className="grid gap-14 py-16 lg:grid-cols-[2fr_1fr]">
         <div>
+          {w.problem && (
+            <Block label="The problem">
+              <p className="text-lg text-muted">{w.problem.text}</p>
+              <p className="mt-4 text-sm text-muted">
+                Source:{" "}
+                <a href={w.problem.source.url} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4">
+                  {w.problem.source.label}
+                </a>
+              </p>
+            </Block>
+          )}
           <Block label="Overview">
             <p className="text-lg text-muted">{w.overview ?? "[Describe the problem this project addresses: who it is for, what was missing or manual before, and the requirements it has to meet.]"}</p>
           </Block>
