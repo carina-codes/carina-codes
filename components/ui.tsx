@@ -6,12 +6,12 @@ export function Container({ children, className = "" }: { children: React.ReactN
 
 export function SectionHead({ label, title, accent, sub }: { label: string; title: string; accent: string; sub?: string }) {
   return (
-    <div className="mb-14">
+    <div className="mb-12">
       <p className="label mb-4">{label}</p>
-      <h2 className="display max-w-3xl text-[clamp(2.25rem,5vw,3.5rem)]">
+      <h2 className="display max-w-4xl text-[clamp(2.5rem,6vw,4.25rem)]">
         {title} <span className="accent">{accent}</span>
       </h2>
-      {sub && <p className="mt-4 max-w-xl text-lg text-muted">{sub}</p>}
+      {sub && <p className="mt-4 max-w-[620px] text-muted">{sub}</p>}
     </div>
   );
 }

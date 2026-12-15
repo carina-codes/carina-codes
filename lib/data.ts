@@ -110,3 +110,7 @@ export const contactRows: { label: string; value: string; href?: string }[] = [
   { label: "LinkedIn", value: "linkedin.com/in/carina-rivera", href: social.linkedin },
   { label: "Response time", value: "[Typical response time]" },
 ];
+
+export const homeSkills = ["React", "TypeScript", "JavaScript", "Node.js", "PHP", "WordPress", "Shopify", "REST APIs", "Webhooks", "Cloudflare Workers", "Vercel", "Supabase"];
+
+export const homeDeveloping = ["Python", "FastAPI", "RAG", "AI agents", "LLM evaluation", "Observability", "Security"];

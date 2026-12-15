@@ -2,7 +2,7 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { SimpleFooter } from "@/components/Footer";
 import { Card, Chip, Container, ExternalArrow, SectionHead, Tags } from "@/components/ui";
-import { faqs, jobs, pillars, posts, projects, skillGroups, social } from "@/lib/data";
+import { faqs, homeDeveloping, homeSkills, jobs, pillars, posts, projects, social } from "@/lib/data";
 
 const stats = [
   ["9+", "Years of Creating", "Building production websites, applications, and business systems."],
@@ -145,28 +145,21 @@ export default function Home() {
 
       <section id="about" className="scroll-mt-20 py-24">
         <Container>
-          <div className="grid gap-14 md:grid-cols-2">
-            <div>
-              <p className="label mb-4">03 / About</p>
-              <h2 className="display mb-6 text-[clamp(2.25rem,5vw,3.5rem)]">
-                Engineer first, <span className="accent">AI next.</span>
-              </h2>
-              <p className="max-w-md text-lg text-muted">
-                I enjoy turning ambiguous business problems into practical software. Enterprise AI is a natural next step.
-              </p>
-            </div>
-            <div className="space-y-5">
-              {skillGroups.map((g) => (
-                <div key={g.name}>
-                  <p className="label mb-2">{g.name === "Enterprise AI" ? "Currently developing" : g.name}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {g.items.map((s) => (
-                      <Chip key={s}>{s}</Chip>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+          <SectionHead label="03 / About" title="Engineer first," accent="AI next." sub="I enjoy turning ambiguous business problems into practical software. Enterprise AI is a natural next step." />
+          <div className="flex flex-wrap gap-2">
+            {homeSkills.map((t) => (
+              <span key={t} className="rounded bg-soft px-2.5 py-1 font-mono text-xs">
+                {t}
+              </span>
+            ))}
+          </div>
+          <p className="label mb-2.5 mt-6">Currently developing</p>
+          <div className="flex flex-wrap gap-2">
+            {homeDeveloping.map((t) => (
+              <span key={t} className="rounded bg-soft px-2.5 py-1 font-mono text-xs">
+                {t}
+              </span>
+            ))}
           </div>
         </Container>
       </section>
