@@ -10,7 +10,7 @@ type Credential = { org: string; year: string; title: string; text: string };
 
 function CredentialCard({ c }: { c: Credential }) {
   return (
-    <div className="flex flex-col border border-line bg-bg p-6">
+    <div className="flex flex-col border border-line bg-bg p-6 transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)]">
       <div className="label mb-4 flex justify-between">
         <span>{c.org}</span>
         <span>{c.year}</span>
