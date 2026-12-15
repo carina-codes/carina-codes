@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Contact" };
 export default function Contact() {
   return (
     <main>
-      <PageHero crumb="Contact" title="Contact" text="Open to Forward Deployed Engineering and enterprise AI roles, and to selective collaborations." />
+      <PageHero crumb="Contact" title="Contact" text="Open to Forward Deployed Engineer, Applied AI Engineer and Enterprise AI roles, and to selective collaborations." />
       <Container className="py-24">
         <div className="flex flex-wrap justify-between gap-14">
           <div className="min-w-0 flex-1 basis-[340px]">

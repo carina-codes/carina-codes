@@ -99,7 +99,7 @@ export default function Experience() {
                   <path d="M19 16v4M17 18h4" />
                 </Slot>
                 <div>
-                  <h3 className="display text-xl">Current focus: enterprise AI</h3>
+                  <h3 className="display text-xl">Current focus: applied &amp; enterprise AI</h3>
                   <p className="text-muted">Self-directed</p>
                 </div>
               </div>

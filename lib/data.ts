@@ -44,7 +44,7 @@ export const projects = [
 export const pillars = [
   { n: "01", title: "Full-stack applications", text: "From interface to database, built to be maintained.", stack: "React / TypeScript / PHP" },
   { n: "02", title: "Systems integration", text: "APIs and webhooks that keep business tools in step.", stack: "REST / Webhooks / Workers" },
-  { n: "03", title: "Enterprise AI", text: "My current focus: retrieval, agents and evaluation.", stack: "Python / FastAPI / RAG" },
+  { n: "03", title: "Applied & enterprise AI", text: "My current focus: retrieval, agents and evaluation.", stack: "Python / FastAPI / RAG" },
 ];
 
 export const jobs = [
@@ -57,7 +57,7 @@ export const skillGroups = [
   { name: "Back end and integrations", items: ["Node.js", "PHP", "REST APIs", "Webhooks", "Workflow automation"] },
   { name: "Platforms", items: ["WordPress", "Shopify", "GoHighLevel"] },
   { name: "Cloud and data", items: ["Cloudflare Workers", "Vercel", "Supabase", "Relational databases"] },
-  { name: "Enterprise AI", items: ["Python", "FastAPI", "RAG", "AI agents", "LLM integration", "Evaluation", "Observability"] },
+  { name: "Applied & enterprise AI", items: ["Python", "FastAPI", "RAG", "AI agents", "LLM integration", "Evaluation", "Observability"] },
 ];
 
 export const steps = [

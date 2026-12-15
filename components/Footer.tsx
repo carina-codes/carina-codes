@@ -9,7 +9,7 @@ function SiteFooter() {
         <div className="col-span-2 md:col-span-1">
           <p className="text-2xl font-bold tracking-[-0.035em]">carina<span>.</span></p>
           <p className="mt-2 text-[#A9A7B3]">Senior software engineer.</p>
-          <p className="text-[#A9A7B3]">Full-stack · Integrations · Enterprise AI</p>
+          <p className="text-[#A9A7B3]">Full-stack · Integrations · Applied AI</p>
           <p className="label mt-4 !text-[#A9A7B3]">Las Vegas, NV</p>
           <p className="mt-2 flex gap-4 text-[#A9A7B3]">
             <a href={social.github} target="_blank" rel="noreferrer">GitHub</a>

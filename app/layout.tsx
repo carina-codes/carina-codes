@@ -9,9 +9,9 @@ import Header from "@/components/Header";
 import { initScript } from "@/lib/settings";
 
 export const metadata: Metadata = {
-  title: { default: "Carina Rivera | Senior Software Engineer", template: "%s | Carina Rivera" },
+  title: { default: "Carina Rivera | Software Engineer, Applied & Enterprise AI", template: "%s | Carina Rivera" },
   description:
-    "Senior software engineer building full-stack applications, integrations and enterprise AI systems.",
+    "Senior software engineer focused on forward deployed, applied AI and enterprise AI roles. I build full-stack applications, integrations and AI systems for real business problems.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

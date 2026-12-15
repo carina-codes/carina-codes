@@ -29,12 +29,12 @@ export default function Resume() {
           <div className="mx-auto max-w-[880px] border border-line bg-bg p-6 shadow-[0_1px_3px_rgba(20,20,40,0.06)] md:p-12">
             <div className="pb-10">
               <h2 className="display text-[clamp(2rem,5vw,2.75rem)] !leading-[1.1]">Carina Rivera</h2>
-              <p className="mb-4 text-lg text-muted">Senior Software Engineer</p>
+              <p className="mb-4 text-lg text-muted">Senior Software Engineer · Applied &amp; Enterprise AI</p>
               <p className="text-[15px] text-muted">carinarivera888@gmail.com · Las Vegas, NV · github.com/carina-codes · linkedin.com/in/carina-rivera</p>
             </div>
             <Row title="Summary">
               <p className="text-[19px] leading-relaxed">
-                Software engineer with about nine years of experience, starting in front-end web development and growing into full-stack engineering. I build applications, integrations and automation for real businesses, and I am now focusing on enterprise AI. [Add one specific sentence about the kind of work you want next.]
+                Software engineer with about nine years of experience, starting in front-end web development and growing into full-stack engineering. I build applications, integrations and automation for real businesses, and I am now focusing on forward deployed, applied and enterprise AI roles. [Add one specific sentence about the kind of work you want next.]
               </p>
             </Row>
             <Row title="Experience">

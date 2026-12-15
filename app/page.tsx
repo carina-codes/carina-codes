@@ -16,12 +16,12 @@ export default function Home() {
       <Container className="pb-10 pt-[72px]">
         <div className="grid items-center gap-14 md:grid-cols-2">
           <div>
-            <p className="label mb-6">■ Senior software engineer</p>
+            <p className="label mb-6">■ Senior software engineer · Applied &amp; enterprise AI</p>
             <h1 className="display mb-7 text-[46px] md:text-[clamp(34px,5.7vw,78px)] !font-medium !leading-[1.02]">
               Engineering intelligent systems for <span className="accent">real-world problems.</span>
             </h1>
             <p className="mb-8 max-w-[520px] text-muted">
-              I’m <strong className="text-ink">Carina Rivera</strong>. I build full-stack applications and integrations, and I’m bringing that experience to enterprise AI.
+              I’m <strong className="text-ink">Carina Rivera</strong>. I build full-stack applications and integrations for real business systems, and I’m focused on forward deployed, applied and enterprise AI work.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/#work" className="btn btn-solid">View my work<BtnArrow /></Link>
@@ -38,7 +38,7 @@ export default function Home() {
 
       <Container>
         <p className="label flex flex-wrap justify-between gap-3 border-y border-line py-5">
-          <span>Open to Forward Deployed Engineering &amp; Enterprise AI roles</span>
+          <span>Open to Forward Deployed Engineer, Applied AI Engineer &amp; Enterprise AI roles</span>
           <span className="flex gap-6">
             <a href={social.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5">GitHub <ExternalArrow /></a>
             <a href={social.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5">LinkedIn <ExternalArrow /></a>
@@ -143,7 +143,7 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <p className="label mb-2.5 mt-6">Expanding into enterprise AI</p>
+          <p className="label mb-2.5 mt-6">Expanding into applied &amp; enterprise AI</p>
           <div className="flex flex-wrap gap-2">
             {homeDeveloping.map((t) => (
               <span key={t} className="rounded bg-soft px-2.5 py-1 font-mono text-xs">
