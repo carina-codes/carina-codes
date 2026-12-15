@@ -29,7 +29,7 @@ export default function Experience() {
       <PageHero crumb="Experience" title="Experience" text="Full-stack engineering, systems integration and a growing focus on enterprise AI." />
       <Container className="pb-14 pt-24">
         <p className="label mb-4">Work</p>
-        <h2 className="display mb-14 text-[clamp(2.25rem,5vw,3.5rem)] !font-medium">
+        <h2 className="display mb-14 text-[clamp(38px,4.5vw,56px)] !font-medium">
           Work <span className="accent">experience.</span>
         </h2>
         <div className="relative">
@@ -71,7 +71,7 @@ export default function Experience() {
       <div className="border-t border-line bg-soft">
         <Container className="py-24">
           <p className="label mb-4">Education &amp; certifications</p>
-          <h2 className="display mb-12 text-[clamp(2.25rem,5vw,3.5rem)] !font-medium">
+          <h2 className="display mb-12 text-[clamp(38px,4.5vw,56px)] !font-medium">
             Always <span className="accent">learning.</span>
           </h2>
           <div className="grid gap-6 md:grid-cols-2">

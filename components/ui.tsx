@@ -8,7 +8,7 @@ export function SectionHead({ label, title, accent, sub }: { label: string; titl
   return (
     <div className="mb-12">
       <p className="label mb-4">{label}</p>
-      <h2 className="display max-w-4xl text-[clamp(2.5rem,6vw,4.25rem)]">
+      <h2 className="display max-w-4xl text-[clamp(38px,4.5vw,56px)]">
         {title} <span className="accent">{accent}</span>
       </h2>
       {sub && <p className="mt-4 max-w-[620px] text-muted">{sub}</p>}
@@ -28,7 +28,7 @@ export function PageHero({ crumb, title, text, children }: { crumb: string; titl
             {crumb}
           </span>
         </nav>
-        <h1 className="display mb-6 text-[clamp(3rem,8vw,6rem)] !font-medium !leading-none">{title}</h1>
+        <h1 className="display mb-6 text-[clamp(34px,5.7vw,78px)] !font-medium !leading-none">{title}</h1>
         <p className="max-w-[560px] text-xl text-muted">{text}</p>
         {children}
       </Container>

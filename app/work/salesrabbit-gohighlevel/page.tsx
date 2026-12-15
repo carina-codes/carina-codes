@@ -37,7 +37,7 @@ export default function CaseStudy() {
             <span key={t} className="label border border-line px-2.5 py-1">{t}</span>
           ))}
         </div>
-        <h1 className="display mb-8 max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] !leading-none">
+        <h1 className="display mb-8 max-w-4xl text-[clamp(34px,5.7vw,78px)] !leading-none">
           SalesRabbit to GoHighLevel <span className="accent">integration.</span>
         </h1>
         <div className="flex flex-wrap items-start justify-between gap-8">

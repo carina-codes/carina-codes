@@ -50,7 +50,7 @@ export function CTA() {
     <section className="bg-[#0A0A0B] text-[#F5F4F8]">
       <Container className="pt-24">
         <div className="mb-20 flex flex-wrap items-end justify-between gap-8">
-          <h2 className="display max-w-[720px] text-[clamp(2.5rem,6vw,5rem)] !leading-none">
+          <h2 className="display max-w-[720px] text-[clamp(38px,4.5vw,56px)] !leading-none">
             Let’s build something <span className="accent !bg-[linear-gradient(90deg,#8CE8FA,#96B9FA,#B9A6F5,#F7B8DD)]">meaningful.</span>
           </h2>
           <Link href="/contact" className="inline-flex min-h-[52px] items-center rounded bg-[#F5F4F8] px-7 font-bold text-[#0A0A0B] no-underline">

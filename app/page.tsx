@@ -17,7 +17,7 @@ export default function Home() {
         <div className="grid items-center gap-14 md:grid-cols-2">
           <div>
             <p className="label mb-6">■ Senior software engineer</p>
-            <h1 className="display mb-7 text-[clamp(2.75rem,6.4vw,5.125rem)] !leading-[1.02]">
+            <h1 className="display mb-7 text-[clamp(34px,5.7vw,78px)] !leading-[1.02]">
               Engineering intelligent systems for <span className="accent">real-world problems.</span>
             </h1>
             <p className="mb-8 max-w-[520px] text-muted">

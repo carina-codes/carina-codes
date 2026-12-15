@@ -71,7 +71,7 @@ export default function About() {
       <div className="border-y border-line bg-soft">
         <Container className="py-24">
           <p className="label mb-4">How I work</p>
-          <h2 className="display mb-12 text-[clamp(2.25rem,5vw,3.5rem)] !font-medium">
+          <h2 className="display mb-12 text-[clamp(38px,4.5vw,56px)] !font-medium">
             From problem to <span className="accent">working software.</span>
           </h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -88,7 +88,7 @@ export default function About() {
 
       <Container className="py-24">
         <p className="label mb-4">Recognition</p>
-        <h2 className="display mb-4 text-[clamp(2.25rem,5vw,3.5rem)] !font-medium">
+        <h2 className="display mb-4 text-[clamp(38px,4.5vw,56px)] !font-medium">
           Certifications &amp; <span className="accent">awards.</span>
         </h2>
         <p className="mb-12 text-lg text-muted">Recognition and credentials earned along the way.</p>

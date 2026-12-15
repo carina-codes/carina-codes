@@ -14,7 +14,7 @@ export default function Contact() {
         <div className="flex flex-wrap justify-between gap-14">
           <div className="min-w-0 flex-1 basis-[340px]">
             <p className="label mb-4">Get in touch</p>
-            <h2 className="display mb-5 text-[clamp(2.25rem,5vw,3.5rem)] !font-medium">
+            <h2 className="display mb-5 text-[clamp(38px,4.5vw,56px)] !font-medium">
               Let’s talk about <span className="accent">your project.</span>
             </h2>
             <p className="mb-10 max-w-md text-lg text-muted">Send a note about the role or problem you have in mind and I will reply as soon as I can.</p>
