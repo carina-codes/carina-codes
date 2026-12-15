@@ -124,7 +124,7 @@ export default function Header() {
             )}
           </div>
           <Link href="/contact" className="btn btn-solid">
-            Let’s talk ↗
+            Let’s talk
           </Link>
         </div>
       </div>

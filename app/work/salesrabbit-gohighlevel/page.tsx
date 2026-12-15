@@ -43,8 +43,8 @@ export default function CaseStudy() {
         <div className="flex flex-wrap items-start justify-between gap-8">
           <p className="max-w-xl text-lg text-muted">Connecting field sales operations with CRM workflows through API orchestration, event processing and operational automation.</p>
           <div className="flex gap-3">
-            <a href="#" className="btn btn-solid">Live demo ↗</a>
-            <a href="#" className="btn">GitHub ↗</a>
+            <a href="#" className="btn btn-solid">Live demo</a>
+            <a href="#" className="btn">GitHub</a>
           </div>
         </div>
         <div className="mt-12 flex aspect-[16/9] items-center justify-center rounded-xl border border-line bg-soft p-2 text-muted">

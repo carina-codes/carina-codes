@@ -55,7 +55,7 @@ export default function ContactForm({ showCompany = true }: { showCompany?: bool
         <textarea name="message" required rows={4} placeholder="How can I help?" className={`${field} resize-y`} />
       </label>
       <button type="submit" disabled={status === "sending"} className="min-h-12 w-full cursor-pointer rounded-lg bg-ink px-5 text-[15px] font-bold text-bg disabled:opacity-60">
-        {status === "sending" ? "Sending…" : "Send message ↗"}
+        {status === "sending" ? "Sending…" : "Send message"}
       </button>
       <p role="status" className="mt-3.5 text-[13px] text-muted">
         {status === "sent" && "Thanks, your message was sent."}
