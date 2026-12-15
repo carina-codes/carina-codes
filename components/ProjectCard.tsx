@@ -15,8 +15,8 @@ export function ProjectCard({ p }: { p: Project }) {
           {p.n} / {p.kind}
         </span>
         <span className="absolute right-3 top-3 z-10 rounded bg-panel px-2.5 py-[3px] text-xs">{p.status}</span>
-        <div className="flex aspect-[16/10] w-[80%] md:w-[70%] items-center justify-center overflow-hidden rounded bg-panel text-muted transition-transform duration-500 group-hover:scale-[1.04]">
-          {p.image ? <img src={p.image} alt={`${p.title} screenshot`} className="size-full object-contain" /> : p.href === "/work/mailshake-gohighlevel" ? <MailshakeThumb /> : hasThumb(p.href) ? <ProjectThumb href={p.href} /> : `[${p.title} screenshot]`}
+        <div className={`flex items-center justify-center overflow-hidden rounded bg-panel text-muted transition-transform duration-500 group-hover:scale-[1.04] ${p.href === "/work/mailshake-gohighlevel" ? "aspect-[2048/768] w-[92%]" : "aspect-[16/10] w-[80%] md:w-[70%]"}`}>
+          {p.image ? <img src={p.image} alt={`${p.title} screenshot`} className="size-full object-cover" /> : p.href === "/work/mailshake-gohighlevel" ? <MailshakeThumb /> : hasThumb(p.href) ? <ProjectThumb href={p.href} /> : `[${p.title} screenshot]`}
         </div>
         <Link
           href={p.href}
