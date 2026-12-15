@@ -5,8 +5,8 @@ import { social } from "@/lib/data";
 function SiteFooter() {
   return (
     <div className="border-t border-[#2F2E36] pt-12">
-      <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
-        <div>
+      <div className="grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-1">
           <p className="text-2xl font-bold tracking-[-0.035em]">carina<span>.</span></p>
           <p className="mt-2 text-[#A9A7B3]">Senior software engineer.</p>
           <p className="text-[#A9A7B3]">Full-stack · Integrations · Enterprise AI</p>
@@ -38,7 +38,7 @@ function SiteFooter() {
       <div className="label mt-12 flex flex-wrap justify-between gap-4 border-t border-[#2F2E36] py-6 !text-[#A9A7B3]">
         <span>© {new Date().getFullYear()} Carina Rivera</span>
         <span>Senior software engineer</span>
-        <Link href="/#top" className="inline-flex items-center gap-1.5">Back to top <span className="inline-flex -rotate-45"><ExternalArrow /></span></Link>
+        <Link href="/#top" className="inline-flex items-center gap-1.5 max-md:w-full max-md:justify-center">Back to top <span className="inline-flex -rotate-45"><ExternalArrow /></span></Link>
       </div>
     </div>
   );
