@@ -25,11 +25,6 @@ export default function About() {
               Enterprise AI is a natural next step: clear requirements, careful error handling and ownership after launch are what make integrations dependable, and AI systems trustworthy.
             </p>
             <p className="mb-8 text-lg text-muted">I am organized, detail-oriented and good at managing several workstreams at once. Outside of work, I keep learning new technology by building with it.</p>
-            <ul className="mb-8 space-y-2">
-              <li>Las Vegas, NV</li>
-              <li>Contract Senior Web Developer, MGL Agency, 2016–2026</li>
-              <li>Building Veetrix (in development)</li>
-            </ul>
             <div className="flex flex-wrap gap-3">
               <Link href="/work" className="btn btn-solid">View work<BtnArrow /></Link>
               <Link href="/contact" className="btn">Get in touch<BtnArrow /></Link>
