@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BtnArrow } from "@/components/ui";
+import { BtnArrow, RowArrow } from "@/components/ui";
 import { useEffect, useState } from "react";
 import { STORAGE_KEY, Settings, applySettings, settingRows } from "@/lib/settings";
 
@@ -14,11 +14,21 @@ const nav = [
   { href: "/resume", label: "Résumé" },
 ];
 
+const mobileNav = [
+  { href: "/#work", label: "Work" },
+  { href: "/experience", label: "Experience" },
+  { href: "/about", label: "About" },
+  { href: "/resume", label: "Résumé" },
+  { href: "/writing", label: "Writing" },
+  { href: "/contact", label: "Contact" },
+];
+
 const defaults: Settings = { dark: false, large: false, contrast: false, motion: false, links: false };
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
   const [settings, setSettings] = useState<Settings>(defaults);
 
   useEffect(() => {
@@ -31,6 +41,17 @@ export default function Header() {
       links: d.links === "true",
     });
   }, []);
+
+  useEffect(() => {
+    setMenu(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menu]);
 
   function update(next: Settings) {
     setSettings(next);
@@ -50,7 +71,7 @@ export default function Header() {
         <Link href="/" className="flex-1 text-2xl font-bold tracking-[-0.035em] no-underline md:flex-none lg:flex-1">
           carina<span className="accent !font-sans !not-italic">.</span>
         </Link>
-        <nav className="order-3 flex w-full gap-6 overflow-x-auto text-sm font-medium md:order-none md:w-auto">
+        <nav className="hidden gap-6 text-sm font-medium md:flex">
           {nav.map((item) => {
             const active = item.href === pathname;
             return (
@@ -124,11 +145,40 @@ export default function Header() {
               </div>
             )}
           </div>
-          <Link href="/contact" className="btn btn-solid">
-            Let’s talk<BtnArrow />
-          </Link>
+          <span className="hidden md:block">
+            <Link href="/contact" className="btn btn-solid">
+              Let’s talk<BtnArrow />
+            </Link>
+          </span>
+          <button
+            type="button"
+            aria-label={menu ? "Close menu" : "Open menu"}
+            aria-expanded={menu}
+            aria-controls="mobile-nav"
+            onClick={() => setMenu(!menu)}
+            className="flex size-[46px] cursor-pointer items-center justify-center rounded md:hidden"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              {menu ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
         </div>
       </div>
+      {menu && (
+        <nav id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto border-b border-line bg-bg md:hidden">
+          <ul className="mx-auto max-w-[1120px] px-6 pb-4 pt-2">
+            {mobileNav.map((item, i) => (
+              <li key={item.href} className="border-b border-line last:border-b-0">
+                <Link href={item.href} onClick={() => setMenu(false)} className="flex items-center gap-6 py-5 no-underline hover:!opacity-100">
+                  <span className="label w-6 flex-none">{String(i + 1).padStart(2, "0")}</span>
+                  <span className={`flex-1 text-[26px] tracking-[-0.02em] ${item.href === pathname ? "accent !font-sans !not-italic" : ""}`}>{item.label}</span>
+                  <RowArrow />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
