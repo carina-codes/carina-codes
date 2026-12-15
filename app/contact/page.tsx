@@ -22,7 +22,13 @@ export default function Contact() {
               {contactRows.map((r) => (
                 <li key={r.label} className="flex items-baseline justify-between gap-6 border-b border-line py-4">
                   <span className="label">{r.label}</span>
-                  <span>{r.value}</span>
+                  {r.href ? (
+                    <a href={r.href} target="_blank" rel="noreferrer">
+                      {r.value}
+                    </a>
+                  ) : (
+                    <span>{r.value}</span>
+                  )}
                 </li>
               ))}
             </ul>

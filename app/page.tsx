@@ -1,13 +1,13 @@
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { Card, Chip, Container, ExternalArrow, SectionHead, Tags } from "@/components/ui";
-import { faqs, jobs, pillars, posts, projects, skillGroups } from "@/lib/data";
+import { faqs, jobs, pillars, posts, projects, skillGroups, social } from "@/lib/data";
 
 const stats = [
-  ["9+", "Years of professional development"],
-  ["15", "Age I started coding"],
-  ["Patent", "Contributor"],
-  ["Data award", "Contributor to a data solutions award"],
+  ["9+", "Years of Creating", "Building production websites, applications, and business systems."],
+  ["50+", "Projects Delivered", "End-to-end solutions across web, integrations, and automation."],
+  ["Full Stack", "End-to-End Delivery", "From architecture and APIs to deployment and production."],
+  ["AI", "Enterprise Focus", "Building toward intelligent workflows, RAG, and AI-powered systems."],
 ];
 
 export default function Home() {
@@ -39,14 +39,21 @@ export default function Home() {
       <Container>
         <p className="label flex flex-wrap justify-between gap-3 border-y border-line py-5">
           <span>Open to Forward Deployed Engineering &amp; Enterprise AI roles</span>
-          <span>GitHub ↗ &nbsp; LinkedIn ↗</span>
+          <span className="flex gap-6">
+            <a href={social.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href={social.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          </span>
         </p>
         <div className="overflow-hidden border-b border-line">
           <div className="-ml-8 grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))]">
-            {stats.map(([n, t]) => (
+            {stats.map(([n, title, text]) => (
               <div key={n} className="border-l border-line px-8 py-10">
-                <div className="display mb-3 text-[3.5rem] !leading-[1.1]">{n}</div>
-                <div className="text-[15px] text-muted">{t}</div>
+                <div className="display mb-3 text-5xl !leading-[1.1]">{n}</div>
+                <div className="text-[15px] text-muted">
+                  <b>{title}</b>
+                  <br />
+                  {text}
+                </div>
               </div>
             ))}
           </div>
@@ -239,8 +246,8 @@ export default function Home() {
               <p className="text-[#A9A7B3]">Full-stack · Integrations · Enterprise AI</p>
               <p className="label mt-4 !text-[#A9A7B3]">[City, State]</p>
               <p className="mt-2 flex gap-4 text-[#A9A7B3]">
-                <a href="#">GitHub</a>
-                <a href="#">LinkedIn</a>
+                <a href={social.github} target="_blank" rel="noreferrer">GitHub</a>
+                <a href={social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
               </p>
             </div>
             <div>

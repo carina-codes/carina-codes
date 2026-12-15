@@ -97,10 +97,15 @@ export const faqs = [
   { tag: "Collaboration", q: "Do you take on collaborations?", a: "Yes, selectively, for technical projects." },
 ];
 
-export const contactRows = [
+export const social = {
+  github: "https://github.com/carina-codes",
+  linkedin: "https://www.linkedin.com/in/carina-rivera/",
+};
+
+export const contactRows: { label: string; value: string; href?: string }[] = [
   { label: "Email", value: "[Email address]" },
   { label: "Location", value: "[City, Country]" },
-  { label: "GitHub", value: "[github.com/username]" },
-  { label: "LinkedIn", value: "[linkedin.com/in/username]" },
+  { label: "GitHub", value: "github.com/carina-codes", href: social.github },
+  { label: "LinkedIn", value: "linkedin.com/in/carina-rivera", href: social.linkedin },
   { label: "Response time", value: "[Typical response time]" },
 ];
