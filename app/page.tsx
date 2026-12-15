@@ -222,12 +222,12 @@ export default function Home() {
       <section id="now" className="scroll-mt-20 py-24">
         <Container>
           <SectionHead label="07 / In progress" title="Always" accent="building." sub="What I’m working on next." />
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-12">
             {[
               ["Building", "Veetrix", "Enterprise document retrieval with evaluation."],
               ["Planned", "Agent gateway", "Secure, logged tool execution for AI agents."],
             ].map(([tag, title, text]) => (
-              <div key={title} className="rounded-md border border-line bg-panel p-6">
+              <div key={title} className="border-t border-line pt-7">
                 <p className="label mb-2 !text-pink">{tag}</p>
                 <h3 className="display mb-1.5 text-xl">{title}</h3>
                 <p className="text-[15px] text-muted">{text}</p>
