@@ -85,7 +85,6 @@ export default function Resume() {
             </Row>
             <Row title="Awards">
               <ul className="list-disc pl-5 leading-relaxed text-muted">
-                <li>Data solutions award, Nom Nom Data, [Year]</li>
                 <li>
                   Contributor,{" "}
                   <a href="https://assignmentcenter.uspto.gov/search/patent/reelFrameDetail?reelFrame=70651-773" target="_blank" rel="noreferrer">U.S. Patent No. 12,298,995</a>, Nom Nom Data
