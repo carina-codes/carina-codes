@@ -65,7 +65,7 @@ export const work: Record<string, Work> = {
     crumb: "Converge AI",
     headline: "Converge AI",
     accent: "application.",
-    tags: ["AI application", "Multi-model", "Live demo"],
+    tags: ["AI application", "Multi-model"],
     intro: "Pick two AI models, ask one question, and compare their independent answers. Optionally have them critique each other, then get one combined answer.",
     demo: "https://converge-jade.vercel.app/",
     inProgress: false,
