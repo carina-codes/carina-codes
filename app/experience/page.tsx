@@ -68,6 +68,7 @@ export default function Experience() {
           ))}
         </div>
       </Container>
+      {/*
       <div className="border-t border-line bg-soft">
         <Container className="py-24">
           <p className="label mb-4">Education &amp; certifications</p>
@@ -112,6 +113,7 @@ export default function Experience() {
           </div>
         </Container>
       </div>
+      */}
       <CTA />
     </main>
   );
