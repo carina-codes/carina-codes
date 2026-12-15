@@ -50,7 +50,7 @@ export const webProjects = [
     href: "https://www.cancerresearch.org/",
     image: "/work/cancer-research-institute.jpg",
     text: "Web development for the Cancer Research Institute's WordPress website.",
-    tags: ["WordPress", "Web development"],
+    tags: ["WordPress", "PHP", "Web development"],
   },
   {
     n: "06",
@@ -60,7 +60,7 @@ export const webProjects = [
     href: "https://arkoshealth.com/",
     image: "/work/arkos-health.jpg",
     text: "Web development for the Arkos Health WordPress website.",
-    tags: ["WordPress", "Web development"],
+    tags: ["WordPress", "PHP", "Web development"],
   },
 ];
 
