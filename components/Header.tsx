@@ -70,13 +70,13 @@ export default function Header() {
               aria-label="Settings"
               aria-expanded={open}
               onClick={() => setOpen(!open)}
-              className="flex size-[46px] cursor-pointer items-center justify-center rounded"
+              className="group flex size-[46px] cursor-pointer items-center justify-center rounded"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" />
-                <circle cx="15" cy="6" r="2" />
-                <circle cx="9" cy="12" r="2" />
-                <circle cx="17" cy="18" r="2" />
+                <path d="M4 6h16M4 12h16M4 18h16" />
+                <circle cx="15" cy="6" r="2" fill="var(--bg)" className="transition-transform duration-300 ease-out group-hover:-translate-x-[7px] group-focus-visible:-translate-x-[7px]" />
+                <circle cx="9" cy="12" r="2" fill="var(--bg)" className="transition-transform duration-300 ease-out group-hover:translate-x-[7px] group-focus-visible:translate-x-[7px]" />
+                <circle cx="17" cy="18" r="2" fill="var(--bg)" className="transition-transform duration-300 ease-out group-hover:-translate-x-[9px] group-focus-visible:-translate-x-[9px]" />
               </svg>
             </button>
             {open && (
