@@ -219,11 +219,14 @@ export default function Home() {
               ["Building", "Veetrix", "Enterprise document retrieval with evaluation."],
               ["Planned", "Agent gateway", "Secure, logged tool execution for AI agents."],
             ].map(([tag, title, text]) => (
-              <div key={title} className="border-t border-line pt-7">
-                <p className="label mb-2 !text-pink">{tag}</p>
-                <h3 className="display mb-1.5 text-xl">{title}</h3>
-                <p className="text-[15px] text-muted">{text}</p>
-              </div>
+              <Link key={title} href="/#work" aria-label={`${title}, see work`} className="flex items-start justify-between gap-6 border-t border-line pt-7 no-underline">
+                <div>
+                  <p className="label mb-2 !text-pink">{tag}</p>
+                  <h3 className="display mb-1.5 text-xl">{title}</h3>
+                  <p className="text-[15px] text-muted">{text}</p>
+                </div>
+                <RowArrow />
+              </Link>
             ))}
           </div>
         </Container>
