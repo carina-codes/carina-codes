@@ -14,6 +14,7 @@ export type Work = {
   summary?: { challenge: string; solution: string; focus: string };
   problem?: { text: string; source: { label: string; url: string }; alsoSource?: { label: string; url: string } };
   access?: string;
+  image?: string;
   responsibilities?: string;
   role?: string;
   client?: string;
@@ -89,6 +90,7 @@ export const work: Record<string, Work> = {
     hide: ["achievements", "lessons", "timeline", "source"],
     role: "Sole designer & developer",
     client: "Personal project",
+    image: "/work/converge-ai.jpg",
     access: "Free demo with three prewritten examples. Asking your own question requires your own API keys.",
     status: "Live demo",
     flow: [

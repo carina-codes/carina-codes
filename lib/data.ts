@@ -15,7 +15,7 @@ export const projects = [
     status: "Live demo",
     title: "Converge AI",
     href: "/work/converge-ai",
-    image: "",
+    image: "/work/converge-ai.jpg",
     text: "Two models answer independently, then debate and converge on a combined answer.",
     tags: ["HTML", "CSS", "JavaScript", "marked", "DOMPurify"],
   },

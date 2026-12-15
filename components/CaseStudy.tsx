@@ -51,6 +51,10 @@ export function CaseStudy({ w }: { w: Work }) {
         </div>
         {w.slug === "mailshake-gohighlevel" ? (
           <MailshakeDiagram />
+        ) : w.image ? (
+          <div className="mt-12 overflow-hidden rounded-xl border border-line bg-soft">
+            <img src={w.image} alt={`${w.crumb} screenshot`} width={1600} height={950} className="h-auto w-full" />
+          </div>
         ) : hasThumb(`/work/${w.slug}`) ? (
           <ProjectDiagram href={`/work/${w.slug}`} />
         ) : (
