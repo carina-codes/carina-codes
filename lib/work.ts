@@ -12,7 +12,8 @@ export type Work = {
   challenges?: [string, string][];
   overview?: string;
   summary?: { challenge: string; solution: string; focus: string };
-  problem?: { text: string; source: { label: string; url: string } };
+  problem?: { text: string; source: { label: string; url: string }; alsoSource?: { label: string; url: string } };
+  access?: string;
   responsibilities?: string;
   role?: string;
   client?: string;
@@ -65,35 +66,38 @@ export const work: Record<string, Work> = {
     headline: "Converge AI",
     accent: "application.",
     tags: ["AI application", "Multi-model", "Live demo"],
-    intro: "Two models answer independently, then debate and converge on a combined answer.",
+    intro: "Pick two AI models, ask one question, and compare their independent answers. Optionally have them critique each other, then get one combined answer.",
     demo: "https://converge-jade.vercel.app/",
     inProgress: false,
     summary: {
       challenge: "A single model gives one perspective, and it is hard to tell how much to trust it.",
-      solution: "Ask two models the same question independently, let them compare and challenge each other's answers, and merge the result into one combined response.",
-      focus: "Orchestrating the debate between two models and producing a single combined answer.",
+      solution: "Ask two models the same question independently, optionally have them critique each other's answers and revise, then merge the result into one combined response.",
+      focus: "Orchestrating the exchange between two models and producing a single combined answer.",
     },
     problem: {
-      text: "Language models can state false facts with confidence and make weak jumps in their reasoning, and a single answer gives no way to see that. Research on multiagent debate, where several model instances propose answers and then debate them over multiple rounds, reported better factual validity and reasoning than single-model baselines. Converge is a hands-on application of that idea.",
-      source: { label: "Du et al., Improving Factuality and Reasoning in Language Models through Multiagent Debate (ICML 2024)", url: "https://arxiv.org/abs/2305.14325" },
+      text: "Language models can state false facts with confidence and make weak jumps in their reasoning, and a single answer gives no way to see that. Research on multiagent debate, where several model instances propose answers and then debate them over multiple rounds, reported better factual validity and reasoning than single-model baselines. Converge applies that idea in a simpler form: two different models, one round of critique, one round of revision. I haven't benchmarked it against the paper's results.",
+      source: { label: "Du et al., Improving Factuality and Reasoning in Language Models through Multiagent Debate (ICML 2024)", url: "https://proceedings.mlr.press/v235/du24e.html" },
+      alsoSource: { label: "arXiv:2305.14325", url: "https://arxiv.org/abs/2305.14325" },
     },
-    responsibilities: "I designed and built the whole application on my own: the interface, the multi-model flow and the combined answer.",
-    hide: ["achievements", "lessons", "timeline", "source"],
+    responsibilities: "I designed and built the whole application on my own: the interface, the multi-model flow, and the combined answer.",
     challenges: [
-      ["Keeping the first answers independent.", "Each model answers without seeing the other's response, so the debate starts from two genuinely separate positions."],
-      ["Making the debate change the answers.", "Each model critiques the other's answer and then revises its own, so the exchange can improve an answer and not only repeat it."],
-      ["Merging without hiding disagreement.", "The final synthesis step produces one response that notes where the models agreed and where they still differ."],
+      ["Keeping the first answers independent.", "Each model's opening prompt contains only the question. The other model's answer first appears in the critique prompt."],
+      ["Making the debate change the answers.", "Each model critiques the other's answer, then gets both critiques before revising. It has to either change or hold its position, so the exchange can improve an answer and not only repeat it."],
+      ["Merging without favoring a style.", "The final step uses a neutral-moderator prompt with the two answers labeled as participants and told to judge on merits. The demo's compare view lists where the models agree and where they still disagree."],
+      ["Handling API keys without accounts.", "There is no signup. Keys are held in the browser's session storage for the visit, masked in the interface, and sent with each request through the proxy."],
     ],
+    hide: ["achievements", "lessons", "timeline", "source"],
     role: "Sole designer & developer",
     client: "Personal project",
+    access: "Free demo with three prewritten examples. Asking your own question requires your own API keys.",
     status: "Live demo",
     flow: [
       ["Two models", "Each answers the question independently"],
-      ["Debate", "Each model critiques the other and revises"],
-      ["Converged answer", "A merged response noting agreement and differences"],
+      ["Debate (optional)", "Each model critiques the other's answer, then revises or holds its position"],
+      ["Converged answer", "A neutral moderator prompt merges the answers into one response"],
     ],
-    flowNote: "The user picks two models and asks one question. Each answers independently, with no view of the other's response. Each model then critiques the other's answer and revises its own. A final synthesis step merges the revised answers into one response, noting where the models agreed and where they still differ.",
-    stack: ["React", "TypeScript", "Vite", "Tailwind"],
+    flowNote: "The user picks two models from Claude (Sonnet 5.5, Opus 5.5, Haiku 4.5), ChatGPT (GPT-5.6), Gemini (3.8 Flash) and Grok (4.7), and asks one question. Each model answers independently, without seeing the other's response. The user can then start a debate. In round 1 each model sees both answers and critiques the other under three headings: Agree, Wrong or unsupported, and What I'd change. In round 2 each model sees both critiques and either revises or holds its answer. A final step has a neutral moderator prompt judge the two answers, with the debate included if it ran, and write one combined response. Past questions are saved in the browser.",
+    stack: ["HTML", "CSS", "JavaScript", "marked", "DOMPurify"],
     next: { slug: "contextiq", title: "ContextIQ" },
   },
   contextiq: {

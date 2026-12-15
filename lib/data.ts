@@ -17,7 +17,7 @@ export const projects = [
     href: "/work/converge-ai",
     image: "",
     text: "Two models answer independently, then debate and converge on a combined answer.",
-    tags: ["React", "TypeScript", "Vite", "Tailwind"],
+    tags: ["HTML", "CSS", "JavaScript", "marked", "DOMPurify"],
   },
   {
     n: "03",

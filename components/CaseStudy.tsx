@@ -19,6 +19,7 @@ export function CaseStudy({ w }: { w: Work }) {
     ["Status", w.status],
     ["Role", w.role ?? "[My role and scope]"],
     ["Client", w.client ?? "[Client name, anonymized, or personal project]"],
+    ...(w.access ? [["Access", w.access]] : []),
     ...(w.hide?.includes("timeline") ? [] : [["Timeline", "[Dates]"]]),
   ];
   return (
@@ -79,6 +80,14 @@ export function CaseStudy({ w }: { w: Work }) {
                 <a href={w.problem.source.url} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4">
                   {w.problem.source.label}
                 </a>
+                {w.problem.alsoSource && (
+                  <>
+                    {" · "}
+                    <a href={w.problem.alsoSource.url} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4">
+                      {w.problem.alsoSource.label}
+                    </a>
+                  </>
+                )}
               </p>
             </Block>
           )}

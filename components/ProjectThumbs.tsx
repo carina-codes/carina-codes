@@ -1,11 +1,11 @@
-type Node = { name: string[]; sub: string; accent?: boolean };
+type Node = { name: string[]; sub: string; heroSub?: string; accent?: boolean };
 
 const thumbs: Record<string, { label: string; nodes: [Node, Node, Node] }> = {
   "/work/converge-ai": {
     label: "Two models answer independently, then debate and converge on one answer.",
     nodes: [
       { name: ["Two", "models"], sub: "INDEPENDENT" },
-      { name: ["Debate"], sub: "COMPARE · CHALLENGE", accent: true },
+      { name: ["Debate"], sub: "CRITIQUE · REVISE", heroSub: "CRITIQUE · REVISE (OPTIONAL)", accent: true },
       { name: ["Converged", "answer"], sub: "ONE RESPONSE" },
     ],
   },
@@ -100,7 +100,7 @@ export function ProjectDiagram({ href }: { href: string }) {
               </text>
             ))}
             <text x={xs[i] + 160} y="312" textAnchor="middle" className="font-mono fill-muted" fontSize="14" letterSpacing="2">
-              {n.sub}
+              {n.heroSub ?? n.sub}
             </text>
           </g>
         ))}
@@ -119,7 +119,7 @@ export function ProjectDiagram({ href }: { href: string }) {
               </text>
             ))}
             <text x="200" y={ys[i] + 110} textAnchor="middle" className="font-mono fill-muted" fontSize="11" letterSpacing="1.5">
-              {n.sub}
+              {n.heroSub ?? n.sub}
             </text>
           </g>
         ))}
