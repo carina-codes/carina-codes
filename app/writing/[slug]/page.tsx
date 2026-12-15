@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-line py-10">
-      <h2 className="display mb-4 text-[clamp(1.5rem,3vw,2rem)]">{title}</h2>
+      <h2 className="display mb-4 text-[clamp(1.5rem,3vw,2rem)] !font-medium">{title}</h2>
       {children}
     </section>
   );
@@ -48,7 +48,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
             <span key={t} className="label border border-line px-2.5 py-1">{t}</span>
           ))}
         </div>
-        <h1 className="display mb-6 max-w-4xl text-[clamp(34px,5.7vw,78px)] !leading-none">{post.title}</h1>
+        <h1 className="display mb-6 max-w-4xl text-[clamp(34px,5.7vw,78px)] !font-medium !leading-none">{post.title}</h1>
         <p className="mb-6 max-w-2xl text-lg text-muted">{post.summary}</p>
         <p className="label">{post.date} · Planned · {post.readTime}</p>
       </Container>
