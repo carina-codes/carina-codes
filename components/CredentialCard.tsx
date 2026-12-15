@@ -10,6 +10,7 @@ export type Credential = {
   text: string;
   image?: string;
   pdf?: string;
+  href?: string;
 };
 
 export function CredentialCard({ c }: { c: Credential }) {
@@ -41,6 +42,8 @@ export function CredentialCard({ c }: { c: Credential }) {
         <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="inline-flex items-center gap-1.5 self-start text-sm">
           View credential <ExternalArrow />
         </button>
+      ) : c.href ? (
+        <a href={c.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 self-start text-sm">View credential <ExternalArrow /></a>
       ) : (
         <a href="#" className="inline-flex items-center gap-1.5 text-sm">View credential <ExternalArrow /></a>
       )}

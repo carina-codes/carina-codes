@@ -86,7 +86,10 @@ export default function Resume() {
             <Row title="Awards">
               <ul className="list-disc pl-5 leading-relaxed text-muted">
                 <li>Data solutions award, Nom Nom Data, [Year]</li>
-                <li>Contributor, U.S. Patent No. 12,298,995, Nom Nom Data</li>
+                <li>
+                  Contributor,{" "}
+                  <a href="https://assignmentcenter.uspto.gov/search/patent/reelFrameDetail?reelFrame=70651-773" target="_blank" rel="noreferrer">U.S. Patent No. 12,298,995</a>, Nom Nom Data
+                </li>
                 <li>99designs Web Design Award for Premium Outlets Mall, 2020</li>
               </ul>
             </Row>
