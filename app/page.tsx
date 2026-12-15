@@ -133,7 +133,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="about" className="scroll-mt-20 py-24">
+      <section id="about" className="scroll-mt-20 py-14">
         <Container>
           <SectionHead label="03 / About" title="Engineer first," accent="AI next." sub="I enjoy turning ambiguous business problems into practical software. Enterprise AI is a natural next step." />
           <div className="flex flex-wrap gap-2">
@@ -154,7 +154,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="writing" className="scroll-mt-20 py-24">
+      <section id="writing" className="scroll-mt-20 py-14">
         <Container>
           <SectionHead label="04 / Writing" title="Notes from the" accent="work." sub="Engineering notes in the pipeline." />
           <div className="border-b border-line">
@@ -170,7 +170,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="testimonials" className="scroll-mt-20 py-24">
+      <section id="testimonials" className="scroll-mt-20 py-14">
         <Container>
           <SectionHead label="05 / Good company" title="Built on" accent="trust." sub="What it’s like to work with me." />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-12">
