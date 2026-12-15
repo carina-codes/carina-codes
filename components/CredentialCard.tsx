@@ -37,16 +37,14 @@ export function CredentialCard({ c }: { c: Credential }) {
         {c.year && <span>{c.year}</span>}
       </div>
       <h4 className="display mb-2 text-xl">{c.title}</h4>
-      <p className="mb-4 flex-1 text-muted">{c.text}</p>
+      <p className={`flex-1 text-muted ${c.image || c.href ? "mb-4" : ""}`}>{c.text}</p>
       {c.image ? (
         <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="inline-flex cursor-pointer items-center gap-1.5 self-start text-sm">
           View credential <ExternalArrow />
         </button>
       ) : c.href ? (
         <a href={c.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 self-start text-sm">View credential <ExternalArrow /></a>
-      ) : (
-        <a href="#" className="inline-flex items-center gap-1.5 text-sm">View credential <ExternalArrow /></a>
-      )}
+      ) : null}
       {open && c.image && (
         <div
           role="dialog"
