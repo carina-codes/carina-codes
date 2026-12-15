@@ -52,7 +52,7 @@ export default function Experience() {
                   <div className="text-right text-sm leading-relaxed text-muted">
                     <div>{j.dates}</div>
                     <div>{j.duration}</div>
-                    <div>[Location]</div>
+                    <div>{j.location}</div>
                   </div>
                 </div>
                 <ul className="my-6 list-disc pl-5 leading-relaxed">

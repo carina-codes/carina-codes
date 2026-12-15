@@ -48,8 +48,48 @@ export const pillars = [
 ];
 
 export const jobs = [
-  { company: "MGL Agency", role: "Senior Developer", duration: "9+ years", current: true, dates: "[Start] – Present", bullets: ["[Responsibility: what you owned and the kinds of clients you served]", "[Technical contribution: a specific system, integration or platform you built]", "[Verified outcome, with a real number if you have one]"], tech: ["[Technology]", "[Technology]", "[Technology]"] },
-  { company: "Nom Nom Data", role: "Lead Engineer", duration: "1+ years", current: false, dates: "[Start] – [End]", bullets: ["Contributed to a patent and a data solutions award.", "[Responsibility: what you led and the size of the team]", "[Technical contribution: what you built for the patent or award]"], tech: ["[Technology]", "[Technology]"] },
+  {
+    company: "MGL Agency",
+    role: "Contract Senior Web Developer",
+    location: "Nevada",
+    duration: "2016–2026",
+    current: false,
+    dates: "Aug 2016 – Aug 2026",
+    bullets: [
+      "Developed and maintained static websites, WordPress, Shopify and custom web applications, including pages, features, forms, and core, theme and plugin development.",
+      "Built API, CRM and marketing script integrations.",
+      "Troubleshot and fixed bugs and layout issues.",
+      "Implemented web best practices, accessibility standards (WCAG), performance optimizations and security measures.",
+    ],
+    tech: ["WordPress", "Shopify", "APIs", "CRM integrations", "WCAG"],
+  },
+  {
+    company: "Kadiko",
+    role: "Contract Senior Web Developer",
+    location: "California",
+    duration: "2025",
+    current: false,
+    dates: "Feb 2025 – Nov 2025",
+    bullets: [
+      "Delivered WordPress updates and feature development for a top-rated US medical and health non-profit organization and two other medical companies.",
+      "Created custom email marketing HTML templates.",
+    ],
+    tech: ["WordPress", "HTML email"],
+  },
+  {
+    company: "Nom Nom Data",
+    role: "Software Engineer to Lead Engineer",
+    location: "Texas",
+    duration: "2022–2024",
+    current: false,
+    dates: "Jan 2022 – Jun 2024",
+    bullets: [
+      "Refactored the company’s React JS platform, which increased productivity and customer satisfaction by 25%.",
+      "Advised on AI integration strategy, contributing to the development of U.S. Patent No. 12,298,995.",
+      "Designed and developed the UI for an AI-based platform.",
+    ],
+    tech: ["React", "JavaScript", "AI integration"],
+  },
 ];
 
 export const skillGroups = [
@@ -71,7 +111,7 @@ export const steps = [
 
 export const awards = [
   { org: "Nom Nom Data", year: "[Year]", title: "Data solutions award", text: "Contributed to a data solution that received an award. [Add the award name and awarding body.]" },
-  { org: "Nom Nom Data", year: "[Year]", title: "Patent contribution", text: "Contributed to a patent. [Add the patent title and number if public.]" },
+  { org: "Nom Nom Data", year: "[Year]", title: "Patent contribution", text: "Advised on AI integration strategy, contributing to the development of U.S. Patent No. 12,298,995." },
   { org: "[Issuing organization]", year: "[Year]", title: "[Award title]", text: "[One sentence on what it recognizes and why it matters.]" },
 ];
 

@@ -42,7 +42,7 @@ export default function About() {
             <p className="mb-8 text-lg text-muted">[Add a short personal note or a specific story that shows how you work.]</p>
             <ul className="mb-8 space-y-2">
               <li>Las Vegas, NV</li>
-              <li>Senior Developer, MGL Agency</li>
+              <li>Contract Senior Web Developer, MGL Agency, 2016–2026</li>
               <li>Building Veetrix (in development)</li>
             </ul>
             <div className="flex flex-wrap gap-3">

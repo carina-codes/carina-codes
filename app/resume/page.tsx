@@ -87,7 +87,7 @@ export default function Resume() {
             <Row title="Awards">
               <ul className="list-disc pl-5 leading-relaxed text-muted">
                 <li>Data solutions award, Nom Nom Data, [Year]</li>
-                <li>Patent contribution, Nom Nom Data, [Year]</li>
+                <li>Contributor, U.S. Patent No. 12,298,995, Nom Nom Data</li>
               </ul>
             </Row>
           </div>
