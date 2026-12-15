@@ -83,9 +83,9 @@ export const certifications = [0, 1, 2].map(() => ({
 }));
 
 export const posts = [
-  { order: 1, date: "[Date]", title: "Building reliable API integrations", summary: "[One-line summary]", readTime: "~[X] min read", tags: ["Integrations", "APIs"] },
-  { order: 2, date: "[Date]", title: "Lessons from production webhook systems", summary: "[One-line summary]", readTime: "~[X] min read", tags: ["Webhooks", "Production"] },
-  { order: 3, date: "[Date]", title: "AI agents vs. traditional automation", summary: "[One-line summary]", readTime: "~[X] min read", tags: ["AI", "Automation"] },
+  { order: 1, date: "[Date]", slug: "building-reliable-api-integrations", title: "Building reliable API integrations", summary: "[One-line summary]", readTime: "~[X] min read", tags: ["Integrations", "APIs"] },
+  { order: 2, date: "[Date]", slug: "lessons-from-production-webhook-systems", title: "Lessons from production webhook systems", summary: "[One-line summary]", readTime: "~[X] min read", tags: ["Webhooks", "Production"] },
+  { order: 3, date: "[Date]", slug: "ai-agents-vs-traditional-automation", title: "AI agents vs. traditional automation", summary: "[One-line summary]", readTime: "~[X] min read", tags: ["AI", "Automation"] },
 ];
 
 export const topics = ["All", "Integrations", "APIs", "Webhooks", "Production", "AI", "Automation"];

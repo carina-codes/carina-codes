@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
+import { RowArrow } from "@/components/ui";
 import { posts, topics } from "@/lib/data";
 
 type Sort = "new" | "old";
@@ -68,11 +70,14 @@ export default function WritingArchive() {
       {view === "cards" && shown.length > 0 && (
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {shown.map((p) => (
-            <article key={p.title} className="flex flex-col rounded-xl border border-line p-8 transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)]">
-              <div className="mb-6 flex flex-wrap gap-2">
-                {p.tags.map((t) => (
-                  <span key={t} className="border border-line bg-soft px-2.5 py-1 text-xs text-muted">{t}</span>
-                ))}
+            <Link key={p.slug} href={`/writing/${p.slug}`} className="flex flex-col rounded-xl border border-line p-8 no-underline transition-shadow duration-300 hover:!opacity-100 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)]">
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <div className="flex flex-wrap gap-2">
+                  {p.tags.map((t) => (
+                    <span key={t} className="border border-line bg-soft px-2.5 py-1 text-xs text-muted">{t}</span>
+                  ))}
+                </div>
+                <RowArrow />
               </div>
               <h3 className="display mb-3 text-[22px] !leading-tight">{p.title}</h3>
               <p className="mb-6 flex-1 text-[15px] text-muted">{p.summary}</p>
@@ -80,7 +85,7 @@ export default function WritingArchive() {
                 <span>{p.date} · Planned</span>
                 <span>{p.readTime}</span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       )}
@@ -88,7 +93,7 @@ export default function WritingArchive() {
       {view === "list" && shown.length > 0 && (
         <div className="mt-4">
           {shown.map((p) => (
-            <article key={p.title} className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] items-center gap-x-12 gap-y-2 border-t border-line py-9">
+            <Link key={p.slug} href={`/writing/${p.slug}`} className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] items-center gap-x-12 gap-y-2 border-t border-line py-9 no-underline hover:!opacity-100">
               <span className="label">{p.date}</span>
               <div className="min-w-0 md:col-span-2">
                 <h3 className="display mb-1.5 text-2xl">{p.title}</h3>
@@ -99,8 +104,9 @@ export default function WritingArchive() {
                   <span key={t} className="border border-line bg-soft px-2.5 py-1 text-xs text-muted">{t}</span>
                 ))}
                 <span className="label">Planned · {p.readTime}</span>
+                <RowArrow />
               </div>
-            </article>
+            </Link>
           ))}
           <div className="border-t border-line" />
         </div>

@@ -159,7 +159,7 @@ export default function Home() {
           <SectionHead label="04 / Writing" title="Notes from the" accent="work." sub="Engineering notes in the pipeline." />
           <div className="border-b border-line">
             {posts.map((p) => (
-              <Link key={p.title} href="/writing" className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline">
+              <Link key={p.title} href={`/writing/${p.slug}`} className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline">
                 <strong className="min-w-[220px] flex-1">{p.title}</strong>
                 <span className="min-w-[180px] flex-1 text-muted">{p.summary}</span>
                 <span className="label">Planned</span>
