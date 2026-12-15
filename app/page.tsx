@@ -170,7 +170,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="testimonials" className="scroll-mt-20 pb-0 pt-24">
+      <section id="testimonials" className="scroll-mt-20 border-b border-line py-24">
         <Container>
           <SectionHead label="05 / Good company" title="Built on" accent="trust." sub="What it’s like to work with me." />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-12">
