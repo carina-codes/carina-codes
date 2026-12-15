@@ -48,7 +48,7 @@ export default function Home() {
           <div className="-ml-8 grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))]">
             {stats.map(([n, title, text]) => (
               <div key={n} className="border-l border-line px-8 py-6 md:py-10">
-                <div className="display mb-2 text-[clamp(38px,4.5vw,56px)] !font-medium !leading-[1.1] md:mb-3">{n}</div>
+                <div className="display mb-2 text-[clamp(38px,4vw,46px)] !font-medium !leading-[1.1] md:mb-3">{n}</div>
                 <div className="text-[15px] text-muted">
                   <b>{title}</b>
                   <br />
