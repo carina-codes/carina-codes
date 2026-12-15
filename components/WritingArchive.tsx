@@ -71,12 +71,12 @@ export default function WritingArchive() {
             <article key={p.title} className="flex flex-col rounded-xl border border-line p-8 transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)]">
               <div className="mb-6 flex flex-wrap gap-2">
                 {p.tags.map((t) => (
-                  <span key={t} className="border border-line bg-soft px-3 py-[5px] text-sm text-muted">{t}</span>
+                  <span key={t} className="border border-line bg-soft px-2.5 py-1 text-xs text-muted">{t}</span>
                 ))}
               </div>
-              <h3 className="display mb-3.5 text-[26px] !leading-tight">{p.title}</h3>
-              <p className="mb-7 flex-1 text-[17px] text-muted">{p.summary}</p>
-              <div className="flex justify-between gap-4 border-t border-line pt-5 text-muted">
+              <h3 className="display mb-3 text-[22px] !leading-tight">{p.title}</h3>
+              <p className="mb-6 flex-1 text-[15px] text-muted">{p.summary}</p>
+              <div className="flex justify-between gap-4 border-t border-line pt-5 text-sm text-muted">
                 <span>{p.date} · Planned</span>
                 <span>{p.readTime}</span>
               </div>
@@ -96,7 +96,7 @@ export default function WritingArchive() {
               </div>
               <div className="flex flex-wrap items-center justify-end gap-2">
                 {p.tags.map((t) => (
-                  <span key={t} className="border border-line bg-soft px-3 py-[5px] text-sm text-muted">{t}</span>
+                  <span key={t} className="border border-line bg-soft px-2.5 py-1 text-xs text-muted">{t}</span>
                 ))}
                 <span className="label">Planned · {p.readTime}</span>
               </div>
