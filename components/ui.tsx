@@ -63,3 +63,11 @@ export function ExternalArrow() {
     </svg>
   );
 }
+
+export function RowArrow() {
+  return (
+    <svg className="flex-none" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 13L13 5M6.5 5H13v6.5" />
+    </svg>
+  );
+}

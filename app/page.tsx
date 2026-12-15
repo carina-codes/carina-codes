@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
-import { Card, Chip, Container, ExternalArrow, SectionHead, Tags } from "@/components/ui";
+import { Card, Chip, Container, RowArrow, SectionHead, Tags } from "@/components/ui";
 import { faqs, homeDeveloping, homeSkills, jobs, pillars, posts, projects, social } from "@/lib/data";
 
 const stats = [
@@ -133,9 +133,8 @@ export default function Home() {
               >
                 <strong className="min-w-[220px] flex-1">{j.company}</strong>
                 <span className="min-w-[180px] flex-1 text-muted">{j.role}</span>
-                <span className="label inline-flex items-center gap-1.5">
-                  {j.duration} <ExternalArrow />
-                </span>
+                <span className="label">{j.duration}</span>
+                <RowArrow />
               </Link>
             ))}
           </div>
@@ -172,6 +171,7 @@ export default function Home() {
                 <strong className="min-w-[220px] flex-1">{p.title}</strong>
                 <span className="min-w-[180px] flex-1 text-muted">{p.summary}</span>
                 <span className="label">Planned</span>
+                <RowArrow />
               </Link>
             ))}
           </div>
