@@ -93,8 +93,10 @@ export default function Home() {
             {jobs.map((j) => (
               <Link
                 key={j.company}
-                href="/experience"
-                aria-label={`${j.company}, see experience`}
+                href={j.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${j.company}, visit website`}
                 className="grid items-center gap-x-12 gap-y-2 border-t border-line py-11 no-underline md:grid-cols-[1fr_1fr_8rem_auto] max-md:grid-cols-[1fr_auto_auto] max-md:gap-x-4 max-md:py-7"
               >
                 <strong className="max-md:col-span-3">{j.company}</strong>

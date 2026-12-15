@@ -50,6 +50,7 @@ export const pillars = [
 export const jobs = [
   {
     company: "MGL Agency",
+    url: "https://mglagency.com/",
     role: "Contract Senior Web Developer",
     location: "Nevada",
     duration: "10 years",
@@ -65,6 +66,7 @@ export const jobs = [
   },
   {
     company: "Kadiko",
+    url: "https://www.supremegroup.ai/news/kadiko",
     role: "Contract Senior Web Developer",
     location: "California",
     duration: "9+ months",
@@ -78,6 +80,7 @@ export const jobs = [
   },
   {
     company: "Nom Nom Data",
+    url: "https://nomnomdata.com/",
     role: "Software Engineer to Lead Engineer",
     location: "Texas",
     duration: "2+ years",
