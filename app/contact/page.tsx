@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
-import { SimpleFooter } from "@/components/Footer";
+import { CTA } from "@/components/Footer";
 import { Container, PageHero } from "@/components/ui";
 import { contactRows } from "@/lib/data";
 
@@ -42,7 +42,7 @@ export default function Contact() {
           </div>
         </div>
       </Container>
-      <SimpleFooter />
+      <CTA />
     </main>
   );
 }

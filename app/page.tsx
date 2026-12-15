@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import { SimpleFooter } from "@/components/Footer";
 import { Card, Chip, Container, ExternalArrow, SectionHead, Tags } from "@/components/ui";
 import { faqs, jobs, pillars, posts, projects, skillGroups, social } from "@/lib/data";
 
@@ -12,7 +13,7 @@ const stats = [
 
 export default function Home() {
   return (
-    <main>
+    <main id="top">
       <Container className="pb-10 pt-[72px]">
         <div className="grid items-center gap-14 md:grid-cols-2">
           <div>
@@ -237,46 +238,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <footer className="bg-[#0A0A0B] text-[#F5F4F8]">
-        <Container className="border-t border-[#2F2E36] py-12">
-          <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
-            <div>
-              <p className="text-2xl font-bold tracking-[-0.035em]">carina<span>.</span></p>
-              <p className="mt-2 text-[#A9A7B3]">Senior software engineer.</p>
-              <p className="text-[#A9A7B3]">Full-stack · Integrations · Enterprise AI</p>
-              <p className="label mt-4 !text-[#A9A7B3]">[City, State]</p>
-              <p className="mt-2 flex gap-4 text-[#A9A7B3]">
-                <a href={social.github} target="_blank" rel="noreferrer">GitHub</a>
-                <a href={social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-              </p>
-            </div>
-            <div>
-              <p className="label mb-3 !text-[#A9A7B3]">Explore</p>
-              <ul className="space-y-1.5">
-                <li><Link href="/#work">Work</Link></li>
-                <li><Link href="/experience">Experience</Link></li>
-                <li><Link href="/about">About</Link></li>
-                <li><Link href="/writing">Writing</Link></li>
-                <li><Link href="/contact">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <p className="label mb-3 !text-[#A9A7B3]">The rest</p>
-              <ul className="space-y-1.5">
-                <li><Link href="/#testimonials">Testimonials</Link></li>
-                <li><Link href="/#faq">FAQs</Link></li>
-                <li><Link href="/#now">Now</Link></li>
-                <li><Link href="/resume">Résumé</Link></li>
-              </ul>
-            </div>
-          </div>
-          <div className="label mt-12 flex flex-wrap justify-between gap-4 border-t border-[#2F2E36] pt-6 !text-[#A9A7B3]">
-            <span>© {new Date().getFullYear()} Carina Rivera</span>
-            <span>Senior software engineer</span>
-            <Link href="/#top">Back to top ↑</Link>
-          </div>
-        </Container>
-      </footer>
+      <SimpleFooter />
     </main>
   );
 }
