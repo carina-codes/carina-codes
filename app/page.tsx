@@ -33,7 +33,7 @@ export default function Home() {
           <div className="w-full max-w-[400px] justify-self-end rounded-md border border-line bg-bg p-2">
             <img src="/carina.jpg" alt="Portrait of Carina Rivera" width={900} height={1265} className="aspect-[4/5] w-full object-cover object-top" />
             <p className="mx-2 mb-1.5 mt-3.5 font-bold">Carina Rivera</p>
-            <p className="label mx-2 mb-2">Now building: Veetrix</p>
+            <p className="label mx-2 mb-2">Planned: ContextIQ</p>
           </div>
         </div>
       </Container>
@@ -167,7 +167,7 @@ export default function Home() {
           <SectionHead label="06 / In progress" title="Always" accent="building." sub="What I’m working on next." />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-12">
             {[
-              ["Building", "Veetrix", "Enterprise document retrieval with evaluation.", "/work/veetrix"],
+              ["Planned", "ContextIQ", "Semantic search for enterprise knowledge.", "/work/contextiq"],
               ["Planned", "Agent gateway", "Secure, logged tool execution for AI agents.", "/work/secure-ai-agent-gateway"],
             ].map(([tag, title, text, href]) => (
               <Link key={title} href={href} aria-label={`${title}, see work`} className="flex items-start justify-between gap-6 border-t border-line pt-7 no-underline">

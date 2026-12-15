@@ -61,9 +61,9 @@ export default function Resume() {
               </div>
               <div>
                 <h3 className="display text-lg">
-                  Veetrix <span className="text-sm font-normal text-muted">· in development</span>
+                  ContextIQ <span className="text-sm font-normal text-muted">· planned</span>
                 </h3>
-                <p className="text-muted">[One-line description of what it does and what you are building.]</p>
+                <p className="text-muted">Semantic search for enterprise knowledge: a Python retrieval system using vector embeddings, similarity search and grounded AI responses.</p>
               </div>
             </Row>
             <Row title="Skills">

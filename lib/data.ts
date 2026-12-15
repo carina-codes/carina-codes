@@ -22,12 +22,12 @@ export const projects = [
   {
     n: "03",
     kind: "Retrieval",
-    status: "In development",
-    title: "Veetrix",
-    href: "/work/veetrix",
+    status: "Planned",
+    title: "ContextIQ",
+    href: "/work/contextiq",
     image: "",
-    text: "An enterprise RAG project exploring embeddings, vector search, LLM integration and evaluation.",
-    tags: ["Python", "RAG", "Vector search"],
+    text: "Semantic search for enterprise knowledge.",
+    tags: ["Python", "RAG", "Vector Search", "FastAPI", "pgvector"],
   },
   {
     n: "04",
