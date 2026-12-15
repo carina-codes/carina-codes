@@ -54,6 +54,9 @@ export const work: Record<string, Work> = {
     intro: "Two models answer independently, then debate and converge on a combined answer.",
     demo: "https://converge-jade.vercel.app/",
     inProgress: false,
+    overview: "A single model gives one perspective, and it is hard to tell how much to trust it. Converge asks two models the same question independently, lets them compare and challenge each other's answers, and merges the result into one combined response.",
+    responsibilities: "I built the application: the interface, the flow that sends a question to both models, the debate step and the combined answer.",
+    hide: ["achievements", "lessons", "timeline", "source"],
     status: "Live demo",
     flow: [
       ["Two models", "Each answers the question independently"],
