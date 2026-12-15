@@ -188,3 +188,8 @@ button:focus-visible > .btn-arrow {
   opacity: 1;
   transform: translateX(0);
 }
+
+a:has(> .btn-arrow):hover,
+button:has(> .btn-arrow):hover {
+  opacity: 1;
+}
