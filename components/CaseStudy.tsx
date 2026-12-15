@@ -68,12 +68,12 @@ export function CaseStudy({ w }: { w: Work }) {
               ["Engineering focus", w.summary.focus],
             ].map(([h, t]) => (
               <Block key={h} label={h}>
-                <p className="text-lg text-muted">{t}</p>
+                <p className="text-muted">{t}</p>
               </Block>
             ))}
           {w.problem && (
             <Block label="Why it matters">
-              <p className="text-lg text-muted">{w.problem.text}</p>
+              <p className="text-muted">{w.problem.text}</p>
               <p className="mt-4 text-sm text-muted">
                 Source:{" "}
                 <a href={w.problem.source.url} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4">
@@ -84,11 +84,11 @@ export function CaseStudy({ w }: { w: Work }) {
           )}
           {(w.overview || !w.summary) && (
             <Block label="Overview">
-              <p className="text-lg text-muted">{w.overview ?? "[Describe the problem this project addresses: who it is for, what was missing or manual before, and the requirements it has to meet.]"}</p>
+              <p className="text-muted">{w.overview ?? "[Describe the problem this project addresses: who it is for, what was missing or manual before, and the requirements it has to meet.]"}</p>
             </Block>
           )}
           <Block label="My responsibilities">
-            <p className="text-lg text-muted">{w.responsibilities ?? "[What you personally designed, built and maintained. Be specific about your part versus the rest of the team.]"}</p>
+            <p className="text-muted">{w.responsibilities ?? "[What you personally designed, built and maintained. Be specific about your part versus the rest of the team.]"}</p>
           </Block>
           <Block label="Architecture">
             <div className="mb-4 grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
