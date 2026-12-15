@@ -20,8 +20,8 @@ export default function Resume() {
     <main>
       <PageHero crumb="Résumé" title="Résumé" text="A one-page summary of my experience, skills and recognition.">
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#" className="inline-flex min-h-[52px] items-center rounded bg-ink px-7 font-bold text-bg no-underline">Download PDF ↓</a>
-          <Link href="/contact" className="inline-flex min-h-[52px] items-center rounded border border-line bg-bg px-7 font-bold no-underline">Get in touch ↗</Link>
+          <a href="#" className="inline-flex min-h-[52px] items-center rounded bg-ink px-7 font-bold text-bg no-underline">Download PDF</a>
+          <Link href="/contact" className="inline-flex min-h-[52px] items-center rounded border border-line bg-bg px-7 font-bold no-underline">Get in touch</Link>
         </div>
       </PageHero>
       <div className="bg-soft">
