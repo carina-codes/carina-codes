@@ -1,0 +1,141 @@
+import Link from "next/link";
+import { CTA } from "@/components/Footer";
+import { BtnArrow, Container, ExternalArrow, Tags } from "@/components/ui";
+import type { Work } from "@/lib/work";
+
+function Block({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <section className="border-t border-line py-10">
+      <p className="label mb-4">{label}</p>
+      {children}
+    </section>
+  );
+}
+
+export function CaseStudy({ w }: { w: Work }) {
+  const details = [
+    ["Status", w.status],
+    ["Role", "[My role and scope]"],
+    ["Client", "[Client name, anonymized, or personal project]"],
+    ["Timeline", "[Dates]"],
+  ];
+  return (
+    <main>
+      <Container className="pb-8 pt-12">
+        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-3 text-sm text-muted">
+          <Link href="/">Home</Link>
+          <span>/</span>
+          <Link href="/#work">Work</Link>
+          <span>/</span>
+          <span className="text-ink">{w.crumb}</span>
+        </nav>
+        <div className="mb-6 flex flex-wrap gap-2">
+          {w.tags.map((t) => (
+            <span key={t} className="label border border-line px-2.5 py-1">{t}</span>
+          ))}
+        </div>
+        <h1 className="display mb-8 max-w-4xl text-[clamp(34px,5.7vw,78px)] !leading-none">
+          {w.headline} <span className="accent">{w.accent}</span>
+        </h1>
+        <div className="flex flex-wrap items-start justify-between gap-8">
+          <p className="max-w-xl text-lg text-muted">{w.intro}</p>
+          {(w.demo || w.github) && (
+            <div className="flex gap-3">
+              {w.demo && <a href={w.demo} target="_blank" rel="noreferrer" className="btn btn-solid">Live demo<BtnArrow /></a>}
+              {w.github && <a href={w.github} target="_blank" rel="noreferrer" className="btn">GitHub<BtnArrow /></a>}
+            </div>
+          )}
+        </div>
+        <div className="mt-12 flex aspect-[16/9] items-center justify-center rounded-xl border border-line bg-soft p-2 text-muted">
+          [Project screenshot or architecture overview]
+        </div>
+      </Container>
+
+      <Container className="grid gap-14 py-16 lg:grid-cols-[2fr_1fr]">
+        <div>
+          <Block label="Overview">
+            <p className="text-lg text-muted">[Describe the problem this project addresses: who it is for, what was missing or manual before, and the requirements it has to meet.]</p>
+          </Block>
+          <Block label="My responsibilities">
+            <p className="text-lg text-muted">[What you personally designed, built and maintained. Be specific about your part versus the rest of the team.]</p>
+          </Block>
+          <Block label="Architecture">
+            <div className="mb-4 grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+              {w.flow.flatMap(([t, d], i) => [
+                ...(i ? [<span key={`a${i}`} className="flex justify-center self-center text-muted"><span className="inline-flex rotate-45"><ExternalArrow /></span></span>] : []),
+                <div key={t} className="border border-line bg-soft p-5">
+                  <p className="display mb-1 text-lg">{t}</p>
+                  <p className="text-sm text-muted">{d}</p>
+                </div>,
+              ])}
+            </div>
+            <p className="text-muted">{w.flowNote}</p>
+          </Block>
+          {!w.inProgress && (
+          <Block label="Key achievements">
+            <ul className="space-y-3 text-muted">
+              {["[Verified outcome, such as time saved or error rates. Leave this list out if there are none yet.]", "[Second outcome]", "[Third outcome]"].map((t) => (
+                <li key={t} className="flex gap-3">
+                  <span className="mt-2.5 size-[7px] shrink-0 bg-pink" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </Block>
+          )}
+          <Block label="Engineering challenges">
+            {w.challenge && <p className="mb-3 text-lg">{w.challenge}</p>}
+            <p className="text-muted">[Add one or two concrete problems: what went wrong, how you diagnosed it, and what you changed.]</p>
+          </Block>
+          {!w.inProgress && (
+          <Block label="Lessons learned">
+            <p className="text-muted">[Two or three things you would do differently or now do by default.]</p>
+          </Block>
+          )}
+          <Block label={w.inProgress ? "Roadmap" : "Timeline"}>
+            {[0, 1].map((i) => (
+              <div key={i} className="grid grid-cols-[100px_1fr] gap-6 border-t border-line py-4 first:border-t-0">
+                <span className="label">[Date]</span>
+                <div>
+                  <p className="font-medium">[Milestone]</p>
+                  <p className="text-muted">[One-line description]</p>
+                </div>
+              </div>
+            ))}
+          </Block>
+        </div>
+
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <div className="border border-line p-6">
+            <p className="label mb-4">Project details</p>
+            <dl>
+              {details.map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4 border-t border-line py-3 first:border-t-0">
+                  <dt className="text-muted">{k}</dt>
+                  <dd className="text-right">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="border border-line p-6">
+            <p className="label mb-4">Tech stack</p>
+            <Tags items={w.stack} />
+          </div>
+          <div className="border border-line p-6">
+            <p className="label mb-4">Links</p>
+            <div className="flex gap-4">
+              {w.demo && <a href={w.demo} target="_blank" rel="noreferrer">Live demo</a>}
+              <a href="#">Source code</a>
+            </div>
+            <p className="mt-3 text-sm text-muted">[Leave out for private client work.]</p>
+          </div>
+          <div className="flex justify-between gap-4 border border-line p-6 text-sm">
+            <Link href="/#work">All projects</Link>
+            <Link href={`/work/${w.next.slug}`} className="text-muted">Next: {w.next.title}</Link>
+          </div>
+        </aside>
+      </Container>
+      <CTA />
+    </main>
+  );
+}
