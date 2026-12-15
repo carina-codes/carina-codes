@@ -73,7 +73,7 @@ export default function Home() {
                       {p.n} / {p.kind}
                     </span>
                     <span className="absolute right-3 top-3 z-10 rounded bg-panel px-2.5 py-[3px] text-xs">{p.status}</span>
-                    <div className="flex aspect-[16/10] w-[70%] items-center justify-center overflow-hidden rounded bg-panel text-muted transition-transform duration-500 group-hover:scale-[1.04]">
+                    <div className="flex aspect-[16/10] w-[80%] md:w-[70%] items-center justify-center overflow-hidden rounded bg-panel text-muted transition-transform duration-500 group-hover:scale-[1.04]">
                       {p.image ? <img src={p.image} alt={`${p.title} screenshot`} className="size-full object-cover" /> : `[${p.title} screenshot]`}
                     </div>
                     <Link
