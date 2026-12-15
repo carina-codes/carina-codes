@@ -143,3 +143,28 @@ summary::-webkit-details-marker {
     radial-gradient(40% 90% at 100% 100%, rgba(247, 184, 221, 0.25), transparent 70%),
     var(--soft);
 }
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5fcdeb, #7c9cf5, #a98bf0, #f29bcb);
+  border: 3px solid var(--soft);
+  border-radius: 999px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8ce8fa, #96b9fa, #b9a6f5, #f7b8dd);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #a98bf0 var(--soft);
+  }
+}
