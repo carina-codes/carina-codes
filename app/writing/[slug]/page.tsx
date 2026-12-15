@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTA } from "@/components/Footer";
-import { Container, RowArrow } from "@/components/ui";
+import { Container, RowArrow, Tags } from "@/components/ui";
 import { posts } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -53,8 +53,8 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         <p className="label">{post.date} · Planned · {post.readTime}</p>
       </Container>
 
-      <Container className="pb-24 pt-8">
-        <div className="max-w-[760px]">
+      <Container className="grid gap-14 pb-24 pt-8 lg:grid-cols-[2fr_1fr]">
+        <div>
           <div className="mb-10 border border-line bg-soft p-6 text-muted">
             This post is planned and has not been written yet. The outline below is a template to fill in.
           </div>
@@ -78,14 +78,41 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
               ))}
             </ul>
           </Section>
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
+        </div>
+
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <div className="border border-line p-6">
+            <p className="label mb-4">Post details</p>
+            <dl>
+              {[
+                ["Status", "Planned"],
+                ["Author", "Carina Rivera"],
+                ["Published", post.date],
+                ["Reading time", post.readTime],
+              ].map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4 border-t border-line py-3 first:border-t-0">
+                  <dt className="text-muted">{k}</dt>
+                  <dd className="text-right">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="border border-line p-6">
+            <p className="label mb-4">Topics</p>
+            <Tags items={post.tags} />
+          </div>
+          <div className="border border-line p-6">
+            <p className="label mb-4">Related</p>
+            <p className="text-muted">[Link to a related project or repository.]</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4 border border-line p-6 text-sm">
             <Link href="/writing">All writing</Link>
-            <Link href={`/writing/${next.slug}`} className="inline-flex items-center gap-2">
+            <Link href={`/writing/${next.slug}`} className="inline-flex items-center gap-2 text-muted">
               Next: {next.title}
               <RowArrow />
             </Link>
           </div>
-        </div>
+        </aside>
       </Container>
       <CTA />
     </main>
