@@ -170,7 +170,7 @@ export const contactRows: { label: string; value: string; href?: string }[] = [
   { label: "Location", value: "Las Vegas, NV" },
   { label: "GitHub", value: "github.com/carina-codes", href: social.github },
   { label: "LinkedIn", value: "linkedin.com/in/carina-rivera", href: social.linkedin },
-  { label: "Response time", value: "[Typical response time]" },
+  { label: "Response time", value: "ASAP" },
 ];
 
 export const homeSkills = ["React", "Next.js", "TypeScript", "JavaScript", "Node.js", "PHP", "WordPress", "Shopify", "REST APIs", "Webhooks", "Cloudflare Workers", "Vercel", "Supabase"];

@@ -60,7 +60,7 @@ export default function ContactForm({ showCompany = true }: { showCompany?: bool
       </button>
       <p role="status" className="mt-3.5 text-[13px] text-muted">
         {status === "sent" && "Thanks, your message was sent."}
-        {status === "error" && "The form isn’t connected yet. Set NEXT_PUBLIC_FORM_ENDPOINT to a form service URL."}
+        {status === "error" && "Something went wrong. Please email me directly at carinarivera888@gmail.com."}
         {status === "idle" && "I read everything personally."}
       </p>
     </form>
