@@ -112,7 +112,7 @@ export const steps = [
 export const awards = [
   { org: "Nom Nom Data", year: "[Year]", title: "Data solutions award", text: "Contributed to a data solution that received an award. [Add the award name and awarding body.]" },
   { org: "Nom Nom Data", year: "[Year]", title: "Patent contribution", text: "Advised on AI integration strategy, contributing to the development of U.S. Patent No. 12,298,995." },
-  { org: "[Issuing organization]", year: "[Year]", title: "[Award title]", text: "[One sentence on what it recognizes and why it matters.]" },
+  { org: "99designs", year: "2020", title: "Web Design Award", text: "Awarded for the Premium Outlets Mall website." },
 ];
 
 export const certifications = [0, 1, 2].map(() => ({

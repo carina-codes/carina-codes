@@ -88,6 +88,7 @@ export default function Resume() {
               <ul className="list-disc pl-5 leading-relaxed text-muted">
                 <li>Data solutions award, Nom Nom Data, [Year]</li>
                 <li>Contributor, U.S. Patent No. 12,298,995, Nom Nom Data</li>
+                <li>99designs Web Design Award for Premium Outlets Mall, 2020</li>
               </ul>
             </Row>
           </div>
