@@ -67,28 +67,20 @@ export default function Home() {
             {projects.map((p) => {
               const external = p.href.startsWith("http");
               return (
-                <article key={p.title}>
-                  <div className="relative flex h-[340px] items-center justify-center rounded-md border border-line bg-soft">
-                    <span className="label absolute left-4 top-4">
+                <article key={p.title} className="group">
+                  <div className="relative flex h-[340px] items-center justify-center overflow-hidden rounded-md border border-line bg-soft transition-shadow duration-300 group-hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)]">
+                    <span className="label absolute left-4 top-4 z-10">
                       {p.n} / {p.kind}
                     </span>
-                    <span className="absolute right-3 top-3 rounded bg-panel px-2.5 py-[3px] text-xs">{p.status}</span>
-                    {p.slot ? (
-                      <div className="flex aspect-[16/10] w-4/5 items-center justify-center bg-panel text-muted">{p.slot}</div>
-                    ) : (
-                      <div className="flex w-[70%] flex-col items-center gap-2.5">
-                        {p.flow.map((f) => (
-                          <div key={f} className="w-full rounded-md border border-line bg-panel p-3 text-center">
-                            {f}
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                    <span className="absolute right-3 top-3 z-10 rounded bg-panel px-2.5 py-[3px] text-xs">{p.status}</span>
+                    <div className="flex aspect-[16/10] w-4/5 items-center justify-center overflow-hidden rounded bg-panel text-muted shadow-sm transition-transform duration-500 group-hover:scale-[1.04]">
+                      {p.image ? <img src={p.image} alt={`${p.title} screenshot`} className="size-full object-cover" /> : `[${p.title} screenshot]`}
+                    </div>
                     <Link
                       href={p.href}
                       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
                       aria-label={`Open ${p.title}`}
-                      className="absolute bottom-4 right-4 flex size-11 items-center justify-center rounded-full bg-panel no-underline"
+                      className="absolute bottom-4 right-4 z-10 flex size-11 items-center justify-center rounded-full bg-panel text-ink no-underline transition-colors duration-300 group-hover:bg-ink group-hover:text-bg"
                     >
                       ↗
                     </Link>
