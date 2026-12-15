@@ -6,8 +6,8 @@ export function Container({ children, className = "" }: { children: React.ReactN
 
 export function SectionHead({ label, title, accent, sub, action }: { label: string; title: string; accent: string; sub?: string; action?: React.ReactNode }) {
   return (
-    <div className="mb-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-      <div>
+    <div className="mb-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 md:flex-nowrap">
+      <div className="md:min-w-0 md:flex-1">
         <p className="label mb-4">{label}</p>
         <h2 className="display max-w-4xl text-[clamp(38px,4.5vw,56px)] !font-medium">
           {title} <span className="accent">{accent}</span>
