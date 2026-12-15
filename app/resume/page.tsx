@@ -30,7 +30,7 @@ export default function Resume() {
             <div className="pb-10">
               <h2 className="display text-[clamp(2rem,5vw,2.75rem)] !leading-[1.1]">Carina Rivera</h2>
               <p className="mb-4 text-lg text-muted">Senior Software Engineer</p>
-              <p className="text-[15px] text-muted">[Email] · [City, Country] · github.com/carina-codes · linkedin.com/in/carina-rivera</p>
+              <p className="text-[15px] text-muted">[Email] · Las Vegas, NV · github.com/carina-codes · linkedin.com/in/carina-rivera</p>
             </div>
             <Row title="Summary">
               <p className="text-[19px] leading-relaxed">

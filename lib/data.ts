@@ -104,7 +104,7 @@ export const social = {
 
 export const contactRows: { label: string; value: string; href?: string }[] = [
   { label: "Email", value: "[Email address]" },
-  { label: "Location", value: "[City, Country]" },
+  { label: "Location", value: "Las Vegas, NV" },
   { label: "GitHub", value: "github.com/carina-codes", href: social.github },
   { label: "LinkedIn", value: "linkedin.com/in/carina-rivera", href: social.linkedin },
   { label: "Response time", value: "[Typical response time]" },

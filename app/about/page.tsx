@@ -31,7 +31,7 @@ export default function About() {
           <div>
             <p className="label mb-4">About me</p>
             <p className="display mb-6 text-[clamp(1.75rem,3vw,2.5rem)] !font-medium">
-              I’m <span className="accent">Carina Rivera</span>, a software engineer based in [City, Country].
+              I’m <span className="accent">Carina Rivera</span>, a software engineer based in Las Vegas, NV.
             </p>
             <p className="mb-4 text-lg text-muted">
               I started as a front-end web developer and grew into full-stack engineering. About nine years on, I build applications, integrations and automation for real businesses. I like the part where the problem is still unclear, and turning it into something reliable.
@@ -41,7 +41,7 @@ export default function About() {
             </p>
             <p className="mb-8 text-lg text-muted">[Add a short personal note or a specific story that shows how you work.]</p>
             <ul className="mb-8 space-y-2">
-              <li>[City, Country]</li>
+              <li>Las Vegas, NV</li>
               <li>Senior Developer, MGL Agency</li>
               <li>Building Veetrix (in development)</li>
             </ul>
