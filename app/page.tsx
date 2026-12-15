@@ -143,7 +143,7 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <p className="label mb-2.5 mt-6">Currently developing</p>
+          <p className="label mb-2.5 mt-6">Expanding into enterprise AI</p>
           <div className="flex flex-wrap gap-2">
             {homeDeveloping.map((t) => (
               <span key={t} className="rounded bg-soft px-2.5 py-1 font-mono text-xs">
