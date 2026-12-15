@@ -7,7 +7,7 @@ const field = "w-full rounded-lg border border-line bg-bg px-3.5 py-3 text-[15px
 
 export default function ContactForm({ showCompany = true }: { showCompany?: boolean }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+  const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "https://formspree.io/f/mpprreev";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
