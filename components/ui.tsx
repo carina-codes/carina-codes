@@ -8,7 +8,7 @@ export function SectionHead({ label, title, accent, sub }: { label: string; titl
   return (
     <div className="mb-12">
       <p className="label mb-4">{label}</p>
-      <h2 className="display max-w-4xl text-[clamp(38px,4.5vw,56px)]">
+      <h2 className="display max-w-4xl text-[clamp(38px,4.5vw,56px)] !font-medium">
         {title} <span className="accent">{accent}</span>
       </h2>
       {sub && <p className="mt-4 max-w-[620px] text-muted">{sub}</p>}
