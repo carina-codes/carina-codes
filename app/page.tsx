@@ -2,7 +2,8 @@ import Link from "next/link";
 import { CTA } from "@/components/Footer";
 import { ProjectCard } from "@/components/ProjectCard";
 import { BtnArrow, Card, Chip, Container, ExternalArrow, RowArrow, SectionHead, Tags } from "@/components/ui";
-import { homeDeveloping, homeSkills, jobs, pillars, posts, projects, social } from "@/lib/data";
+import { NoNotes } from "@/components/NoNotes";
+import { homeDeveloping, homeSkills, jobs, pillars, posts, projects, social, writingLive } from "@/lib/data";
 
 const stats = [
   ["10+", "Years of Creating", "Building production websites, applications, and business systems."],
@@ -132,17 +133,21 @@ export default function Home() {
 
       <section id="writing" className="scroll-mt-20 pb-0 pt-24">
         <Container>
-          <SectionHead label="04 / Writing" title="Notes from the" accent="work." sub="Engineering notes in the pipeline." />
-          <div className="border-b border-line">
-            {posts.map((p) => (
-              <Link key={p.title} href={`/writing/${p.slug}`} className="grid items-center gap-x-12 gap-y-2 border-t border-line py-11 no-underline md:grid-cols-[1fr_1fr_8rem_auto] max-md:grid-cols-[1fr_auto_auto] max-md:gap-x-4 max-md:py-7">
-                <strong className="max-md:col-span-3">{p.title}</strong>
-                <span className="text-muted">{p.summary}</span>
-                <span className="label md:text-right">Planned</span>
-                <RowArrow />
-              </Link>
-            ))}
-          </div>
+          <SectionHead label="04 / Writing" title="Notes from the" accent="work." sub={writingLive ? "Engineering notes in the pipeline." : "Engineering notes, coming soon."} />
+          {writingLive ? (
+            <div className="border-b border-line">
+              {posts.map((p) => (
+                <Link key={p.title} href={`/writing/${p.slug}`} className="grid items-center gap-x-12 gap-y-2 border-t border-line py-11 no-underline md:grid-cols-[1fr_1fr_8rem_auto] max-md:grid-cols-[1fr_auto_auto] max-md:gap-x-4 max-md:py-7">
+                  <strong className="max-md:col-span-3">{p.title}</strong>
+                  <span className="text-muted">{p.summary}</span>
+                  <span className="label md:text-right">Planned</span>
+                  <RowArrow />
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <NoNotes />
+          )}
         </Container>
       </section>
 

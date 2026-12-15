@@ -127,6 +127,8 @@ export const certifications = [
   },
 ];
 
+export const writingLive = false;
+
 export const posts = [
   { order: 1, date: "[Date]", slug: "building-reliable-api-integrations", title: "Building reliable API integrations", summary: "[One-line summary]", readTime: "~[X] min read", tags: ["Integrations", "APIs"] },
   { order: 2, date: "[Date]", slug: "lessons-from-production-webhook-systems", title: "Lessons from production webhook systems", summary: "[One-line summary]", readTime: "~[X] min read", tags: ["Webhooks", "Production"] },
