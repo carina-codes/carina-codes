@@ -29,7 +29,7 @@ export default function Home() {
             </div>
           </div>
           <div className="w-full max-w-[400px] justify-self-end rounded-md border border-line bg-bg p-2">
-            <div className="flex aspect-[4/5] w-full items-center justify-center bg-soft text-muted">Your photo</div>
+            <img src="/carina.jpg" alt="Portrait of Carina Rivera" width={900} height={1265} className="aspect-[4/5] w-full object-cover object-top" />
             <p className="mx-2 mb-1.5 mt-3.5 font-bold">Carina Rivera</p>
             <p className="label mx-2 mb-2">Now building: Veetrix</p>
           </div>
