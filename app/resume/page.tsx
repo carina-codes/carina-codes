@@ -20,7 +20,7 @@ export default function Resume() {
     <main>
       <PageHero crumb="Résumé" title="Résumé" text="A one-page summary of my experience, skills and recognition.">
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#" className="inline-flex min-h-[52px] items-center rounded bg-ink px-7 font-bold text-bg no-underline">Download PDF<BtnArrow /></a>
+          <a href="/carina-rivera-resume.pdf" download="Carina-Rivera-Resume.pdf" className="inline-flex min-h-[52px] items-center rounded bg-ink px-7 font-bold text-bg no-underline">Download PDF<BtnArrow /></a>
           <Link href="/contact" className="inline-flex min-h-[52px] items-center rounded border border-line bg-bg px-7 font-bold no-underline">Get in touch<BtnArrow /></Link>
         </div>
       </PageHero>
@@ -30,7 +30,7 @@ export default function Resume() {
             <div className="pb-10">
               <h2 className="display text-[clamp(2rem,5vw,2.75rem)] !leading-[1.1]">Carina Rivera</h2>
               <p className="mb-4 text-lg text-muted">Senior Software Engineer · Applied &amp; Enterprise AI</p>
-              <p className="text-[15px] text-muted">carinarivera888@gmail.com · Las Vegas, NV · github.com/carina-codes · linkedin.com/in/carina-rivera</p>
+              <p className="text-[15px] text-muted">carinarivera888@gmail.com · Las Vegas, NV · carinarivera.com · github.com/carina-codes · linkedin.com/in/carina-rivera</p>
             </div>
             <Row title="Summary">
               <p className="text-[19px] leading-relaxed">
