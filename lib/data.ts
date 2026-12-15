@@ -52,7 +52,7 @@ export const jobs = [
     company: "MGL Agency",
     role: "Contract Senior Web Developer",
     location: "Nevada",
-    duration: "2016–2026",
+    duration: "10 years",
     current: false,
     dates: "Aug 2016 – Aug 2026",
     bullets: [
@@ -67,7 +67,7 @@ export const jobs = [
     company: "Kadiko",
     role: "Contract Senior Web Developer",
     location: "California",
-    duration: "2025",
+    duration: "9+ months",
     current: false,
     dates: "Feb 2025 – Nov 2025",
     bullets: [
@@ -80,7 +80,7 @@ export const jobs = [
     company: "Nom Nom Data",
     role: "Software Engineer to Lead Engineer",
     location: "Texas",
-    duration: "2022–2024",
+    duration: "2+ years",
     current: false,
     dates: "Jan 2022 – Jun 2024",
     bullets: [

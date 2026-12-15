@@ -121,11 +121,11 @@ export default function Home() {
                 key={j.company}
                 href="/experience"
                 aria-label={`${j.company}, see experience`}
-                className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline max-md:grid max-md:py-7 max-md:grid-cols-[1fr_auto_auto] max-md:gap-x-4"
+                className="grid items-center gap-x-12 gap-y-2 border-t border-line py-11 no-underline md:grid-cols-[1fr_1fr_8rem_auto] max-md:grid-cols-[1fr_auto_auto] max-md:gap-x-4 max-md:py-7"
               >
-                <strong className="min-w-[220px] flex-1 max-md:col-span-3 max-md:min-w-0">{j.company}</strong>
-                <span className="min-w-[180px] flex-1 text-muted max-md:min-w-0">{j.role}</span>
-                <span className="label">{j.duration}</span>
+                <strong className="max-md:col-span-3">{j.company}</strong>
+                <span className="text-muted">{j.role}</span>
+                <span className="label md:text-right">{j.duration}</span>
                 <RowArrow />
               </Link>
             ))}
@@ -159,10 +159,10 @@ export default function Home() {
           <SectionHead label="04 / Writing" title="Notes from the" accent="work." sub="Engineering notes in the pipeline." />
           <div className="border-b border-line">
             {posts.map((p) => (
-              <Link key={p.title} href={`/writing/${p.slug}`} className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline max-md:grid max-md:py-7 max-md:grid-cols-[1fr_auto_auto] max-md:gap-x-4">
-                <strong className="min-w-[220px] flex-1 max-md:col-span-3 max-md:min-w-0">{p.title}</strong>
-                <span className="min-w-[180px] flex-1 text-muted max-md:min-w-0">{p.summary}</span>
-                <span className="label">Planned</span>
+              <Link key={p.title} href={`/writing/${p.slug}`} className="grid items-center gap-x-12 gap-y-2 border-t border-line py-11 no-underline md:grid-cols-[1fr_1fr_8rem_auto] max-md:grid-cols-[1fr_auto_auto] max-md:gap-x-4 max-md:py-7">
+                <strong className="max-md:col-span-3">{p.title}</strong>
+                <span className="text-muted">{p.summary}</span>
+                <span className="label md:text-right">Planned</span>
                 <RowArrow />
               </Link>
             ))}
