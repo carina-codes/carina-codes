@@ -64,14 +64,11 @@ export default function Home() {
 
       <section id="work" className="scroll-mt-20 py-24">
         <Container>
-          <SectionHead label="01 / Selected work" title="Ideas made" accent="real." sub="Integrations and AI projects, each labeled with where it stands." />
+          <SectionHead label="01 / Selected work" title="Ideas made" accent="real." sub="Integrations and AI projects, each labeled with where it stands." action={<Link href="/work" className="inline-flex items-center gap-2 no-underline">View work <RowArrow /></Link>} />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-10 gap-y-12">
             {projects.map((p) => (
               <ProjectCard key={p.title} p={p} />
             ))}
-          </div>
-          <div className="mt-14">
-            <Link href="/work" className="btn">View all work<BtnArrow /></Link>
           </div>
         </Container>
       </section>
