@@ -71,3 +71,13 @@ export function RowArrow() {
     </svg>
   );
 }
+
+export function BtnArrow() {
+  return (
+    <span className="btn-arrow" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 13L13 5M6.5 5H13v6.5" />
+      </svg>
+    </span>
+  );
+}

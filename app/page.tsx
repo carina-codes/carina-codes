@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
-import { Card, Chip, Container, ExternalArrow, RowArrow, SectionHead, Tags } from "@/components/ui";
+import { BtnArrow, Card, Chip, Container, ExternalArrow, RowArrow, SectionHead, Tags } from "@/components/ui";
 import { faqs, homeDeveloping, homeSkills, jobs, pillars, posts, projects, social } from "@/lib/data";
 
 const stats = [
@@ -24,8 +24,8 @@ export default function Home() {
               I’m <strong className="text-ink">Carina Rivera</strong>. I build full-stack applications and integrations, and I’m bringing that experience to enterprise AI.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/#work" className="btn btn-solid">View my work</Link>
-              <Link href="/about" className="btn">More about me</Link>
+              <Link href="/#work" className="btn btn-solid">View my work<BtnArrow /></Link>
+              <Link href="/about" className="btn">More about me<BtnArrow /></Link>
             </div>
           </div>
           <div className="w-full max-w-[400px] justify-self-end rounded-md border border-line bg-bg p-2">

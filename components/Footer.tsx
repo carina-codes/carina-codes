@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, ExternalArrow } from "./ui";
+import { BtnArrow, Container, ExternalArrow } from "./ui";
 import { social } from "@/lib/data";
 
 function SiteFooter() {
@@ -54,7 +54,7 @@ export function CTA() {
             Let’s build something <span className="accent !bg-[linear-gradient(90deg,#8CE8FA,#96B9FA,#B9A6F5,#F7B8DD)]">meaningful.</span>
           </h2>
           <Link href="/contact" className="inline-flex min-h-[52px] items-center rounded bg-[#F5F4F8] px-7 font-bold text-[#0A0A0B] no-underline">
-            Get in touch
+            Get in touch<BtnArrow />
           </Link>
         </div>
         <SiteFooter />

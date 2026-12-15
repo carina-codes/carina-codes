@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
-import { Chip, Container, ExternalArrow, PageHero } from "@/components/ui";
+import { BtnArrow, Chip, Container, ExternalArrow, PageHero } from "@/components/ui";
 import { awards, certifications, skillGroups, steps } from "@/lib/data";
 
 export const metadata: Metadata = { title: "About" };
@@ -46,8 +46,8 @@ export default function About() {
               <li>Building Veetrix (in development)</li>
             </ul>
             <div className="flex flex-wrap gap-3">
-              <Link href="/#work" className="btn btn-solid">View work</Link>
-              <Link href="/contact" className="btn">Get in touch</Link>
+              <Link href="/#work" className="btn btn-solid">View work<BtnArrow /></Link>
+              <Link href="/contact" className="btn">Get in touch<BtnArrow /></Link>
             </div>
           </div>
           <div>

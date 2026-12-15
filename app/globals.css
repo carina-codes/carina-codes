@@ -168,3 +168,23 @@ summary::-webkit-details-marker {
     scrollbar-color: #a98bf0 var(--soft);
   }
 }
+
+.btn-arrow {
+  display: inline-flex;
+  width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: width 0.3s ease, margin-left 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+a:hover > .btn-arrow,
+a:focus-visible > .btn-arrow,
+button:hover > .btn-arrow,
+button:focus-visible > .btn-arrow {
+  width: 16px;
+  margin-left: 10px;
+  opacity: 1;
+  transform: translateX(0);
+}
