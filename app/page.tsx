@@ -164,15 +164,15 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="writing" className="scroll-mt-20 border-y border-line bg-soft py-24">
+      <section id="writing" className="scroll-mt-20 py-24">
         <Container>
           <SectionHead label="04 / Writing" title="Notes from the" accent="work." sub="Engineering notes in the pipeline." />
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="border-b border-line">
             {posts.map((p) => (
-              <Link key={p.title} href="/writing" className="block border border-line bg-bg p-8 no-underline">
-                <h3 className="display mb-3 text-xl">{p.title}</h3>
-                <p className="mb-6 text-muted">{p.summary}</p>
-                <p className="label">Planned</p>
+              <Link key={p.title} href="/writing" className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline">
+                <strong className="min-w-[220px] flex-1">{p.title}</strong>
+                <span className="min-w-[180px] flex-1 text-muted">{p.summary}</span>
+                <span className="label">Planned</span>
               </Link>
             ))}
           </div>
@@ -182,30 +182,36 @@ export default function Home() {
       <section id="testimonials" className="scroll-mt-20 py-24">
         <Container>
           <SectionHead label="05 / Good company" title="Built on" accent="trust." sub="What it’s like to work with me." />
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-12">
             {[0, 1].map((i) => (
-              <Card key={i} className="bg-soft">
-                <p className="mb-6 text-lg">[Testimonial from a real client or colleague, with permission]</p>
-                <p className="label">[Name], [Role and company]</p>
-              </Card>
+              <figure key={i} className="border-t border-line pt-7">
+                <blockquote className="mb-5 text-xl">[Testimonial from a real client or colleague, with permission]</blockquote>
+                <figcaption className="text-muted">[Name], [Role and company]</figcaption>
+              </figure>
             ))}
           </div>
         </Container>
       </section>
 
-      <section id="faq" className="scroll-mt-20 border-y border-line bg-soft py-24">
+      <section id="faq" className="scroll-mt-20 py-24">
         <Container>
           <SectionHead label="06 / FAQs" title="Before you" accent="reach out." sub="Role, stack and availability." />
-          <div className="border-t border-line">
+          <div className="border-b border-line">
             {faqs.map((f, i) => (
-              <details key={f.q} className="group border-b border-line">
-                <summary className="flex cursor-pointer items-center gap-6 py-6">
-                  <span className="label w-8">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="label hidden w-28 sm:block">{f.tag}</span>
-                  <span className="display flex-1 text-xl">{f.q}</span>
-                  <span className="transition-transform group-open:rotate-90">→</span>
+              <details key={f.q} className="group border-t border-line py-10">
+                <summary className="flex cursor-pointer items-start gap-8">
+                  <span className="label w-16 flex-none !text-pink">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="label mb-1 block">{f.tag}</span>
+                    <span className="display block text-2xl !leading-[1.15]">{f.q}</span>
+                  </span>
+                  <span className="flex-none pt-[18px]">
+                    <svg className="transition-transform group-open:rotate-90" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M5 13L13 5M6.5 5H13v6.5" />
+                    </svg>
+                  </span>
                 </summary>
-                <p className="pb-6 pl-14 text-muted sm:pl-[14.5rem]">{f.a}</p>
+                <p className="mt-5 max-w-[760px] text-lg leading-[1.7] text-muted md:ml-24">{f.a}</p>
               </details>
             ))}
           </div>
@@ -215,17 +221,17 @@ export default function Home() {
       <section id="now" className="scroll-mt-20 py-24">
         <Container>
           <SectionHead label="07 / In progress" title="Always" accent="building." sub="What I’m working on next." />
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card>
-              <p className="label mb-3">Building</p>
-              <h3 className="display mb-2 text-2xl">Veetrix</h3>
-              <p className="text-muted">Enterprise document retrieval with evaluation.</p>
-            </Card>
-            <Card>
-              <p className="label mb-3">Planned</p>
-              <h3 className="display mb-2 text-2xl">Agent gateway</h3>
-              <p className="text-muted">Secure, logged tool execution for AI agents.</p>
-            </Card>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
+            {[
+              ["Building", "Veetrix", "Enterprise document retrieval with evaluation."],
+              ["Planned", "Agent gateway", "Secure, logged tool execution for AI agents."],
+            ].map(([tag, title, text]) => (
+              <div key={title} className="rounded-md border border-line bg-panel p-6">
+                <p className="label mb-2 !text-pink">{tag}</p>
+                <h3 className="display mb-1.5 text-xl">{title}</h3>
+                <p className="text-[15px] text-muted">{text}</p>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
