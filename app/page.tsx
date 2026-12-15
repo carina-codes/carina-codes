@@ -189,10 +189,10 @@ export default function Home() {
           <SectionHead label="06 / In progress" title="Always" accent="building." sub="What I’m working on next." />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-12">
             {[
-              ["Building", "Veetrix", "Enterprise document retrieval with evaluation."],
-              ["Planned", "Agent gateway", "Secure, logged tool execution for AI agents."],
-            ].map(([tag, title, text]) => (
-              <Link key={title} href="/#work" aria-label={`${title}, see work`} className="flex items-start justify-between gap-6 border-t border-line pt-7 no-underline">
+              ["Building", "Veetrix", "Enterprise document retrieval with evaluation.", "/work/veetrix"],
+              ["Planned", "Agent gateway", "Secure, logged tool execution for AI agents.", "/work/secure-ai-agent-gateway"],
+            ].map(([tag, title, text, href]) => (
+              <Link key={title} href={href} aria-label={`${title}, see work`} className="flex items-start justify-between gap-6 border-t border-line pt-7 no-underline">
                 <div>
                   <p className="label mb-2 !text-pink">{tag}</p>
                   <h3 className="display mb-1.5 text-xl">{title}</h3>
