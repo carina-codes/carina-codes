@@ -57,7 +57,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`py-3 no-underline ${active ? "accent !font-sans !not-italic" : ""}`}
+                className={`py-3 no-underline ${active ? "accent !font-sans !font-medium !not-italic" : ""}`}
               >
                 {item.label}
               </Link>
