@@ -15,9 +15,9 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
 export function CaseStudy({ w }: { w: Work }) {
   const details = [
     ["Status", w.status],
-    ["Role", "[My role and scope]"],
-    ["Client", "[Client name, anonymized, or personal project]"],
-    ["Timeline", "[Dates]"],
+    ["Role", w.role ?? "[My role and scope]"],
+    ["Client", w.client ?? "[Client name, anonymized, or personal project]"],
+    ...(w.hide?.includes("timeline") ? [] : [["Timeline", "[Dates]"]]),
   ];
   return (
     <main>
@@ -54,10 +54,10 @@ export function CaseStudy({ w }: { w: Work }) {
       <Container className="grid gap-14 py-16 lg:grid-cols-[2fr_1fr]">
         <div>
           <Block label="Overview">
-            <p className="text-lg text-muted">[Describe the problem this project addresses: who it is for, what was missing or manual before, and the requirements it has to meet.]</p>
+            <p className="text-lg text-muted">{w.overview ?? "[Describe the problem this project addresses: who it is for, what was missing or manual before, and the requirements it has to meet.]"}</p>
           </Block>
           <Block label="My responsibilities">
-            <p className="text-lg text-muted">[What you personally designed, built and maintained. Be specific about your part versus the rest of the team.]</p>
+            <p className="text-lg text-muted">{w.responsibilities ?? "[What you personally designed, built and maintained. Be specific about your part versus the rest of the team.]"}</p>
           </Block>
           <Block label="Architecture">
             <div className="mb-4 grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
@@ -71,7 +71,7 @@ export function CaseStudy({ w }: { w: Work }) {
             </div>
             <p className="text-muted">{w.flowNote}</p>
           </Block>
-          {!w.inProgress && (
+          {!w.inProgress && !w.hide?.includes("achievements") && (
           <Block label="Key achievements">
             <ul className="space-y-3 text-muted">
               {["[Verified outcome, such as time saved or error rates. Leave this list out if there are none yet.]", "[Second outcome]", "[Third outcome]"].map((t) => (
@@ -85,13 +85,14 @@ export function CaseStudy({ w }: { w: Work }) {
           )}
           <Block label="Engineering challenges">
             {w.challenge && <p className="mb-3 text-lg">{w.challenge}</p>}
-            <p className="text-muted">[Add one or two concrete problems: what went wrong, how you diagnosed it, and what you changed.]</p>
+            {!w.challenge && <p className="text-muted">[Add one or two concrete problems: what went wrong, how you diagnosed it, and what you changed.]</p>}
           </Block>
-          {!w.inProgress && (
+          {!w.inProgress && !w.hide?.includes("lessons") && (
           <Block label="Lessons learned">
             <p className="text-muted">[Two or three things you would do differently or now do by default.]</p>
           </Block>
           )}
+          {!w.hide?.includes("timeline") && (
           <Block label={w.inProgress ? "Roadmap" : "Timeline"}>
             {[0, 1].map((i) => (
               <div key={i} className="grid grid-cols-[100px_1fr] gap-6 border-t border-line py-4 first:border-t-0">
@@ -103,6 +104,7 @@ export function CaseStudy({ w }: { w: Work }) {
               </div>
             ))}
           </Block>
+          )}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
@@ -121,6 +123,7 @@ export function CaseStudy({ w }: { w: Work }) {
             <p className="label mb-4">Tech stack</p>
             <Tags items={w.stack} />
           </div>
+          {!w.hide?.includes("source") && (
           <div className="border border-line p-6">
             <p className="label mb-4">Links</p>
             <div className="flex gap-4">
@@ -129,6 +132,7 @@ export function CaseStudy({ w }: { w: Work }) {
             </div>
             <p className="mt-3 text-sm text-muted">[Leave out for private client work.]</p>
           </div>
+          )}
           <div className="flex justify-between gap-4 border border-line p-6 text-sm">
             <Link href="/#work">All projects</Link>
             <Link href={`/work/${w.next.slug}`} className="text-muted">Next: {w.next.title}</Link>

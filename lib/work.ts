@@ -9,6 +9,11 @@ export type Work = {
   github?: string;
   inProgress: boolean;
   challenge?: string;
+  overview?: string;
+  responsibilities?: string;
+  role?: string;
+  client?: string;
+  hide?: ("achievements" | "lessons" | "timeline" | "source")[];
   status: string;
   flow: [string, string][];
   flowNote: string;
@@ -26,6 +31,10 @@ export const work: Record<string, Work> = {
     intro: "Connecting field sales operations with CRM workflows through API orchestration, event processing and operational automation.",
     inProgress: false,
     challenge: "Authentication troubleshooting, event processing and keeping two systems in step were central to this work.",
+    overview: "Field sales teams work in SalesRabbit, while the CRM, pipeline and follow-up automation live in GoHighLevel. This integration connects the two so that pre-sale funnel data, such as leads, appointments and opportunities, moves between them through API orchestration and event processing instead of manual handoffs.",
+    responsibilities: "I designed and built the integration layer: a Cloudflare Worker that receives SalesRabbit events and webhooks, authenticates against both APIs, processes each event and passes it to GoHighLevel as contacts and workflow triggers.",
+    role: "Integration developer",
+    hide: ["achievements", "lessons", "timeline", "source"],
     status: "[Status to confirm]",
     flow: [
       ["SalesRabbit", "Field sales events and webhooks"],
