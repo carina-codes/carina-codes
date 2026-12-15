@@ -28,7 +28,7 @@ function Wide() {
         <text key={t} x="90" y={318 + i * 30} className="font-sans fill-muted" fontSize="18">{t}</text>
       ))}
 
-      <rect x="400" y="80" width="400" height="515" rx="10" fill="var(--soft)" stroke="var(--line)" strokeWidth="1.5" />
+      <rect x="400" y="80" width="400" height="515" rx="10" fill="var(--panel)" stroke="var(--line)" strokeWidth="1.5" />
       <rect x="400" y="80" width="400" height="4" rx="2" fill="url(#ms-grad)" />
       <text x="430" y="130" className="font-sans fill-ink" fontSize="26" fontWeight="600">Cloudflare Worker</text>
       <text x="430" y="158" className={label} fontSize="12" letterSpacing="1.5">CRON TRIGGER · EVERY 5 MIN</text>
@@ -71,7 +71,7 @@ function Narrow() {
       <line x1="200" y1="154" x2="200" y2="206" stroke="var(--ink)" strokeWidth="1.6" markerEnd="url(#ms-arrow)" />
       <text x="214" y="184" className={label} fontSize="10" letterSpacing="1.2">POLL</text>
 
-      <rect x="20" y="210" width="360" height="390" rx="10" fill="var(--soft)" stroke="var(--line)" strokeWidth="1.5" />
+      <rect x="20" y="210" width="360" height="390" rx="10" fill="var(--panel)" stroke="var(--line)" strokeWidth="1.5" />
       <rect x="20" y="210" width="360" height="4" rx="2" fill="url(#ms-grad)" />
       <text x="40" y="248" className="font-sans fill-ink" fontSize="20" fontWeight="600">Cloudflare Worker</text>
       <text x="40" y="268" className={label} fontSize="10" letterSpacing="1.2">CRON TRIGGER · EVERY 5 MIN</text>
