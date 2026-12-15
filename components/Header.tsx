@@ -47,11 +47,22 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!menu) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    if (!menu && !open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenu(false);
+        setOpen(false);
+      }
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [menu]);
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const prev = document.body.style.overflow;
+    if (mobile) document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [menu, open]);
 
   function update(next: Settings) {
     setSettings(next);
@@ -86,13 +97,16 @@ export default function Header() {
           })}
         </nav>
         <div className="flex flex-1 items-center justify-end gap-3">
-          <div className="relative">
+          <div className="md:relative">
             <button
               type="button"
               aria-label="Settings"
               aria-expanded={open}
-              onClick={() => setOpen(!open)}
-              className="group flex size-[46px] cursor-pointer items-center justify-center rounded"
+              onClick={() => {
+                setOpen(!open);
+                setMenu(false);
+              }}
+              className="group flex size-[46px] cursor-pointer items-center justify-center rounded max-md:border max-md:border-line"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                 <path d="M4 6h16M4 12h16M4 18h16" />
@@ -105,18 +119,18 @@ export default function Header() {
               <div
                 role="dialog"
                 aria-label="Settings"
-                className="absolute right-0 top-[calc(100%+8px)] z-40 w-80 max-w-[calc(100vw-3rem)] rounded-[10px] border border-line bg-bg p-5 shadow-[0_12px_40px_rgba(20,20,40,0.18)]"
+                className="absolute right-0 top-[calc(100%+8px)] z-40 w-80 max-w-[calc(100vw-3rem)] rounded-[10px] border border-line bg-bg p-5 shadow-[0_12px_40px_rgba(20,20,40,0.18)] max-md:left-3 max-md:right-3 max-md:w-auto max-md:max-w-none max-md:overflow-y-auto max-md:max-h-[calc(100dvh-96px)]"
               >
                 <div className="mb-2 flex items-center justify-between">
                   <span className="label">Settings</span>
-                  <button type="button" aria-label="Close settings" onClick={() => setOpen(false)} className="cursor-pointer text-xl leading-none text-muted">
+                  <button type="button" aria-label="Close settings" onClick={() => setOpen(false)} className="flex size-10 cursor-pointer items-center justify-center text-2xl leading-none text-muted">
                     ×
                   </button>
                 </div>
                 {settingRows.map((row) => {
                   const on = settings[row.key];
                   return (
-                    <div key={row.key} className="flex items-center justify-between gap-4 border-t border-line py-3">
+                    <div key={row.key} className="flex items-center justify-between gap-4 border-t border-line py-4 md:py-3">
                       <div>
                         <div className="text-[15px] font-medium">{row.label}</div>
                         <div className="text-[13px] leading-snug text-muted">{row.desc}</div>
@@ -127,18 +141,18 @@ export default function Header() {
                         aria-checked={on}
                         aria-label={row.label}
                         onClick={() => update({ ...settings, [row.key]: !on })}
-                        className={`relative h-6 w-11 shrink-0 cursor-pointer rounded-full ${on ? "bg-ink" : "bg-line"}`}
+                        className={`relative h-7 w-12 shrink-0 cursor-pointer rounded-full md:h-6 md:w-11 ${on ? "bg-ink" : "bg-line"}`}
                       >
-                        <span className={`absolute top-0.5 size-5 rounded-full bg-bg transition-[left] ${on ? "left-5" : "left-0.5"}`} />
+                        <span className={`absolute top-0.5 size-6 rounded-full bg-bg transition-[left] md:size-5 ${on ? "left-[22px] md:left-5" : "left-0.5"}`} />
                       </button>
                     </div>
                   );
                 })}
                 <div className="flex items-center justify-between border-t border-line pt-3.5">
-                  <button type="button" onClick={reset} className="cursor-pointer text-sm text-muted underline">
+                  <button type="button" onClick={reset} className="min-h-11 cursor-pointer text-sm text-muted underline">
                     Reset to default
                   </button>
-                  <button type="button" onClick={() => setOpen(false)} className="min-h-9 cursor-pointer rounded bg-ink px-4 text-sm font-medium text-bg">
+                  <button type="button" onClick={() => setOpen(false)} className="min-h-11 cursor-pointer rounded bg-ink px-6 text-sm font-medium text-bg md:min-h-9 md:px-4">
                     Done
                   </button>
                 </div>
@@ -155,7 +169,10 @@ export default function Header() {
             aria-label={menu ? "Close menu" : "Open menu"}
             aria-expanded={menu}
             aria-controls="mobile-nav"
-            onClick={() => setMenu(!menu)}
+            onClick={() => {
+              setMenu(!menu);
+              setOpen(false);
+            }}
             className="flex size-[46px] cursor-pointer items-center justify-center rounded bg-ink text-bg md:hidden"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -165,7 +182,7 @@ export default function Header() {
         </div>
       </div>
       {menu && (
-        <nav id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto border-b border-line bg-bg md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-line bg-bg md:hidden">
           <ul className="mx-auto max-w-[1120px] px-6 pb-4 pt-2">
             {mobileNav.map((item, i) => (
               <li key={item.href} className="border-b border-line last:border-b-0">
@@ -177,7 +194,24 @@ export default function Header() {
               </li>
             ))}
           </ul>
+          <div className="mx-auto max-w-[1120px] px-6 pb-6">
+            <Link href="/contact" onClick={() => setMenu(false)} className="btn btn-solid w-full justify-center">
+              Let’s talk<BtnArrow />
+            </Link>
+          </div>
         </nav>
+      )}
+      {(menu || open) && (
+        <button
+          type="button"
+          aria-label="Close"
+          tabIndex={-1}
+          onClick={() => {
+            setMenu(false);
+            setOpen(false);
+          }}
+          className="absolute inset-x-0 top-full -z-10 h-[100dvh] cursor-default bg-black/30 md:hidden"
+        />
       )}
     </header>
   );
