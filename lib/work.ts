@@ -9,6 +9,7 @@ export type Work = {
   github?: string;
   inProgress: boolean;
   challenge?: string;
+  challenges?: [string, string][];
   overview?: string;
   responsibilities?: string;
   role?: string;
@@ -22,27 +23,33 @@ export type Work = {
 };
 
 export const work: Record<string, Work> = {
-  "salesrabbit-gohighlevel": {
-    slug: "salesrabbit-gohighlevel",
-    crumb: "SalesRabbit to GoHighLevel",
-    headline: "SalesRabbit to GoHighLevel",
+  "mailshake-gohighlevel": {
+    slug: "mailshake-gohighlevel",
+    crumb: "Mailshake to GoHighLevel",
+    headline: "Mailshake to GoHighLevel",
     accent: "integration.",
-    tags: ["Integration", "API", "Automation", "Webhooks"],
-    intro: "Connecting field sales operations with CRM workflows through API orchestration, event processing and operational automation.",
+    tags: ["Integration", "API", "Automation", "Cron"],
+    intro: "Turning cold-email engagement into CRM-ready leads through scheduled API sync, per-campaign lead rules and clean contact data.",
     inProgress: false,
-    challenge: "Authentication troubleshooting, event processing and keeping two systems in step were central to this work.",
-    overview: "Field sales teams work in SalesRabbit, while the CRM, pipeline and follow-up automation live in GoHighLevel. This integration connects the two so that pre-sale funnel data, such as leads, appointments and opportunities, moves between them through API orchestration and event processing instead of manual handoffs.",
-    responsibilities: "I designed and built the integration layer: a Cloudflare Worker that receives SalesRabbit events and webhooks, authenticates against both APIs, processes each event and passes it to GoHighLevel as contacts and workflow triggers.",
-    role: "Integration developer",
-    hide: ["achievements", "lessons", "timeline", "source"],
-    status: "[Status to confirm]",
-    flow: [
-      ["SalesRabbit", "Field sales events and webhooks"],
-      ["Cloudflare Worker", "Authentication, event processing, orchestration"],
-      ["GoHighLevel", "CRM contacts and workflows"],
+    overview: "Outbound email campaigns run in Mailshake, but follow-up and pipeline live in GoHighLevel. This integration connects the two so engaged prospects move into the CRM automatically, with their campaign history, engagement level and reply text attached, instead of being exported and entered by hand. Campaign-level Lead Catcher rules decide who becomes a lead, and unsubscribes carry over as do-not-email flags so opted-out contacts stay protected.",
+    responsibilities: "I designed and built the integration layer: a Cloudflare Worker that polls Mailshake every five minutes for new leads, replies, clicks, opens and unsubscribes, applies the sync rules, and writes the results to GoHighLevel as contacts, tags, notes and custom fields. I also handled API authentication, deployment, production debugging and the client-facing explanation of how campaign settings control the sync.",
+    challenges: [
+      ["Lead rules that actually reach the CRM.", "Mailshake's Lead Catcher settings never reach a sync that reads raw clicks and replies, so a \"silent\" campaign would still have leaked contacts. I rebuilt the creation logic around Mailshake's lead events, with an explicit exclusion list for campaigns that should stay quiet."],
+      ["Platform limits.", "The first deployment hit Cloudflare's CPU ceiling on the free plan. I diagnosed it from the runtime logs, cut logging, merged several GoHighLevel writes into a single update per event, and moved the worker to the paid plan."],
+      ["Data integrity.", "The sync only fills empty fields so manual CRM edits survive, checks tags before adding them, only moves an engagement level upward, and appends campaign names instead of overwriting them."],
+      ["Sync correctness.", "The time window is captured before the fetches, so events Mailshake records mid-run aren't skipped on the next cycle."],
     ],
-    flowNote: "[Replace with the real architecture: queues, retries, error handling, logging.]",
-    stack: ["Cloudflare Workers", "JavaScript", "REST APIs", "Webhooks", "GoHighLevel", "SalesRabbit"],
+    role: "Integration developer",
+    client: "Outbound marketing agency (anonymized)",
+    hide: ["achievements", "lessons", "timeline", "source"],
+    status: "In production",
+    flow: [
+      ["Mailshake", "Leads, replies, clicks, opens and unsubscribes"],
+      ["Cloudflare Worker", "Scheduled sync, lead rules, deduplication, checkpointing"],
+      ["GoHighLevel", "Contacts, tags, reply notes and do-not-email flags"],
+    ],
+    flowNote: "A cron trigger runs every five minutes. A checkpoint in Workers KV tracks the last sync window, and new leads are processed before other activity so follow-up events attach to the right contact. Contacts are matched by email with a retry path for phone-number collisions, and each event is isolated so one bad record doesn't stop the run. Manual backfill and resync routes, protected by a secret, handle recovery.",
+    stack: ["Cloudflare Workers", "Cron Triggers", "Workers KV", "JavaScript", "REST APIs", "Mailshake", "GoHighLevel"],
     next: { slug: "converge-ai", title: "Converge AI" },
   },
   "converge-ai": {
@@ -101,6 +108,6 @@ export const work: Record<string, Work> = {
     ],
     flowNote: "[Planned design. Not started yet.]",
     stack: ["Access control", "Logging", "Orchestration"],
-    next: { slug: "salesrabbit-gohighlevel", title: "SalesRabbit to GoHighLevel" },
+    next: { slug: "mailshake-gohighlevel", title: "Mailshake to GoHighLevel" },
   },
 };

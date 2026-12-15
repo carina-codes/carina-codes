@@ -2,12 +2,12 @@ export const projects = [
   {
     n: "01",
     kind: "Integration",
-    status: "Status to confirm",
-    title: "SalesRabbit → GoHighLevel",
-    href: "/work/salesrabbit-gohighlevel",
+    status: "In production",
+    title: "Mailshake → GoHighLevel",
+    href: "/work/mailshake-gohighlevel",
     image: "",
-    text: "Connecting field sales operations with CRM workflows: API orchestration, event processing, authentication troubleshooting and automation.",
-    tags: ["Cloudflare Workers", "JavaScript", "Webhooks"],
+    text: "Turning cold-email engagement into CRM-ready leads through scheduled API sync, per-campaign lead rules and clean contact data.",
+    tags: ["Cloudflare Workers", "Cron Triggers", "Workers KV"],
   },
   {
     n: "02",

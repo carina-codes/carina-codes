@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CaseStudy } from "@/components/CaseStudy";
 import { work } from "@/lib/work";
 
-const w = work["salesrabbit-gohighlevel"];
+const w = work["mailshake-gohighlevel"];
 
 export const metadata: Metadata = { title: w.crumb };
 

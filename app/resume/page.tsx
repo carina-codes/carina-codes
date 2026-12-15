@@ -56,8 +56,8 @@ export default function Resume() {
             </Row>
             <Row title="Selected projects">
               <div className="mb-6">
-                <h3 className="display text-lg">SalesRabbit to GoHighLevel integration</h3>
-                <p className="text-muted">[One-line description of the problem, your role and the result.]</p>
+                <h3 className="display text-lg">Mailshake to GoHighLevel integration</h3>
+                <p className="text-muted">Cloudflare Worker that syncs cold-email leads, replies and unsubscribes from Mailshake into GoHighLevel every five minutes, applying per-campaign lead rules.</p>
               </div>
               <div>
                 <h3 className="display text-lg">

@@ -85,7 +85,17 @@ export function CaseStudy({ w }: { w: Work }) {
           )}
           <Block label="Engineering challenges">
             {w.challenge && <p className="mb-3 text-lg">{w.challenge}</p>}
-            {!w.challenge && <p className="text-muted">[Add one or two concrete problems: what went wrong, how you diagnosed it, and what you changed.]</p>}
+            {w.challenges && (
+              <ul className="space-y-4">
+                {w.challenges.map(([t, d]) => (
+                  <li key={t} className="flex gap-3">
+                    <span className="mt-2.5 size-[7px] shrink-0 bg-pink" />
+                    <p className="text-muted"><strong className="text-ink">{t}</strong> {d}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {!w.challenge && !w.challenges && <p className="text-muted">[Add one or two concrete problems: what went wrong, how you diagnosed it, and what you changed.]</p>}
           </Block>
           {!w.inProgress && !w.hide?.includes("lessons") && (
           <Block label="Lessons learned">
