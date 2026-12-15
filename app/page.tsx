@@ -106,7 +106,7 @@ export default function Home() {
           <SectionHead label="02 / Experience" title="From the business problem to the" accent="working system." sub="Requirements, design, implementation, troubleshooting and delivery." />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
             {pillars.map((p) => (
-              <div key={p.n} className="rounded-md border border-line bg-panel p-7">
+              <div key={p.n} className="rounded-md border border-line bg-panel p-7 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_28px_-14px_rgba(0,0,0,0.14)] [[data-theme=dark]_&]:shadow-none">
                 <p className="label mb-5">[{p.n}]</p>
                 <h3 className="display mb-2 text-[21px] !leading-snug">{p.title}</h3>
                 <p className="mb-5 text-[15px] text-muted">{p.text}</p>
