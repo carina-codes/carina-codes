@@ -5,7 +5,7 @@ export const projects = [
     status: "Live",
     title: "Mailshake → GoHighLevel",
     href: "/work/mailshake-gohighlevel",
-    image: "",
+    image: "/work/mailshake-gohighlevel.jpg",
     text: "Turning cold-email engagement into CRM-ready leads through scheduled API sync, per-campaign lead rules and clean contact data.",
     tags: ["Cloudflare Workers", "Cron Triggers", "Workers KV"],
   },
