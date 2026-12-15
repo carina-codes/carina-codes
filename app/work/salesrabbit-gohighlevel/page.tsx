@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
-import { Container, Tags } from "@/components/ui";
+import { Container, ExternalArrow, Tags } from "@/components/ui";
 
 export const metadata: Metadata = { title: "SalesRabbit to GoHighLevel" };
 
@@ -67,7 +67,7 @@ export default function CaseStudy() {
                 ["Cloudflare Worker", "Authentication, event processing, orchestration"],
                 ["GoHighLevel", "CRM contacts and workflows"],
               ].flatMap(([t, d], i) => [
-                ...(i ? [<span key={`a${i}`} className="self-center text-center text-muted">→</span>] : []),
+                ...(i ? [<span key={`a${i}`} className="flex justify-center self-center text-muted"><span className="inline-flex rotate-45"><ExternalArrow /></span></span>] : []),
                 <div key={t} className="border border-line bg-soft p-5">
                   <p className="display mb-1 text-lg">{t}</p>
                   <p className="text-sm text-muted">{d}</p>

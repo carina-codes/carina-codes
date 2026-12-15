@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
-import { Card, Chip, Container, RowArrow, SectionHead, Tags } from "@/components/ui";
+import { Card, Chip, Container, ExternalArrow, RowArrow, SectionHead, Tags } from "@/components/ui";
 import { faqs, homeDeveloping, homeSkills, jobs, pillars, posts, projects, social } from "@/lib/data";
 
 const stats = [
@@ -40,8 +40,8 @@ export default function Home() {
         <p className="label flex flex-wrap justify-between gap-3 border-y border-line py-5">
           <span>Open to Forward Deployed Engineering &amp; Enterprise AI roles</span>
           <span className="flex gap-6">
-            <a href={social.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href={social.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href={social.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5">GitHub <ExternalArrow /></a>
+            <a href={social.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5">LinkedIn <ExternalArrow /></a>
           </span>
         </p>
         <div className="overflow-hidden border-b border-line">
@@ -82,7 +82,7 @@ export default function Home() {
                       aria-label={`Open ${p.title}`}
                       className="absolute bottom-4 right-4 z-10 flex size-11 items-center justify-center rounded-full bg-panel text-ink no-underline transition-colors duration-300 group-hover:bg-ink group-hover:text-bg"
                     >
-                      ↗
+                      <RowArrow />
                     </Link>
                   </div>
                   <h3 className="display mb-2 mt-5 text-2xl">{p.title}</h3>

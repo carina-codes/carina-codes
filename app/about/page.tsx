@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
-import { Chip, Container, PageHero } from "@/components/ui";
+import { Chip, Container, ExternalArrow, PageHero } from "@/components/ui";
 import { awards, certifications, skillGroups, steps } from "@/lib/data";
 
 export const metadata: Metadata = { title: "About" };
@@ -17,7 +17,7 @@ function CredentialCard({ c }: { c: Credential }) {
       </div>
       <h4 className="display mb-2 text-xl">{c.title}</h4>
       <p className="mb-4 flex-1 text-muted">{c.text}</p>
-      <a href="#" className="text-sm">View credential ↗</a>
+      <a href="#" className="inline-flex items-center gap-1.5 text-sm">View credential <ExternalArrow /></a>
     </div>
   );
 }

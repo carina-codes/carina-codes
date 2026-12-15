@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container } from "./ui";
+import { Container, ExternalArrow } from "./ui";
 import { social } from "@/lib/data";
 
 function SiteFooter() {
@@ -39,7 +39,7 @@ function SiteFooter() {
       <div className="label mt-12 flex flex-wrap justify-between gap-4 border-t border-[#2F2E36] py-6 !text-[#A9A7B3]">
         <span>© {new Date().getFullYear()} Carina Rivera</span>
         <span>Senior software engineer</span>
-        <Link href="/#top">Back to top ↑</Link>
+        <Link href="/#top" className="inline-flex items-center gap-1.5">Back to top <span className="inline-flex -rotate-45"><ExternalArrow /></span></Link>
       </div>
     </div>
   );
