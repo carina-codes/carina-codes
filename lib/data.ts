@@ -96,7 +96,7 @@ export const social = {
 };
 
 export const contactRows: { label: string; value: string; href?: string }[] = [
-  { label: "Email", value: "[Email address]" },
+  { label: "Email", value: "carinarivera888@gmail.com", href: "mailto:carinarivera888@gmail.com" },
   { label: "Location", value: "Las Vegas, NV" },
   { label: "GitHub", value: "github.com/carina-codes", href: social.github },
   { label: "LinkedIn", value: "linkedin.com/in/carina-rivera", href: social.linkedin },
