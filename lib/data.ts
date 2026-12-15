@@ -113,7 +113,7 @@ export const steps = [
 ];
 
 export const awards = [
-  { org: "Nom Nom Data", year: "[Year]", title: "Patent contribution", text: "Advised on AI integration strategy, contributing to the development of U.S. Patent No. 12,298,995.", href: "https://assignmentcenter.uspto.gov/search/patent/reelFrameDetail?reelFrame=70651-773" },
+  { org: "Nom Nom Data", year: "2025", title: "Patent contribution", text: "Advised on AI integration strategy, contributing to the development of U.S. Patent No. 12,298,995.", href: "https://assignmentcenter.uspto.gov/search/patent/reelFrameDetail?reelFrame=70651-773" },
   { org: "99designs", year: "2020", title: "Web Design Award", text: "Awarded for the Premium Outlets Mall website." },
 ];
 
