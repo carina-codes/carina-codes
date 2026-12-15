@@ -79,6 +79,11 @@ export const work: Record<string, Work> = {
     },
     responsibilities: "I designed and built the whole application on my own: the interface, the multi-model flow and the combined answer.",
     hide: ["achievements", "lessons", "timeline", "source"],
+    challenges: [
+      ["Keeping the first answers independent.", "Each model answers without seeing the other's response, so the debate starts from two genuinely separate positions."],
+      ["Making the debate change the answers.", "Each model critiques the other's answer and then revises its own, so the exchange can improve an answer and not only repeat it."],
+      ["Merging without hiding disagreement.", "The final synthesis step produces one response that notes where the models agreed and where they still differ."],
+    ],
     role: "Sole designer & developer",
     client: "Personal project",
     status: "Live demo",
