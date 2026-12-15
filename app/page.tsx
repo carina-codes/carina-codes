@@ -63,7 +63,7 @@ export default function Home() {
       <section id="work" className="scroll-mt-20 py-24">
         <Container>
           <SectionHead label="01 / Selected work" title="Ideas made" accent="real." sub="Integrations and AI projects, each labeled with where it stands." />
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-10">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-10 gap-y-16">
             {projects.map((p) => {
               const external = p.href.startsWith("http");
               return (
