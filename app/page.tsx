@@ -64,34 +64,46 @@ export default function Home() {
       <section id="work" className="scroll-mt-20 py-24">
         <Container>
           <SectionHead label="01 / Selected work" title="Ideas made" accent="real." sub="Integrations and AI projects, each labeled with where it stands." />
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-10">
             {projects.map((p) => {
               const external = p.href.startsWith("http");
               return (
-                <Card key={p.title} className="flex flex-col bg-soft">
-                  <div className="label mb-5 flex justify-between">
-                    <span>
+                <article key={p.title}>
+                  <div className="relative flex h-[340px] items-center justify-center rounded-md border border-line bg-soft">
+                    <span className="label absolute left-4 top-4">
                       {p.n} / {p.kind}
                     </span>
-                    <span>{p.status}</span>
-                  </div>
-                  <div className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted">
-                    {p.flow.map((f, i) => (
-                      <span key={f} className="flex items-center gap-2">
-                        <span className="border border-line bg-bg px-2.5 py-1">{f}</span>
-                        {i < p.flow.length - 1 && <span>→</span>}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="mb-3 flex items-start justify-between gap-4">
-                    <h3 className="display text-2xl">{p.title}</h3>
-                    <Link href={p.href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} aria-label={`Open ${p.title}`} className="text-xl no-underline">
+                    <span className="absolute right-3 top-3 rounded bg-panel px-2.5 py-[3px] text-xs">{p.status}</span>
+                    {p.slot ? (
+                      <div className="flex aspect-[16/10] w-4/5 items-center justify-center bg-panel text-muted">{p.slot}</div>
+                    ) : (
+                      <div className="flex w-[70%] flex-col items-center gap-2.5">
+                        {p.flow.map((f) => (
+                          <div key={f} className="w-full rounded-md border border-line bg-panel p-3 text-center">
+                            {f}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    <Link
+                      href={p.href}
+                      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                      aria-label={`Open ${p.title}`}
+                      className="absolute bottom-4 right-4 flex size-11 items-center justify-center rounded-full bg-panel no-underline"
+                    >
                       ↗
                     </Link>
                   </div>
-                  <p className="mb-6 flex-1 text-muted">{p.text}</p>
-                  <Tags items={p.tags} />
-                </Card>
+                  <h3 className="display mb-2 mt-5 text-2xl">{p.title}</h3>
+                  <p className="mb-3.5 text-[15px] text-muted">{p.text}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {p.tags.map((t) => (
+                      <span key={t} className="rounded bg-soft px-2.5 py-1 font-mono text-xs">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </article>
               );
             })}
           </div>

@@ -2,6 +2,7 @@
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-panel: var(--panel);
   --color-soft: var(--soft);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
@@ -14,6 +15,7 @@
 
 :root {
   --bg: #ffffff;
+  --panel: #ffffff;
   --soft: #f4f3f8;
   --ink: #111114;
   --muted: #5e5c68;
@@ -24,6 +26,7 @@
 
 [data-theme="dark"] {
   --bg: #111114;
+  --panel: #1b1b20;
   --soft: #18181d;
   --ink: #f5f4f8;
   --muted: #a9a7b3;
