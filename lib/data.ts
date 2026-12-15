@@ -41,6 +41,29 @@ export const projects = [
   },
 ];
 
+export const webProjects = [
+  {
+    n: "05",
+    kind: "Web development",
+    status: "Live",
+    title: "Cancer Research Institute",
+    href: "https://www.cancerresearch.org/",
+    image: "/work/cancer-research-institute.jpg",
+    text: "Web development for the Cancer Research Institute's WordPress website.",
+    tags: ["WordPress", "Web development"],
+  },
+  {
+    n: "06",
+    kind: "Web development",
+    status: "Live",
+    title: "Arkos Health",
+    href: "https://arkoshealth.com/",
+    image: "/work/arkos-health.jpg",
+    text: "Web development for the Arkos Health WordPress website.",
+    tags: ["WordPress", "Web development"],
+  },
+];
+
 export const pillars = [
   { n: "01", title: "Full-stack applications", text: "From interface to database, built to be maintained.", stack: "React / TypeScript / PHP" },
   { n: "02", title: "Systems integration", text: "APIs and webhooks that keep business tools in step.", stack: "REST / Webhooks / Workers" },
