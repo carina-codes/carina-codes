@@ -61,8 +61,22 @@ export function CaseStudy({ w }: { w: Work }) {
 
       <Container className="grid gap-14 py-16 lg:grid-cols-[2fr_1fr]">
         <div>
+          {w.summary && (
+            <Block label="Summary">
+              {[
+                ["The challenge", w.summary.challenge],
+                [w.inProgress ? "The proposed solution" : "The solution", w.summary.solution],
+                ["Engineering focus", w.summary.focus],
+              ].map(([h, t]) => (
+                <div key={h} className="mb-6 last:mb-0">
+                  <h3 className="display mb-2 text-xl">{h}</h3>
+                  <p className="text-lg text-muted">{t}</p>
+                </div>
+              ))}
+            </Block>
+          )}
           {w.problem && (
-            <Block label="The problem">
+            <Block label="Why it matters">
               <p className="text-lg text-muted">{w.problem.text}</p>
               <p className="mt-4 text-sm text-muted">
                 Source:{" "}

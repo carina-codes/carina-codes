@@ -11,6 +11,7 @@ export type Work = {
   challenge?: string;
   challenges?: [string, string][];
   overview?: string;
+  summary?: { challenge: string; solution: string; focus: string };
   problem?: { text: string; source: { label: string; url: string } };
   responsibilities?: string;
   role?: string;
@@ -32,6 +33,11 @@ export const work: Record<string, Work> = {
     tags: ["Integration", "API", "Automation", "Cron"],
     intro: "Turning cold-email engagement into CRM-ready leads through scheduled API sync, per-campaign lead rules and clean contact data.",
     inProgress: false,
+    summary: {
+      challenge: "Outbound email campaigns run in Mailshake, but follow-up lives in GoHighLevel. Moving engaged prospects across by export and manual entry is slow, and opted-out contacts have to stay protected.",
+      solution: "A Cloudflare Worker polls Mailshake every five minutes, applies campaign-level lead rules, and writes contacts, tags, reply notes and do-not-email flags to GoHighLevel.",
+      focus: "Lead rules that reach the CRM, Cloudflare platform limits, data integrity and sync correctness.",
+    },
     overview: "Outbound email campaigns run in Mailshake, but follow-up and pipeline live in GoHighLevel. This integration connects the two so engaged prospects move into the CRM automatically, with their campaign history, engagement level and reply text attached, instead of being exported and entered by hand. Campaign-level Lead Catcher rules decide who becomes a lead, and unsubscribes carry over as do-not-email flags so opted-out contacts stay protected.",
     responsibilities: "I designed and built the integration layer: a Cloudflare Worker that polls Mailshake every five minutes for new leads, replies, clicks, opens and unsubscribes, applies the sync rules, and writes the results to GoHighLevel as contacts, tags, notes and custom fields. I also handled API authentication, deployment, production debugging and the client-facing explanation of how campaign settings control the sync.",
     challenges: [
@@ -62,6 +68,11 @@ export const work: Record<string, Work> = {
     intro: "Two models answer independently, then debate and converge on a combined answer.",
     demo: "https://converge-jade.vercel.app/",
     inProgress: false,
+    summary: {
+      challenge: "A single model gives one perspective, and it is hard to tell how much to trust it.",
+      solution: "Ask two models the same question independently, let them compare and challenge each other's answers, and merge the result into one combined response.",
+      focus: "The flow that sends a question to both models, the debate step, and how the combined answer is produced.",
+    },
     overview: "A single model gives one perspective, and it is hard to tell how much to trust it. Converge asks two models the same question independently, lets them compare and challenge each other's answers, and merges the result into one combined response.",
     responsibilities: "I built the application: the interface, the flow that sends a question to both models, the debate step and the combined answer.",
     hide: ["achievements", "lessons", "timeline", "source"],
@@ -86,7 +97,11 @@ export const work: Record<string, Work> = {
       text: "Finding information inside a company is a real cost. McKinsey Global Institute estimated that the average interaction worker spends nearly 20 percent of the workweek looking for internal information or tracking down colleagues who can help with specific tasks. ContextIQ is planned as a way to make that knowledge searchable by meaning, with answers grounded in the documents themselves.",
       source: { label: "McKinsey Global Institute, The social economy (2012)", url: "https://www.mckinsey.com/featured-insights/asia-pacific/the-social-economy" },
     },
-    overview: "A Python-powered retrieval system that transforms unstructured documents into searchable knowledge using vector embeddings, similarity search, and grounded AI responses.",
+    summary: {
+      challenge: "Enterprise knowledge is frequently fragmented across documentation, PDFs, and internal repositories. Traditional keyword search makes finding context-specific answers time-consuming.",
+      solution: "Build a retrieval pipeline that ingests documents, generates embeddings, retrieves relevant context, and produces grounded responses with source citations.",
+      focus: "Retrieval quality, document chunking, embedding selection, API design, access controls, and measurable evaluation.",
+    },
     inProgress: true,
     status: "Planned",
     flow: [
@@ -105,6 +120,11 @@ export const work: Record<string, Work> = {
     accent: "concept.",
     tags: ["AI agents", "Security", "Planned"],
     intro: "Controlled tool execution for AI agents, with access rules, logging and orchestration.",
+    summary: {
+      challenge: "AI agents are being connected to tools that can act on business systems. Without clear limits on what an agent may call, with which permissions, and a record of what it did, those actions are hard to control or audit.",
+      solution: "Build a gateway that sits between an agent and its tools, checks each request against access rules, logs it, and orchestrates the controlled execution.",
+      focus: "Access rules, audit logging, orchestration, and least-privilege tool permissions.",
+    },
     problem: {
       text: "AI agents are being given tools that act on business systems, and OWASP lists Excessive Agency (LLM06:2025) among the top risks for LLM applications. It names three root causes: excessive functionality, excessive permissions and excessive autonomy. One of its examples is a read-only extension that connects to a database with an identity that can also update, insert and delete. The Secure AI Agent Gateway is planned as a control point that checks and logs each tool call before it runs.",
       source: { label: "OWASP Top 10 for LLM Applications, LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llm-risk/llm062025-excessive-agency" },
