@@ -42,7 +42,7 @@ export const work: Record<string, Work> = {
     role: "Integration developer",
     client: "Outbound marketing agency (anonymized)",
     hide: ["achievements", "lessons", "timeline", "source"],
-    status: "In production",
+    status: "Live",
     flow: [
       ["Mailshake", "Leads, replies, clicks, opens and unsubscribes"],
       ["Cloudflare Worker", "Scheduled sync, lead rules, deduplication, checkpointing"],

@@ -2,7 +2,7 @@ export const projects = [
   {
     n: "01",
     kind: "Integration",
-    status: "In production",
+    status: "Live",
     title: "Mailshake → GoHighLevel",
     href: "/work/mailshake-gohighlevel",
     image: "",

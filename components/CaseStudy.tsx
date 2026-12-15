@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
+import { MailshakeDiagram } from "@/components/MailshakeDiagram";
 import { BtnArrow, Container, ExternalArrow, Tags } from "@/components/ui";
 import type { Work } from "@/lib/work";
 
@@ -46,9 +47,13 @@ export function CaseStudy({ w }: { w: Work }) {
             </div>
           )}
         </div>
-        <div className="mt-12 flex aspect-[16/9] items-center justify-center rounded-xl border border-line bg-soft p-2 text-muted">
-          [Project screenshot or architecture overview]
-        </div>
+        {w.slug === "mailshake-gohighlevel" ? (
+          <MailshakeDiagram />
+        ) : (
+          <div className="mt-12 flex aspect-[16/9] items-center justify-center rounded-xl border border-line bg-soft p-2 text-muted">
+            [Project screenshot or architecture overview]
+          </div>
+        )}
       </Container>
 
       <Container className="grid gap-14 py-16 lg:grid-cols-[2fr_1fr]">
