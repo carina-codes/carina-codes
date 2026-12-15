@@ -121,14 +121,12 @@ export default function Home() {
                 key={j.company}
                 href="/experience"
                 aria-label={`${j.company}, see experience`}
-                className="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline max-md:pr-9"
+                className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline max-md:grid max-md:py-7 max-md:grid-cols-[1fr_auto_auto] max-md:gap-x-4"
               >
-                <strong className="min-w-[220px] flex-1">{j.company}</strong>
-                <span className="min-w-[180px] flex-1 text-muted">{j.role}</span>
+                <strong className="min-w-[220px] flex-1 max-md:col-span-3 max-md:min-w-0">{j.company}</strong>
+                <span className="min-w-[180px] flex-1 text-muted max-md:min-w-0">{j.role}</span>
                 <span className="label">{j.duration}</span>
-                <span className="max-md:absolute max-md:right-0 max-md:top-1/2 max-md:-translate-y-1/2">
-                  <RowArrow />
-                </span>
+                <RowArrow />
               </Link>
             ))}
           </div>
@@ -161,13 +159,11 @@ export default function Home() {
           <SectionHead label="04 / Writing" title="Notes from the" accent="work." sub="Engineering notes in the pipeline." />
           <div className="border-b border-line">
             {posts.map((p) => (
-              <Link key={p.title} href={`/writing/${p.slug}`} className="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline max-md:pr-9">
-                <strong className="min-w-[220px] flex-1">{p.title}</strong>
-                <span className="min-w-[180px] flex-1 text-muted">{p.summary}</span>
+              <Link key={p.title} href={`/writing/${p.slug}`} className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline max-md:grid max-md:py-7 max-md:grid-cols-[1fr_auto_auto] max-md:gap-x-4">
+                <strong className="min-w-[220px] flex-1 max-md:col-span-3 max-md:min-w-0">{p.title}</strong>
+                <span className="min-w-[180px] flex-1 text-muted max-md:min-w-0">{p.summary}</span>
                 <span className="label">Planned</span>
-                <span className="max-md:absolute max-md:right-0 max-md:top-1/2 max-md:-translate-y-1/2">
-                  <RowArrow />
-                </span>
+                <RowArrow />
               </Link>
             ))}
           </div>
