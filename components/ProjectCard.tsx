@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MailshakeThumb } from "@/components/MailshakeDiagram";
+import { ProjectThumb, hasThumb } from "@/components/ProjectThumbs";
 import { RowArrow } from "@/components/ui";
 import type { projects } from "@/lib/data";
 
@@ -15,7 +16,7 @@ export function ProjectCard({ p }: { p: Project }) {
         </span>
         <span className="absolute right-3 top-3 z-10 rounded bg-panel px-2.5 py-[3px] text-xs">{p.status}</span>
         <div className="flex aspect-[16/10] w-[80%] md:w-[70%] items-center justify-center overflow-hidden rounded bg-panel text-muted transition-transform duration-500 group-hover:scale-[1.04]">
-          {p.image ? <img src={p.image} alt={`${p.title} screenshot`} className="size-full object-cover" /> : p.href === "/work/mailshake-gohighlevel" ? <MailshakeThumb /> : `[${p.title} screenshot]`}
+          {p.image ? <img src={p.image} alt={`${p.title} screenshot`} className="size-full object-cover" /> : p.href === "/work/mailshake-gohighlevel" ? <MailshakeThumb /> : hasThumb(p.href) ? <ProjectThumb href={p.href} /> : `[${p.title} screenshot]`}
         </div>
         <Link
           href={p.href}
