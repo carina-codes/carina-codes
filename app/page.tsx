@@ -121,12 +121,14 @@ export default function Home() {
                 key={j.company}
                 href="/experience"
                 aria-label={`${j.company}, see experience`}
-                className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline"
+                className="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline max-md:pr-9"
               >
                 <strong className="min-w-[220px] flex-1">{j.company}</strong>
                 <span className="min-w-[180px] flex-1 text-muted">{j.role}</span>
                 <span className="label">{j.duration}</span>
-                <RowArrow />
+                <span className="max-md:absolute max-md:right-0 max-md:top-1/2 max-md:-translate-y-1/2">
+                  <RowArrow />
+                </span>
               </Link>
             ))}
           </div>
@@ -159,11 +161,13 @@ export default function Home() {
           <SectionHead label="04 / Writing" title="Notes from the" accent="work." sub="Engineering notes in the pipeline." />
           <div className="border-b border-line">
             {posts.map((p) => (
-              <Link key={p.title} href={`/writing/${p.slug}`} className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline">
+              <Link key={p.title} href={`/writing/${p.slug}`} className="relative flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline max-md:pr-9">
                 <strong className="min-w-[220px] flex-1">{p.title}</strong>
                 <span className="min-w-[180px] flex-1 text-muted">{p.summary}</span>
                 <span className="label">Planned</span>
-                <RowArrow />
+                <span className="max-md:absolute max-md:right-0 max-md:top-1/2 max-md:-translate-y-1/2">
+                  <RowArrow />
+                </span>
               </Link>
             ))}
           </div>
