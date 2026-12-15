@@ -82,9 +82,11 @@ export function CaseStudy({ w }: { w: Work }) {
               </p>
             </Block>
           )}
-          <Block label="Overview">
-            <p className="text-lg text-muted">{w.overview ?? "[Describe the problem this project addresses: who it is for, what was missing or manual before, and the requirements it has to meet.]"}</p>
-          </Block>
+          {(w.overview || !w.summary) && (
+            <Block label="Overview">
+              <p className="text-lg text-muted">{w.overview ?? "[Describe the problem this project addresses: who it is for, what was missing or manual before, and the requirements it has to meet.]"}</p>
+            </Block>
+          )}
           <Block label="My responsibilities">
             <p className="text-lg text-muted">{w.responsibilities ?? "[What you personally designed, built and maintained. Be specific about your part versus the rest of the team.]"}</p>
           </Block>
