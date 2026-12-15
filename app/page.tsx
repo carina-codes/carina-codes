@@ -75,7 +75,7 @@ export default function Home() {
 
       <section id="experience" className="scroll-mt-20 border-y border-line bg-soft py-24">
         <Container>
-          <SectionHead label="02 / Experience" title="From the business problem to the" accent="working system." sub="Requirements, design, implementation, troubleshooting and delivery." />
+          <SectionHead label="02 / Experience" title="From the business problem to the" accent="working system." sub="Requirements, design, implementation, troubleshooting and delivery." action={<Link href="/experience" className="inline-flex items-center gap-2 no-underline">View experience <RowArrow /></Link>} />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
             {pillars.map((p) => (
               <div key={p.n} className="rounded-md border border-line bg-panel p-7 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_28px_-14px_rgba(0,0,0,0.14)] [[data-theme=dark]_&]:shadow-none">
@@ -109,7 +109,7 @@ export default function Home() {
 
       <section id="about" className="scroll-mt-20 pb-0 pt-24">
         <Container>
-          <SectionHead label="03 / About" title="Engineer first," accent="AI next." sub="Self-taught since 15, I enjoy turning ambiguous business problems into practical software. Enterprise AI is a natural next step." />
+          <SectionHead label="03 / About" title="Engineer first," accent="AI next." sub="Self-taught since 15, I enjoy turning ambiguous business problems into practical software. Enterprise AI is a natural next step." action={<Link href="/about" className="inline-flex items-center gap-2 no-underline">View about <RowArrow /></Link>} />
           <div className="flex flex-wrap gap-2">
             {homeSkills.map((t) => (
               <span key={t} className="rounded bg-soft px-2.5 py-1 font-mono text-xs">
@@ -130,7 +130,7 @@ export default function Home() {
 
       <section id="writing" className="scroll-mt-20 pb-0 pt-24">
         <Container>
-          <SectionHead label="04 / Writing" title="Notes from the" accent="work." sub={writingLive ? "Engineering notes in the pipeline." : "Engineering notes, coming soon."} />
+          <SectionHead label="04 / Writing" title="Notes from the" accent="work." sub={writingLive ? "Engineering notes in the pipeline." : "Engineering notes, coming soon."} action={<Link href="/writing" className="inline-flex items-center gap-2 no-underline">View writing <RowArrow /></Link>} />
           {writingLive ? (
             <div className="border-b border-line">
               {posts.map((p) => (
