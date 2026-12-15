@@ -75,7 +75,7 @@ export default function Experience() {
             Always <span className="accent">learning.</span>
           </h2>
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="border border-line bg-bg p-8">
+            <div className="border border-line bg-bg p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_28px_-14px_rgba(0,0,0,0.14)] [[data-theme=dark]_&]:shadow-none">
               <div className="mb-5 flex items-center gap-5">
                 <Slot>
                   <path d="M2 9l10-5 10 5-10 5z" />
@@ -92,7 +92,7 @@ export default function Experience() {
                 <li>[Detail]</li>
               </ul>
             </div>
-            <div className="border border-line bg-bg p-8">
+            <div className="border border-line bg-bg p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_28px_-14px_rgba(0,0,0,0.14)] [[data-theme=dark]_&]:shadow-none">
               <div className="mb-5 flex items-center gap-5">
                 <Slot>
                   <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />

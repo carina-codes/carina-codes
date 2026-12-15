@@ -76,7 +76,7 @@ export default function About() {
           </h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {steps.map((s) => (
-              <div key={s.n} className="border border-line bg-bg p-8">
+              <div key={s.n} className="border border-line bg-bg p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_28px_-14px_rgba(0,0,0,0.14)] [[data-theme=dark]_&]:shadow-none">
                 <p className="label mb-4">{s.n}</p>
                 <h3 className="display mb-2 text-xl">{s.title}</h3>
                 <p className="text-muted">{s.text}</p>
