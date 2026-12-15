@@ -113,25 +113,28 @@ export default function Home() {
       <section id="experience" className="scroll-mt-20 border-y border-line bg-soft py-24">
         <Container>
           <SectionHead label="02 / Experience" title="From the business problem to the" accent="working system." sub="Requirements, design, implementation, troubleshooting and delivery." />
-          <div className="mb-16 grid gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
             {pillars.map((p) => (
-              <Card key={p.n} className="bg-bg">
-                <p className="label mb-4">[{p.n}]</p>
-                <h3 className="display mb-2 text-xl">{p.title}</h3>
-                <p className="mb-4 text-muted">{p.text}</p>
-                <p className="label">{p.stack}</p>
-              </Card>
+              <div key={p.n} className="rounded-md border border-line bg-panel p-7">
+                <p className="label mb-5">[{p.n}]</p>
+                <h3 className="display mb-2 text-[21px] !leading-snug">{p.title}</h3>
+                <p className="mb-5 text-[15px] text-muted">{p.text}</p>
+                <p className="label !text-pink">{p.stack}</p>
+              </div>
             ))}
           </div>
-          <p className="label mb-4">Where I’ve worked</p>
-          <div className="border-t border-line">
+          <p className="label mb-3 mt-14">Where I’ve worked</p>
+          <div className="border-b border-line">
             {jobs.map((j) => (
-              <Link key={j.company} href="/experience" className="flex flex-wrap items-center justify-between gap-4 border-b border-line py-6 no-underline">
-                <div>
-                  <div className="display text-2xl">{j.company}</div>
-                  <div className="text-muted">{j.role}</div>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-pink">
+              <Link
+                key={j.company}
+                href="/experience"
+                aria-label={`${j.company}, see experience`}
+                className="flex flex-wrap items-center justify-between gap-x-12 gap-y-2 border-t border-line py-11 no-underline"
+              >
+                <strong className="min-w-[220px] flex-1">{j.company}</strong>
+                <span className="min-w-[180px] flex-1 text-muted">{j.role}</span>
+                <span className="label inline-flex items-center gap-1.5">
                   {j.duration} <ExternalArrow />
                 </span>
               </Link>
