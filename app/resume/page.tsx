@@ -74,10 +74,6 @@ export default function Resume() {
                 </div>
               ))}
             </Row>
-            <Row title="Education">
-              <h3 className="display text-lg">[Education, certification or self-directed path]</h3>
-              <p className="text-muted">[Institution], [Dates]</p>
-            </Row>
             <Row title="Certifications">
               <ul className="list-disc pl-5 leading-relaxed text-muted">
                 <li>One Million Prompters, Dubai Future Foundation</li>
