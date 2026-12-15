@@ -203,7 +203,9 @@ export default function Home() {
                   <span className="label w-16 flex-none !text-pink">{String(i + 1).padStart(2, "0")}</span>
                   <span className="min-w-0 flex-1">
                     <span className="label mb-1 block">{f.tag}</span>
-                    <span className="display block text-2xl !leading-[1.15]">{f.q}</span>
+                    <span className="display block text-[clamp(1.625rem,3.4vw,2.5rem)] !leading-[1.15]">
+                      <span className="text-2xl">{f.q}</span>
+                    </span>
                   </span>
                   <span className="flex-none pt-[18px]">
                     <svg className="transition-transform group-open:rotate-90" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
