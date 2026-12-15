@@ -80,8 +80,7 @@ export default function Resume() {
             </Row>
             <Row title="Certifications">
               <ul className="list-disc pl-5 leading-relaxed text-muted">
-                <li>[Certification title], [Issuing organization], [Year]</li>
-                <li>[Certification title], [Issuing organization], [Year]</li>
+                <li>One Million Prompters, Dubai Future Foundation</li>
               </ul>
             </Row>
             <Row title="Awards">

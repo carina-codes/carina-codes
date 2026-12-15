@@ -115,12 +115,15 @@ export const awards = [
   { org: "99designs", year: "2020", title: "Web Design Award", text: "Awarded for the Premium Outlets Mall website." },
 ];
 
-export const certifications = [0, 1, 2].map(() => ({
-  org: "[Issuing organization]",
-  year: "[Year]",
-  title: "[Certification title]",
-  text: "[One sentence on what the certification covers.]",
-}));
+export const certifications = [
+  {
+    org: "Dubai Future Foundation",
+    title: "One Million Prompters",
+    text: "Completed the One Million Prompters initiative, focused on developing prompt engineering skills for AI systems.",
+    image: "/certificates/one-million-prompters.jpg",
+    pdf: "/certificates/one-million-prompters.pdf",
+  },
+];
 
 export const posts = [
   { order: 1, date: "[Date]", slug: "building-reliable-api-integrations", title: "Building reliable API integrations", summary: "[One-line summary]", readTime: "~[X] min read", tags: ["Integrations", "APIs"] },

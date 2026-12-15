@@ -1,26 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CTA } from "@/components/Footer";
-import { BtnArrow, Chip, Container, ExternalArrow, PageHero } from "@/components/ui";
+import { CredentialCard } from "@/components/CredentialCard";
+import { BtnArrow, Chip, Container, PageHero } from "@/components/ui";
 import { awards, certifications, skillGroups, steps } from "@/lib/data";
 
 export const metadata: Metadata = { title: "About" };
-
-type Credential = { org: string; year: string; title: string; text: string };
-
-function CredentialCard({ c }: { c: Credential }) {
-  return (
-    <div className="flex flex-col border border-line bg-bg p-6 transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)]">
-      <div className="label mb-4 flex justify-between">
-        <span>{c.org}</span>
-        <span>{c.year}</span>
-      </div>
-      <h4 className="display mb-2 text-xl">{c.title}</h4>
-      <p className="mb-4 flex-1 text-muted">{c.text}</p>
-      <a href="#" className="inline-flex items-center gap-1.5 text-sm">View credential <ExternalArrow /></a>
-    </div>
-  );
-}
 
 export default function About() {
   return (
