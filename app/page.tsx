@@ -1,6 +1,5 @@
 import Link from "next/link";
-import ContactForm from "@/components/ContactForm";
-import { SimpleFooter } from "@/components/Footer";
+import { CTA } from "@/components/Footer";
 import { Card, Chip, Container, ExternalArrow, SectionHead, Tags } from "@/components/ui";
 import { faqs, homeDeveloping, homeSkills, jobs, pillars, posts, projects, social } from "@/lib/data";
 
@@ -238,23 +237,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="contact" className="scroll-mt-20 bg-[#0A0A0B] text-[#F5F4F8]">
-        <Container className="grid gap-14 py-24 md:grid-cols-2">
-          <div>
-            <p className="label mb-4 !text-[#A9A7B3]">Open to roles and collaborations</p>
-            <h2 className="display mb-6 text-[clamp(2.5rem,6vw,4.5rem)] !leading-none">
-              Let’s build something <span className="accent">meaningful.</span>
-            </h2>
-            <p className="mb-6 text-[#A9A7B3]">Open to Forward Deployed Engineering roles, enterprise AI opportunities and selective technical collaborations.</p>
-            <Link href="/contact" className="text-xl no-underline">[Email address]</Link>
-          </div>
-          <div className="rounded-xl border border-[#2F2E36] bg-[#18181D] p-7 [--bg:#111114] [--ink:#F5F4F8] [--line:#2F2E36] [--muted:#A9A7B3]">
-            <ContactForm showCompany={false} />
-          </div>
-        </Container>
-      </section>
-
-      <SimpleFooter />
+      <CTA />
     </main>
   );
 }
