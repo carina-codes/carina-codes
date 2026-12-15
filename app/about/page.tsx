@@ -34,12 +34,12 @@ export default function About() {
               I’m <span className="accent">Carina Rivera</span>, a software engineer based in Las Vegas, NV.
             </p>
             <p className="mb-4 text-lg text-muted">
-              I started as a front-end web developer and grew into full-stack engineering. About nine years on, I build applications, integrations and automation for real businesses. I like the part where the problem is still unclear, and turning it into something reliable.
+              I taught myself to code at 15 and grew from front-end web development into full-stack engineering. I have spent ten years in fast-paced digital marketing agencies, earning the title of Senior Web Developer, and two years at a data-focused startup, where I joined as a software engineer and was promoted to lead engineer within a year. I build applications, integrations and automation for real businesses, and I like the part where the problem is still unclear and turning it into something reliable.
             </p>
             <p className="mb-4 text-lg text-muted">
               Enterprise AI is a natural next step: clear requirements, careful error handling and ownership after launch are what make integrations dependable, and AI systems trustworthy.
             </p>
-            <p className="mb-8 text-lg text-muted">[Add a short personal note or a specific story that shows how you work.]</p>
+            <p className="mb-8 text-lg text-muted">I am organized, detail-oriented and good at managing several workstreams at once. Outside of work, I keep learning new technology by building with it.</p>
             <ul className="mb-8 space-y-2">
               <li>Las Vegas, NV</li>
               <li>Contract Senior Web Developer, MGL Agency, 2016–2026</li>

@@ -4,7 +4,7 @@ import { BtnArrow, Card, Chip, Container, ExternalArrow, RowArrow, SectionHead, 
 import { homeDeveloping, homeSkills, jobs, pillars, posts, projects, social } from "@/lib/data";
 
 const stats = [
-  ["9+", "Years of Creating", "Building production websites, applications, and business systems."],
+  ["10+", "Years of Creating", "Building production websites, applications, and business systems."],
   ["50+", "Projects Delivered", "End-to-end solutions across web, integrations, and automation."],
   ["Full Stack", "End-to-End Delivery", "From architecture and APIs to deployment and production."],
   ["AI", "Enterprise Focus", "Building toward intelligent workflows, RAG, and AI-powered systems."],
@@ -135,7 +135,7 @@ export default function Home() {
 
       <section id="about" className="scroll-mt-20 pb-0 pt-24">
         <Container>
-          <SectionHead label="03 / About" title="Engineer first," accent="AI next." sub="I enjoy turning ambiguous business problems into practical software. Enterprise AI is a natural next step." />
+          <SectionHead label="03 / About" title="Engineer first," accent="AI next." sub="Self-taught since 15, I enjoy turning ambiguous business problems into practical software. Enterprise AI is a natural next step." />
           <div className="flex flex-wrap gap-2">
             {homeSkills.map((t) => (
               <span key={t} className="rounded bg-soft px-2.5 py-1 font-mono text-xs">

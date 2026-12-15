@@ -34,7 +34,7 @@ export default function Resume() {
             </div>
             <Row title="Summary">
               <p className="text-[19px] leading-relaxed">
-                Software engineer with about nine years of experience, starting in front-end web development and growing into full-stack engineering. I build applications, integrations and automation for real businesses, and I am now focusing on forward deployed, applied and enterprise AI roles. [Add one specific sentence about the kind of work you want next.]
+                Self-taught software engineer who started coding at 15, with ten years of experience in fast-paced digital marketing agencies, where I earned the title of Senior Web Developer. I also spent two years at a data-focused startup, joining as a software engineer and being promoted to lead engineer within a year. I build applications, integrations and automation for real businesses, and I am now focusing on forward deployed, applied and enterprise AI roles. I am organized, detail-oriented and enjoy solving problems.
               </p>
             </Row>
             <Row title="Experience">
