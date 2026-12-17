@@ -11,16 +11,6 @@ export const projects = [
   },
   {
     n: "02",
-    kind: "AI application",
-    status: "Live demo",
-    title: "Converge AI",
-    href: "/work/converge-ai",
-    image: "/work/converge-ai.jpg",
-    text: "Two models answer independently, then debate and converge on a combined answer.",
-    tags: ["HTML", "CSS", "JavaScript", "marked", "DOMPurify"],
-  },
-  {
-    n: "03",
     kind: "AI observability",
     status: "Frontend complete",
     title: "AI Observability",
@@ -28,6 +18,16 @@ export const projects = [
     image: "/work/ai-observability.jpg",
     text: "A frontend for seeing who is using AI, which models they call, where requests come from and what they cost.",
     tags: ["Next.js", "TypeScript", "Recharts"],
+  },
+  {
+    n: "03",
+    kind: "AI application",
+    status: "Live demo",
+    title: "Converge AI",
+    href: "/work/converge-ai",
+    image: "/work/converge-ai.jpg",
+    text: "Two models answer independently, then debate and converge on a combined answer.",
+    tags: ["HTML", "CSS", "JavaScript", "marked", "DOMPurify"],
   },
   {
     n: "04",

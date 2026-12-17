@@ -63,7 +63,7 @@ export const work: Record<string, Work> = {
     ],
     flowNote: "A cron trigger runs every five minutes. A checkpoint in Workers KV tracks the last sync window, and new leads are processed before other activity so follow-up events attach to the right contact. Contacts are matched by email with a retry path for phone-number collisions, and each event is isolated so one bad record doesn't stop the run. Manual backfill and resync routes, protected by a secret, handle recovery.",
     stack: ["Cloudflare Workers", "Cron Triggers", "Workers KV", "JavaScript", "REST APIs", "Mailshake", "GoHighLevel"],
-    next: { slug: "converge-ai", title: "Converge AI" },
+    next: { slug: "ai-observability", title: "AI Observability" },
   },
   "converge-ai": {
     slug: "converge-ai",
@@ -104,7 +104,7 @@ export const work: Record<string, Work> = {
     ],
     flowNote: "The user picks two models from Claude (Sonnet 5.5, Opus 5.5, Haiku 4.5), ChatGPT (GPT-5.6), Gemini (3.8 Flash) and Grok (4.7), and asks one question. Each model answers independently, without seeing the other's response. The user can then start a debate. In round 1 each model sees both answers and critiques the other under three headings: Agree, Wrong or unsupported, and What I'd change. In round 2 each model sees both critiques and either revises or holds its answer. A final step has a neutral moderator prompt judge the two answers, with the debate included if it ran, and write one combined response. Past questions are saved in the browser.",
     stack: ["HTML", "CSS", "JavaScript", "marked", "DOMPurify"],
-    next: { slug: "ai-observability", title: "AI Observability" },
+    next: { slug: "secure-ai-agent-gateway", title: "Secure AI Agent Gateway" },
   },
   "ai-observability": {
     slug: "ai-observability",
@@ -159,7 +159,7 @@ export const work: Record<string, Work> = {
     ],
     flowNote: "Every analytics figure comes from the same event set. The interface is designed so the mock implementation can be swapped for HTTP calls to a FastAPI backend. Budgets, members and preferences are still held in frontend state and will need API endpoints. Changes reset on reload.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts", "Lucide"],
-    next: { slug: "secure-ai-agent-gateway", title: "Secure AI Agent Gateway" },
+    next: { slug: "converge-ai", title: "Converge AI" },
   },
   "secure-ai-agent-gateway": {
     slug: "secure-ai-agent-gateway",
