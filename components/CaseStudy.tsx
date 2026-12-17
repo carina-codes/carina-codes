@@ -53,7 +53,7 @@ export function CaseStudy({ w }: { w: Work }) {
           <MailshakeDiagram />
         ) : w.image ? (
           <div className="mt-12 overflow-hidden rounded-xl border border-line bg-soft">
-            <img src={w.image} alt={`${w.crumb} screenshot`} width={1600} height={950} className="h-auto w-full" />
+            <img src={w.image} alt={w.imageAlt ?? `${w.crumb} screenshot`} width={1600} height={w.imageH ?? 950} className="h-auto w-full" />
           </div>
         ) : hasThumb(`/work/${w.slug}`) ? (
           <ProjectDiagram href={`/work/${w.slug}`} />
@@ -79,6 +79,7 @@ export function CaseStudy({ w }: { w: Work }) {
           {w.problem && (
             <Block label="Why it matters">
               <p className="text-muted">{w.problem.text}</p>
+              {w.problem.source && (
               <p className="mt-4 text-sm text-muted">
                 Source:{" "}
                 <a href={w.problem.source.url} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4">
@@ -93,6 +94,7 @@ export function CaseStudy({ w }: { w: Work }) {
                   </>
                 )}
               </p>
+              )}
             </Block>
           )}
           {(w.overview || !w.summary) && (
@@ -103,6 +105,18 @@ export function CaseStudy({ w }: { w: Work }) {
           <Block label="My responsibilities">
             <p className="text-muted">{w.responsibilities ?? "[What you personally designed, built and maintained. Be specific about your part versus the rest of the team.]"}</p>
           </Block>
+          {w.built && (
+            <Block label="What's built">
+              <ul className="space-y-3 text-muted">
+                {w.built.map((t) => (
+                  <li key={t} className="flex gap-3">
+                    <span className="mt-2.5 size-[7px] shrink-0 bg-pink" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
           <Block label="Architecture">
             <div className="mb-4 grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
               {w.flow.flatMap(([t, d], i) => [
@@ -141,6 +155,17 @@ export function CaseStudy({ w }: { w: Work }) {
             )}
             {!w.challenge && !w.challenges && <p className="text-muted">[Add one or two concrete problems: what went wrong, how you diagnosed it, and what you changed.]</p>}
           </Block>
+          {w.notConnected && (
+            <section className="border-t border-line py-10">
+              <div className="border border-line border-l-4 border-l-pink bg-soft p-6">
+                <p className="label mb-4 !text-pink">Not connected yet</p>
+                <p className="mb-4 text-muted">{w.notConnected.text}</p>
+                <p className="text-muted">
+                  <strong className="text-ink">Planned next:</strong> {w.notConnected.next}
+                </p>
+              </div>
+            </section>
+          )}
           {!w.inProgress && !w.hide?.includes("lessons") && (
           <Block label="Lessons learned">
             <p className="text-muted">[Two or three things you would do differently or now do by default.]</p>

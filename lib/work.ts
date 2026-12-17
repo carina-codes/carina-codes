@@ -12,9 +12,13 @@ export type Work = {
   challenges?: [string, string][];
   overview?: string;
   summary?: { challenge: string; solution: string; focus: string };
-  problem?: { text: string; source: { label: string; url: string }; alsoSource?: { label: string; url: string } };
+  problem?: { text: string; source?: { label: string; url: string }; alsoSource?: { label: string; url: string } };
   access?: string;
   image?: string;
+  imageAlt?: string;
+  imageH?: number;
+  built?: string[];
+  notConnected?: { text: string; next: string };
   responsibilities?: string;
   role?: string;
   client?: string;
@@ -100,6 +104,61 @@ export const work: Record<string, Work> = {
     ],
     flowNote: "The user picks two models from Claude (Sonnet 5.5, Opus 5.5, Haiku 4.5), ChatGPT (GPT-5.6), Gemini (3.8 Flash) and Grok (4.7), and asks one question. Each model answers independently, without seeing the other's response. The user can then start a debate. In round 1 each model sees both answers and critiques the other under three headings: Agree, Wrong or unsupported, and What I'd change. In round 2 each model sees both critiques and either revises or holds its answer. A final step has a neutral moderator prompt judge the two answers, with the debate included if it ran, and write one combined response. Past questions are saved in the browser.",
     stack: ["HTML", "CSS", "JavaScript", "marked", "DOMPurify"],
+    next: { slug: "ai-observability", title: "AI Observability" },
+  },
+  "ai-observability": {
+    slug: "ai-observability",
+    crumb: "AI Observability",
+    headline: "AI Observability",
+    accent: "dashboard.",
+    tags: ["Enterprise SaaS", "AI Observability"],
+    intro: "A frontend for seeing who is using AI, which models they call, where requests come from and what they cost. It runs on demo data; the backend isn't connected yet.",
+    inProgress: false,
+    summary: {
+      challenge: "When AI is spread across applications, teams and agents, it's hard to tell who is using it, which models are being called and what is driving the bill.",
+      solution: "One dashboard that attributes requests, tokens and estimated cost to people, agents, departments, applications, models and workflows.",
+      focus: "Keeping every number consistent across cards, charts, tables and exports, and building the data layer so a real API can replace the mock one.",
+    },
+    problem: {
+      text: "AI usage is billed by consumption, so costs can grow quickly and be hard to trace. Provider totals alone don't show which team or workflow is responsible. This dashboard is designed to connect spend to its source.",
+    },
+    responsibilities: "I defined the product and its requirements, set the visual direction from my portfolio's design, and built the frontend with Claude as an AI coding assistant.",
+    built: [
+      "Overview with six KPIs, spend and token trends, provider breakdown, top models and recent activity",
+      "AI Usage, Costs & Spending, Models & Providers, Applications, AI Agents, Users & Teams and Activity Logs pages",
+      "Detail views for applications and agents, plus a request details drawer",
+      "Filters for date range, provider, model, application, department, user or agent and environment, kept in the URL",
+      "Searchable, sortable, paginated request tables and CSV export",
+      "Estimated cost shown separately from provider-billed cost (billed figures are simulated)",
+      "Budgets with thresholds and triggered alerts",
+      "Settings for organization, preferences, members, roles, API key placeholders, SDK setup preview and notifications",
+      "Global search, organization switcher, collapsible sidebar, mobile navigation, and loading, empty and error states",
+    ],
+    challenges: [
+      ["Keeping numbers consistent.", "Cards, charts, tables and exports derive from one dataset."],
+      ["Being honest about cost.", "Estimates come from token counts and illustrative prices. Billed cost is only compared where it can be, by date and provider."],
+      ["Preparing for a backend.", "Components depend on a typed interface, not on the mock data source."],
+      ["Fitting dense data on small screens.", "Navigation and filters collapse, and wide tables scroll."],
+    ],
+    notConnected: {
+      text: "There is no backend, database, authentication, telemetry SDK or live AI provider connection. All data is demo data.",
+      next: "Python and FastAPI for APIs and ingestion, PostgreSQL with SQLAlchemy and Pydantic, OpenTelemetry instrumentation, a Python SDK followed by a TypeScript SDK, and background workers for aggregation and cost calculation.",
+    },
+    hide: ["achievements", "lessons", "timeline", "source"],
+    role: "Product design and development (AI-assisted)",
+    client: "Personal project",
+    access: "Screenshots only for now. All data shown is demo data.",
+    image: "/work/ai-observability.jpg",
+    imageAlt: "AI observability dashboard overview showing spend, tokens, requests and provider breakdown, using demo data",
+    imageH: 986,
+    status: "Frontend complete, backend planned",
+    flow: [
+      ["Mock telemetry", "A deterministic set of demo usage events"],
+      ["Typed data layer", "An AnalyticsApi interface that calculates totals and breakdowns"],
+      ["Dashboard", "Next.js pages that only request data through that interface"],
+    ],
+    flowNote: "Every analytics figure comes from the same event set. The interface is designed so the mock implementation can be swapped for HTTP calls to a FastAPI backend. Budgets, members and preferences are still held in frontend state and will need API endpoints. Changes reset on reload.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts", "Lucide"],
     next: { slug: "contextiq", title: "ContextIQ" },
   },
   contextiq: {

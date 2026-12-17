@@ -41,9 +41,22 @@ export const projects = [
   },
 ];
 
-export const webProjects = [
+export const aiProjects = [
   {
     n: "05",
+    kind: "AI observability",
+    status: "Frontend complete",
+    title: "AI Observability",
+    href: "/work/ai-observability",
+    image: "/work/ai-observability.jpg",
+    text: "A frontend for seeing who is using AI, which models they call, where requests come from and what they cost.",
+    tags: ["Next.js", "TypeScript", "Recharts"],
+  },
+];
+
+export const webProjects = [
+  {
+    n: "06",
     kind: "Web development",
     status: "Live",
     title: "Cancer Research Institute",
@@ -53,7 +66,7 @@ export const webProjects = [
     tags: ["WordPress", "PHP", "Web development"],
   },
   {
-    n: "06",
+    n: "07",
     kind: "Web development",
     status: "Live",
     title: "Arkos Health",
