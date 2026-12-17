@@ -12,12 +12,12 @@ export const projects = [
   {
     n: "02",
     kind: "AI observability",
-    status: "Frontend complete",
+    status: "Live demo",
     title: "AI Observability",
     href: "/work/ai-observability",
     image: "/work/ai-observability.jpg",
     text: "A frontend for seeing who is using AI, which models they call, where requests come from and what they cost.",
-    tags: ["Next.js", "TypeScript", "Recharts"],
+    tags: ["Frontend", "Next.js", "TypeScript", "Recharts"],
   },
   {
     n: "03",
