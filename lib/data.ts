@@ -11,7 +11,7 @@ export const projects = [
   },
   {
     n: "02",
-    kind: "AI observability",
+    kind: "Enterprise AI Prototype",
     status: "Live demo",
     title: "AI Observability",
     href: "/work/ai-observability",
