@@ -120,7 +120,8 @@ export const work: Record<string, Work> = {
       focus: "Keeping every number consistent across cards, charts, tables and exports, and building the data layer so a real API can replace the mock one.",
     },
     problem: {
-      text: "AI usage is billed by consumption, so costs can grow quickly and be hard to trace. Provider totals alone don't show which team or workflow is responsible. This dashboard is designed to connect spend to its source.",
+      text: "AI usage is billed by consumption, so costs can grow quickly and be hard to trace. Provider totals alone don't show which team or workflow is responsible. This dashboard is designed to connect spend to its source. The scale of the problem is growing: TLDR summarized an analysis reporting that weekly AI agent token consumption rose from 0.9 trillion tokens in December 2025 to 203 trillion in November 2026.",
+      source: { label: "TLDR: AI agents token use surges to 203 trillion in 2026", url: "https://tldr.tech/story/0d742e51-670b-4c65-9131-33621b861e96" },
     },
     responsibilities: "I defined the product and its requirements, set the visual direction from my portfolio's design, and built the frontend with Claude as an AI coding assistant.",
     built: [
