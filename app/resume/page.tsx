@@ -62,9 +62,9 @@ export default function Resume() {
               </div>
               <div>
                 <h3 className="display text-lg">
-                  ContextIQ <span className="text-sm font-normal text-muted">· planned</span>
+                  AI Observability <span className="text-sm font-normal text-muted">· frontend complete</span>
                 </h3>
-                <p className="text-muted">Semantic search for enterprise knowledge: a Python retrieval system using vector embeddings, similarity search and grounded AI responses.</p>
+                <p className="text-muted">A dashboard for seeing who is using AI, which models they call and what it costs, built with Next.js, TypeScript and Recharts on demo data. The backend is planned.</p>
               </div>
             </Row>
             <Row title="Skills">

@@ -159,33 +159,6 @@ export const work: Record<string, Work> = {
     ],
     flowNote: "Every analytics figure comes from the same event set. The interface is designed so the mock implementation can be swapped for HTTP calls to a FastAPI backend. Budgets, members and preferences are still held in frontend state and will need API endpoints. Changes reset on reload.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts", "Lucide"],
-    next: { slug: "contextiq", title: "ContextIQ" },
-  },
-  contextiq: {
-    slug: "contextiq",
-    crumb: "ContextIQ",
-    headline: "ContextIQ",
-    accent: "retrieval.",
-    tags: ["Retrieval", "RAG", "Planned"],
-    intro: "Semantic search for enterprise knowledge.",
-    problem: {
-      text: "Finding information inside a company is a real cost. McKinsey Global Institute estimated that the average interaction worker spends nearly 20 percent of the workweek looking for internal information or tracking down colleagues who can help with specific tasks. ContextIQ is planned as a way to make that knowledge searchable by meaning, with answers grounded in the documents themselves.",
-      source: { label: "McKinsey Global Institute, The social economy (2012)", url: "https://www.mckinsey.com/featured-insights/asia-pacific/the-social-economy" },
-    },
-    summary: {
-      challenge: "Enterprise knowledge is frequently fragmented across documentation, PDFs, and internal repositories. Traditional keyword search makes finding context-specific answers time-consuming.",
-      solution: "Build a retrieval pipeline that ingests documents, generates embeddings, retrieves relevant context, and produces grounded responses with source citations.",
-      focus: "Retrieval quality, document chunking, embedding selection, API design, access controls, and measurable evaluation.",
-    },
-    inProgress: true,
-    status: "Planned",
-    flow: [
-      ["Documents", "Unstructured documents turned into searchable knowledge"],
-      ["Retrieval", "Vector embeddings and similarity search"],
-      ["Grounded answer", "AI responses grounded in the retrieved documents"],
-    ],
-    flowNote: "[Planned design. Update as the real architecture takes shape.]",
-    stack: ["Python", "RAG", "Vector Search", "FastAPI", "pgvector"],
     next: { slug: "secure-ai-agent-gateway", title: "Secure AI Agent Gateway" },
   },
   "secure-ai-agent-gateway": {

@@ -21,13 +21,13 @@ export const projects = [
   },
   {
     n: "03",
-    kind: "Retrieval",
-    status: "Planned",
-    title: "ContextIQ",
-    href: "/work/contextiq",
-    image: "",
-    text: "Semantic search for enterprise knowledge, turning unstructured documents into searchable answers with grounded AI responses.",
-    tags: ["Python", "RAG", "Vector Search", "FastAPI", "pgvector"],
+    kind: "AI observability",
+    status: "Frontend complete",
+    title: "AI Observability",
+    href: "/work/ai-observability",
+    image: "/work/ai-observability.jpg",
+    text: "A frontend for seeing who is using AI, which models they call, where requests come from and what they cost.",
+    tags: ["Next.js", "TypeScript", "Recharts"],
   },
   {
     n: "04",
@@ -41,22 +41,9 @@ export const projects = [
   },
 ];
 
-export const aiProjects = [
-  {
-    n: "05",
-    kind: "AI observability",
-    status: "Frontend complete",
-    title: "AI Observability",
-    href: "/work/ai-observability",
-    image: "/work/ai-observability.jpg",
-    text: "A frontend for seeing who is using AI, which models they call, where requests come from and what they cost.",
-    tags: ["Next.js", "TypeScript", "Recharts"],
-  },
-];
-
 export const webProjects = [
   {
-    n: "06",
+    n: "05",
     kind: "Web development",
     status: "Live",
     title: "Cancer Research Institute",
@@ -66,7 +53,7 @@ export const webProjects = [
     tags: ["WordPress", "PHP", "Web development"],
   },
   {
-    n: "07",
+    n: "06",
     kind: "Web development",
     status: "Live",
     title: "Arkos Health",

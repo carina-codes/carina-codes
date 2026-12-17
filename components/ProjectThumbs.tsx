@@ -9,14 +9,6 @@ const thumbs: Record<string, { label: string; nodes: [Node, Node, Node] }> = {
       { name: ["Converged", "answer"], sub: "ONE RESPONSE" },
     ],
   },
-  "/work/contextiq": {
-    label: "Documents are embedded and searched, then used to ground an AI answer.",
-    nodes: [
-      { name: ["Documents"], sub: "UNSTRUCTURED" },
-      { name: ["Retrieval"], sub: "EMBEDDINGS · SEARCH", accent: true },
-      { name: ["Grounded", "answer"], sub: "AI RESPONSE" },
-    ],
-  },
   "/work/secure-ai-agent-gateway": {
     label: "An agent request passes a policy check before a tool runs.",
     nodes: [
