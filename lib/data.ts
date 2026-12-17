@@ -21,7 +21,7 @@ export const projects = [
   },
   {
     n: "03",
-    kind: "AI application",
+    kind: "Applied AI",
     status: "Live demo",
     title: "Converge AI",
     href: "/work/converge-ai",
